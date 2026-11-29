@@ -4,7 +4,6 @@ import GameCard from '../components/GameCard.astro';
 import NewsRow from '../components/NewsRow.astro';
 import { getCollection } from 'astro:content';
 import games from '../data/games.json';
-import { featureWindow, featuredRank, selectFeatured } from '../lib/featured.js';
 import { gameArt, gameImage, latestPostImageMap } from '../lib/gameArt';
 import { compareGameRecency } from '../lib/gameRecency';
 
@@ -24,7 +23,7 @@ const allPostVMs = (await getCollection('posts'))
     _ts: p.data.date ? new Date(p.data.date).getTime() : 0,
     gameSlug: p.data.game || '',
   }))
-  .sort((a, b) => b._ts - a._ts);
+  .sort((a, b) => b._ts - a._ts || a.slug.localeCompare(b.slug));
 const latestPosts = allPostVMs.slice(0, 6);
 const postImageMap = latestPostImageMap(allPostVMs);
 
@@ -41,17 +40,18 @@ const nameOrder = new Intl.Collator('vi', { sensitivity: 'base' });
 const indexedGames = [...games].sort((a, b) => compareGameRecency(a, b, latestPostTs, nameOrder));
 const mobileGames = indexedGames.filter((game) => game.category === 'mobile');
 const pcGames = indexedGames.filter((game) => game.category === 'pc-console' || game.category === 'pc');
-const heroArt = (game: typeof games[number]) => postImageMap[game.slug] || gameImage(game);
-const eligible = games.map((game) => ({
-  game, postAt: latestPostTs.get(game.slug) || 0, ...featureWindow(game),
+const heroArt = (post: typeof latestPosts[number]) =>
+  post.image || gameImage(gameBySlug[post.gameSlug], postImageMap[post.gameSlug]);
+const activeSlug = latestPosts[0]?.slug;
+const topics = [
+  { id: 'huong-dan', title: 'Hướng dẫn chơi', tags: ['hướng dẫn', 'hướng dẫn chơi', 'cẩm nang'] },
+  { id: 'meo-choi', title: 'Mẹo & thủ thuật', tags: ['mẹo', 'mẹo chơi', 'thủ thuật', 'mẹo & thủ thuật', 'tips & tricks'] },
+  { id: 'trai-nghiem', title: 'Trải nghiệm', tags: ['trải nghiệm', 'chơi thử'] },
+  { id: 'danh-gia', title: 'Đánh giá game', tags: ['đánh giá', 'đánh giá game', 'review'] },
+].map(topic => ({
+  ...topic,
+  posts: allPostVMs.filter(post => post.tags.some(tag => topic.tags.includes(tag.trim().normalize().toLowerCase()))).slice(0, 3),
 }));
-const articleCandidates = eligible.filter(({ postAt }) => postAt > 0)
-  .sort((a, b) => b.postAt - a.postAt).slice(0, 6);
-const candidates = eligible.filter((item) => item.ends > now || articleCandidates.includes(item))
-  .sort((a, b) => featuredRank(b, now) - featuredRank(a, now));
-const featured = selectFeatured(candidates, now);
-const activeSlug = featured[0]?.game.slug;
-const shownSlugs = new Set(featured.map(({ game }) => game.slug));
 
 // Dữ liệu tĩnh cho lần tải đầu. Trình duyệt chọn lại các game theo phiên.
 const trendingFallback = [
@@ -68,7 +68,7 @@ const mobileSet = mobileGames.filter((g) => gameArt(g, postImageMap[g.slug])).sl
 
 const site = Astro.site ?? Astro.url;
 const siteUrl = new URL('/', site).href;
-const siteDescription = 'Game Thủ Việt là blog cá nhân về game Mobile, PC và Console. Khám phá danh mục game, thông tin nền tảng, trailer, link tải và các bài cập nhật mới.';
+const siteDescription = 'Game Thủ Việt là nơi cộng đồng game thủ tìm hướng dẫn chơi, mẹo và thủ thuật, trải nghiệm, đánh giá và link tải game Mobile, PC, Console.';
 const publisherId = new URL('/#organization', site).href;
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new URL('/#website', site).href,
@@ -79,61 +79,64 @@ const jsonLd = [
 ---
 
 <Layout
-  title="Game Thủ Việt - Thế giới GAME của bạn"
+  title="Game Thủ Việt – Cộng đồng game thủ, hướng dẫn và tải game"
   description={siteDescription}
-  ogImage={featured[0] ? heroArt(featured[0].game) : undefined}
-  keywords="blog game cá nhân, game mobile, game PC, console, góc nhìn game"
+  ogImage={latestPosts[0] ? heroArt(latestPosts[0]) : undefined}
+  keywords="cộng đồng game thủ, tải game, hướng dẫn chơi game, mẹo chơi game, trải nghiệm game, đánh giá game"
   jsonLd={jsonLd}
 >
   <div class="py-6">
 
-    <h1 class="sr-only">Game Thủ Việt · Game Mobile, PC và Console</h1>
+    <div class="mb-5">
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Game Thủ Việt</h1>
+      <p class="mt-2 muted">Nơi game thủ tìm game để tải, học cách chơi và chia sẻ trải nghiệm.</p>
+      <nav aria-label="Khám phá Game Thủ Việt" class="mt-4 flex flex-wrap gap-2">
+        {topics.map(topic => <a class="chip" href={`#${topic.id}`}>{topic.title}</a>)}
+        <a class="chip chip-on" href="#tai-game">Tải game</a>
+      </nav>
+    </div>
 
     <!-- ============ HERO ============ -->
-    <div id="hero" hidden={!featured.length} class="game-feature p-2.5 grid lg:grid-cols-[1fr_340px] gap-3">
+    <div id="hero" hidden={!latestPosts.length} class="game-feature p-2.5 grid lg:grid-cols-[1fr_340px] gap-3">
       <div class="min-w-0">
-        <div class="hero-viewport relative aspect-[16/10] sm:aspect-video rounded-2xl overflow-hidden bg-slate-900">
-          {candidates.map(({ game, postAt, starts, ends }) => (
+        <div class="hero-viewport relative aspect-video rounded-2xl overflow-hidden bg-slate-900">
+          {latestPosts.map((post) => (
             <a
-              href={`/game/${game.slug}/`}
-              class={`hero-slide absolute inset-0 text-white transition-opacity duration-700 ${game.slug === activeSlug ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
-              data-slide={game.slug}
-              data-post-at={postAt}
-              data-starts={starts}
-              data-ends={ends}
-              hidden={!shownSlugs.has(game.slug)}
-              aria-hidden={game.slug !== activeSlug ? "true" : undefined}
-              tabindex={game.slug === activeSlug ? undefined : -1}
+              href={`/p/${post.slug}/`}
+              class={`hero-slide absolute inset-0 text-white transition-opacity duration-700 ${post.slug === activeSlug ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
+              data-slide={post.slug}
+              aria-hidden={post.slug !== activeSlug ? "true" : undefined}
+              tabindex={post.slug === activeSlug ? undefined : -1}
             >
-              {heroArt(game) && <img src={heroArt(game)} alt={game.name} class="absolute inset-0 w-full h-full object-cover" loading={game.slug === activeSlug ? 'eager' : 'lazy'} fetchpriority={game.slug === activeSlug ? 'high' : undefined} />}
+              {heroArt(post) && <img src={heroArt(post)} alt="" class="absolute inset-0 w-full h-full object-contain" loading={post.slug === activeSlug ? 'eager' : 'lazy'} fetchpriority={post.slug === activeSlug ? 'high' : undefined} />}
               <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
               <div class="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-                <h2 class="text-2xl sm:text-4xl font-extrabold">{game.name}</h2>
-                <p class="mt-1.5 text-sm sm:text-lg font-semibold text-white/90 line-clamp-2 max-w-2xl">{game.description}</p>
+                <h2 class="text-2xl sm:text-4xl font-extrabold">{post.title}</h2>
+                <p class="mt-1.5 text-sm sm:text-lg font-semibold text-white/90 line-clamp-2 max-w-2xl">{post.description}</p>
                 <div class="mt-3 flex flex-wrap gap-2">
-                  <span class="text-xs font-semibold text-white bg-white/15 backdrop-blur border border-white/25 px-3 py-1.5 rounded-full">{game.genre}</span>
-                  <span class="text-xs font-semibold text-white bg-white/15 backdrop-blur border border-white/25 px-3 py-1.5 rounded-full">{game.publisher}</span>
+                  <span class="text-xs font-semibold text-white bg-white/15 backdrop-blur border border-white/25 px-3 py-1.5 rounded-full">{post.tag}</span>
+                  <span class="text-xs font-semibold text-white bg-white/15 backdrop-blur border border-white/25 px-3 py-1.5 rounded-full">{post.dateText}</span>
                 </div>
               </div>
             </a>
           ))}
         </div>
         <div class="flex justify-center gap-1.5 mt-3 lg:hidden">
-          {candidates.map(({ game }) => (
-            <button aria-label={`Hiện ${game.name}`} aria-pressed={game.slug === activeSlug ? 'true' : 'false'} data-dot={game.slug} hidden={!shownSlugs.has(game.slug)} class={`hero-dot h-1.5 rounded-full transition-all ${game.slug === activeSlug ? 'w-6 bg-tap' : 'w-1.5 bg-black/20 dark:bg-white/30'}`}></button>
+          {latestPosts.map((post) => (
+            <button aria-label={`Hiện ${post.title}`} aria-pressed={post.slug === activeSlug ? 'true' : 'false'} data-dot={post.slug} class={`hero-dot h-1.5 rounded-full transition-all ${post.slug === activeSlug ? 'w-6 bg-tap' : 'w-1.5 bg-black/20 dark:bg-white/30'}`}></button>
           ))}
         </div>
       </div>
       <div class="hidden lg:block relative">
         <div class="absolute inset-0 overflow-y-auto fadeb space-y-1 pb-10" style="scrollbar-width:none">
-          {candidates.map(({ game }) => (
-            <button type="button" aria-pressed={game.slug === activeSlug ? 'true' : 'false'} data-pl={game.slug} hidden={!shownSlugs.has(game.slug)} class={`hero-pl w-full flex items-center gap-3 p-2 rounded-xl text-left transition ${game.slug === activeSlug ? 'bg-tap/10 ring-1 ring-inset ring-tap/35' : 'hover:bg-black/5 dark:hover:bg-white/5'}`}>
-              <span class="w-36 aspect-[16/10] rounded-lg overflow-hidden relative shrink-0 block">
-                {heroArt(game) && <img src={heroArt(game)} alt={game.name} loading="lazy" class="absolute inset-0 w-full h-full object-cover" />}
+          {latestPosts.map((post) => (
+            <button type="button" aria-pressed={post.slug === activeSlug ? 'true' : 'false'} data-pl={post.slug} class={`hero-pl w-full flex items-center gap-3 p-2 rounded-xl text-left transition ${post.slug === activeSlug ? 'bg-tap/10 ring-1 ring-inset ring-tap/35' : 'hover:bg-black/5 dark:hover:bg-white/5'}`}>
+              <span class="w-36 aspect-video rounded-lg overflow-hidden relative shrink-0 block">
+                {heroArt(post) && <img src={heroArt(post)} alt="" loading="lazy" class="absolute inset-0 w-full h-full object-contain" />}
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block font-bold truncate">{game.name}</span>
-                <span class="block text-xs muted mt-1 truncate">{game.genre}{(game.rating ?? game.provisionalRating) != null ? ` · ★ ${(game.rating ?? game.provisionalRating)?.toFixed(1)}` : ` · ${game.publisher}`}</span>
+                <span class="block font-bold line-clamp-2">{post.title}</span>
+                <span class="block text-xs muted mt-1 truncate">{[post.tag, post.dateText].filter(Boolean).join(' · ')}</span>
               </span>
             </button>
           ))}
@@ -141,10 +144,21 @@ const jsonLd = [
       </div>
     </div>
 
+    <div class="grid gap-4 sm:grid-cols-2 home-section">
+      {topics.map(topic => (
+        <section id={topic.id} aria-labelledby={`${topic.id}-title`} class="content-panel scroll-mt-24">
+          <h2 id={`${topic.id}-title`} class="section-title mb-3">{topic.title}</h2>
+          {topic.posts.length ? topic.posts.map(post => (
+            <NewsRow post={post} game={gameBySlug[post.gameSlug]} postImg={postImageMap[post.gameSlug]} />
+          )) : <p class="text-sm muted">Chưa có bài trong mục này.</p>}
+        </section>
+      ))}
+    </div>
+
     <!-- ============ THỊNH HÀNH ============ -->
     <section class="content-panel home-section">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="section-title">Xu hướng</h2>
+        <h2 class="section-title">Khám phá game</h2>
       </div>
       <div id="trending-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-8">
         <GameCard game={trending[0]} postImg={postImageMap[trending[0].slug]} />
@@ -174,11 +188,21 @@ const jsonLd = [
             ))}
             <span class="absolute left-2 top-2 text-xs bg-white/90 text-slate-700 rounded-full px-3 py-1 font-medium">Danh sách game</span>
           </div>
-          <h3 class="mt-3 text-xl font-extrabold">Game Mobile đang được chơi nhiều</h3>
+          <h3 class="mt-3 text-xl font-extrabold">Game Mobile đáng khám phá</h3>
           <div class="flex flex-wrap gap-1.5 mt-2">
             {mobileSet.map((g) => <span data-pick-name class="text-xs rounded-full sf muted px-3 py-1">{g.name}</span>)}
           </div>
         </a>
+      </div>
+    </section>
+
+    <section id="tai-game" class="content-panel home-section scroll-mt-24">
+      <h2 class="section-title">Tải game</h2>
+      <p class="mt-2 muted">Chọn nền tảng, rồi mở trang game để xem link tải hiện có.</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a class="chip chip-on" href="/mobile/">Android &amp; iOS</a>
+        <a class="chip" href="/pc/">PC &amp; Console</a>
+        <a class="chip" href="/tim-kiem/">Tìm theo tên game</a>
       </div>
     </section>
 
