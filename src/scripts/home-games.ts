@@ -51,45 +51,42 @@ if (hero) {
     button.addEventListener('click', () => { show(slug); restart(); });
   }
 
-  // Vuốt ngang trên cảm ứng để chuyển slide (mobile). Chỉ nhận vuốt ngang
-  // rõ ràng (tối thiểu 50px, ngang trội hơn dọc) để không chặn cuộn trang.
   const viewport = hero.querySelector<HTMLElement>('.hero-viewport');
-  if (viewport) {
-    let startX = 0;
-    let startY = 0;
-    let tracking = false;
-    let swiped = false;
-    const SWIPE_MIN = 50;
+  if (viewport && candidates.length > 1) {
+    let drag: { id: number; x: number; y: number } | undefined;
+    let suppressClick = false;
 
-    const step = (dir: 1 | -1) => {
-      const index = candidates.findIndex(({ slug }) => slug === active);
-      const next = candidates[(index + dir + candidates.length) % candidates.length];
-      if (next) { show(next.slug); restart(); }
-    };
-
-    viewport.addEventListener('pointerdown', (event) => {
-      if (event.pointerType === 'mouse') return;
-      tracking = true;
-      swiped = false;
-      startX = event.clientX;
-      startY = event.clientY;
+    viewport.addEventListener('dragstart', event => event.preventDefault());
+    viewport.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      suppressClick = false;
+      (event.target as Element).setPointerCapture(event.pointerId);
+      window.clearInterval(rotation);
     });
-    viewport.addEventListener('pointermove', (event) => {
-      if (!tracking) return;
-      const dx = event.clientX - startX;
-      const dy = event.clientY - startY;
-      if (!swiped && Math.abs(dx) >= SWIPE_MIN && Math.abs(dx) > Math.abs(dy)) {
-        swiped = true;
-        tracking = false;
-        step(dx < 0 ? 1 : -1);
+    viewport.addEventListener('pointerup', event => {
+      if (drag?.id !== event.pointerId) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      drag = undefined;
+      suppressClick = Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2;
+      if (suppressClick) {
+        const current = candidates.findIndex(({ slug }) => slug === active);
+        const offset = dx < 0 ? 1 : -1;
+        show(candidates[(current + offset + candidates.length) % candidates.length].slug);
       }
+      restart();
     });
-    const stopTracking = () => { tracking = false; };
-    viewport.addEventListener('pointerup', stopTracking);
-    viewport.addEventListener('pointercancel', stopTracking);
-    // Chặn click bấm nhầm vào link của slide ngay sau cú vuốt.
-    viewport.addEventListener('click', (event) => {
-      if (swiped) { event.preventDefault(); event.stopPropagation(); swiped = false; }
+    viewport.addEventListener('lostpointercapture', event => {
+      if (drag?.id !== event.pointerId) return;
+      drag = undefined;
+      restart();
+    });
+    viewport.addEventListener('click', event => {
+      if (suppressClick && event.detail) {
+        event.preventDefault();
+        suppressClick = false;
+      }
     }, true);
   }
   if (canHover) {
