@@ -73,11 +73,6 @@ const jsonLd = [
         <p>Tìm game hợp gu, học mẹo chơi và đọc trải nghiệm từ cộng đồng.</p>
       </div>
       <div>
-        <form class="home-search" action="/tim-kiem/" method="get" role="search" aria-label="Tìm trên Game Thủ Việt">
-          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-          <input type="search" name="q" aria-label="Tên game hoặc bài viết" placeholder="Tìm game hoặc bài viết…" required maxlength="120" />
-          <button class="btn btn-p" type="submit">Tìm</button>
-        </form>
         <nav aria-label="Tải game theo nền tảng" class="home-platforms">
           <span>Tải game</span>
           <a href="/mobile/">Android &amp; iOS <span aria-hidden="true">↗</span></a>
@@ -155,17 +150,13 @@ const jsonLd = [
   #hero[hidden], #hero [hidden] { display: none; }
   .hero-viewport { touch-action: pan-y; }
 
-  .home-start{display:grid;gap:1.15rem;align-items:center;margin-bottom:1rem;padding:clamp(1rem,3vw,2rem);
+  .home-start{display:grid;gap:.6rem;align-items:center;margin-bottom:1rem;padding:clamp(.85rem,2vw,1.4rem);
     background:linear-gradient(125deg,var(--gate-feature),var(--gate-panel) 72%);
     border:1px solid var(--gate-border);border-top:2px solid #bd493b;border-radius:1.25rem;box-shadow:var(--gate-panel-shadow)}
   .home-start h1{font-size:clamp(1.7rem,4vw,3.3rem);font-weight:900;line-height:1.1;letter-spacing:-.045em}
   .home-start h1 span,.home-platforms a span{color:var(--gate-action)}
   .home-start p{margin-top:.5rem;color:var(--gate-muted)}
-  .home-search{display:flex;align-items:center;gap:.7rem;padding:.35rem .4rem .35rem .8rem;border:1px solid var(--gate-border);border-radius:.9rem;background:var(--gate-panel)}
-  .home-search:focus-within{border-color:var(--gate-action)}
-  .home-search svg{flex:none;color:var(--gate-muted)}
-  .home-search input{width:100%;min-width:0;background:transparent;outline:none;padding:.3rem 0;font-size:1rem}
-  .home-platforms{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .85rem;margin-top:.65rem;font-size:.8rem}
+  .home-platforms{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .85rem;font-size:.8rem}
   .home-platforms>span{color:var(--gate-muted)}
   .home-platforms a{font-weight:700;padding:.35rem 0}
   .home-platforms a:hover{color:var(--gate-action)}
