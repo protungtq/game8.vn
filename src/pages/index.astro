@@ -87,13 +87,23 @@ const jsonLd = [
 >
   <div class="py-6">
 
-    <div class="mb-5">
-      <h1 class="text-2xl sm:text-3xl font-extrabold">Game Thủ Việt</h1>
-      <p class="mt-2 muted">Nơi game thủ tìm game để tải, học cách chơi và chia sẻ trải nghiệm.</p>
-      <nav aria-label="Khám phá Game Thủ Việt" class="mt-4 flex flex-wrap gap-2">
-        {topics.map(topic => <a class="chip" href={`#${topic.id}`}>{topic.title}</a>)}
-        <a class="chip chip-on" href="#tai-game">Tải game</a>
-      </nav>
+    <div class="home-start">
+      <div>
+        <h1>Game Thủ Việt<span aria-hidden="true">.</span></h1>
+        <p>Tìm game hợp gu, học mẹo chơi và đọc trải nghiệm từ cộng đồng.</p>
+      </div>
+      <div>
+        <form class="home-search" action="/tim-kiem/" method="get" role="search" aria-label="Tìm trên Game Thủ Việt">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input type="search" name="q" aria-label="Tên game hoặc bài viết" placeholder="Tìm game hoặc bài viết…" required maxlength="120" />
+          <button class="btn btn-p" type="submit">Tìm</button>
+        </form>
+        <nav aria-label="Tải game theo nền tảng" class="home-platforms">
+          <span>Tải game</span>
+          <a href="/mobile/">Android &amp; iOS <span aria-hidden="true">↗</span></a>
+          <a href="/pc/">PC &amp; Console <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
     </div>
 
     <!-- ============ HERO ============ -->
@@ -144,16 +154,26 @@ const jsonLd = [
       </div>
     </div>
 
-    <div class="grid gap-4 sm:grid-cols-2 home-section">
-      {topics.map(topic => (
-        <section id={topic.id} aria-labelledby={`${topic.id}-title`} class="content-panel scroll-mt-24">
-          <h2 id={`${topic.id}-title`} class="section-title mb-3">{topic.title}</h2>
-          {topic.posts.length ? topic.posts.map(post => (
-            <NewsRow post={post} game={gameBySlug[post.gameSlug]} postImg={postImageMap[post.gameSlug]} />
-          )) : <p class="text-sm muted">Chưa có bài trong mục này.</p>}
+    <section class="content-panel home-section home-reading" id="goc-game-thu" aria-labelledby="reading-title">
+      <div class="reading-head">
+        <h2 id="reading-title" class="section-title">Góc game thủ</h2>
+        <a href="/cap-nhat/" class="text-sm font-semibold text-tap">Tất cả bài viết →</a>
+      </div>
+      <div id="reading-filters" role="group" aria-label="Lọc bài theo chuyên mục" hidden>
+        <button class="chip chip-on" type="button" data-reading="moi-nhat" aria-controls="reading-moi-nhat" aria-pressed="true">Mới nhất</button>
+        {topics.map(topic => <button class="chip" type="button" data-reading={topic.id} aria-controls={`reading-${topic.id}`} aria-pressed="false">{topic.title}</button>)}
+      </div>
+      {[{ id: 'moi-nhat', title: 'Mới nhất', posts: latestPosts }, ...topics].map(topic => (
+        <section id={`reading-${topic.id}`} data-reading-panel={topic.id} aria-label={topic.title}>
+          <h3 class="reading-fallback-title">{topic.title}</h3>
+          {topic.posts.length ? (
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5">
+              {topic.posts.map(post => <NewsRow post={post} game={gameBySlug[post.gameSlug]} postImg={postImageMap[post.gameSlug]} />)}
+            </div>
+          ) : <p class="reading-empty">Chưa có bài trong mục này.</p>}
         </section>
       ))}
-    </div>
+    </section>
 
     <!-- ============ THỊNH HÀNH ============ -->
     <section class="content-panel home-section">
@@ -196,16 +216,6 @@ const jsonLd = [
       </div>
     </section>
 
-    <section id="tai-game" class="content-panel home-section scroll-mt-24">
-      <h2 class="section-title">Tải game</h2>
-      <p class="mt-2 muted">Chọn nền tảng, rồi mở trang game để xem link tải hiện có.</p>
-      <div class="mt-4 flex flex-wrap gap-2">
-        <a class="chip chip-on" href="/mobile/">Android &amp; iOS</a>
-        <a class="chip" href="/pc/">PC &amp; Console</a>
-        <a class="chip" href="/tim-kiem/">Tìm theo tên game</a>
-      </div>
-    </section>
-
     <!-- ============ GAME MOBILE ============ -->
     <section class="content-panel home-section">
       <div class="flex items-center justify-between mb-4">
@@ -232,26 +242,53 @@ const jsonLd = [
       </div>
     </section>
 
-    <!-- ============ CẬP NHẬT MỚI ============ -->
-    {latestPosts.length > 0 && (
-      <section class="content-panel home-section">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="section-title">Cập nhật mới</h2>
-          <a href="/cap-nhat/" class="text-sm font-semibold muted hover:text-tap flex items-center">Xem thêm
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4">
-          {latestPosts.map((p) => <NewsRow post={p} game={gameBySlug[p.gameSlug]} postImg={postImageMap[p.gameSlug]} />)}
-        </div>
-      </section>
-    )}
   </div>
 </Layout>
 
 <style>
   #hero[hidden], #hero [hidden] { display: none; }
   .hero-viewport { touch-action: pan-y; }
+
+  .home-start{display:grid;gap:1.15rem;align-items:center;margin-bottom:1rem;padding:clamp(1rem,3vw,2rem);
+    background:linear-gradient(125deg,var(--gate-feature),var(--gate-panel) 72%);
+    border:1px solid var(--gate-border);border-top:2px solid #bd493b;border-radius:1.25rem;box-shadow:var(--gate-panel-shadow)}
+  .home-start h1{font-size:clamp(1.7rem,4vw,3.3rem);font-weight:900;line-height:1.1;letter-spacing:-.045em}
+  .home-start h1 span,.home-platforms a span{color:var(--gate-action)}
+  .home-start p{margin-top:.5rem;color:var(--gate-muted)}
+  .home-search{display:flex;align-items:center;gap:.7rem;padding:.35rem .4rem .35rem .8rem;border:1px solid var(--gate-border);border-radius:.9rem;background:var(--gate-panel)}
+  .home-search:focus-within{border-color:var(--gate-action)}
+  .home-search svg{flex:none;color:var(--gate-muted)}
+  .home-search input{width:100%;min-width:0;background:transparent;outline:none;padding:.3rem 0;font-size:1rem}
+  .home-platforms{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .85rem;margin-top:.65rem;font-size:.8rem}
+  .home-platforms>span{color:var(--gate-muted)}
+  .home-platforms a{font-weight:700;padding:.35rem 0}
+  .home-platforms a:hover{color:var(--gate-action)}
+  .reading-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+  #reading-filters:not([hidden]){display:flex;gap:.5rem;overflow-x:auto;padding:.6rem .15rem .55rem;margin:.35rem -.15rem 0}
+  #reading-filters .chip{flex:none;min-height:2.5rem}
+  .home-reading[data-enhanced] .reading-fallback-title{display:none}
+  .reading-fallback-title{font-weight:700;margin-block:1rem .25rem}
+  .reading-empty{color:var(--gate-muted);padding-block:1rem;font-size:.875rem}
+  @media(min-width:850px){.home-start{grid-template-columns:1.17fr 1fr}}
 </style>
 
 <script src="../scripts/home-games.ts"></script>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('#reading-filters');
+  if (filters) {
+    const buttons = [...filters.querySelectorAll<HTMLButtonElement>('[data-reading]')];
+    const panels = [...document.querySelectorAll<HTMLElement>('[data-reading-panel]')];
+    function selectReading(button: HTMLButtonElement) {
+      for (const item of buttons) {
+        item.setAttribute('aria-pressed', String(item === button));
+        item.classList.toggle('chip-on', item === button);
+      }
+      for (const panel of panels) panel.hidden = panel.dataset.readingPanel !== button.dataset.reading;
+    }
+    for (const button of buttons) button.addEventListener('click', () => selectReading(button));
+    selectReading(buttons[0]);
+    filters.closest('.home-reading')?.setAttribute('data-enhanced', '');
+    filters.hidden = false;
+  }
+</script>
