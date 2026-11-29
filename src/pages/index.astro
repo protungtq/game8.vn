@@ -54,7 +54,7 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new URL('/#website', site).href,
     name: 'Game Thủ Việt', url: siteUrl, description: siteDescription, inLanguage: 'vi-VN', publisher: { '@id': publisherId } },
   { '@context': 'https://schema.org', '@type': 'Organization', '@id': publisherId, name: 'Game Thủ Việt',
-    url: siteUrl, logo: new URL('/favicon.svg', site).href },
+    url: siteUrl, logo: new URL('/brand/gamethuviet-logo.webp', site).href },
 ];
 ---
 
@@ -67,19 +67,7 @@ const jsonLd = [
 >
   <div class="py-6">
 
-    <div class="home-start">
-      <div>
-        <h1>Game Thủ Việt<span aria-hidden="true">.</span></h1>
-        <p>Tìm game hợp gu, học mẹo chơi và đọc trải nghiệm từ cộng đồng.</p>
-      </div>
-      <div>
-        <nav aria-label="Tải game theo nền tảng" class="home-platforms">
-          <span>Tải game</span>
-          <a href="/mobile/">Android &amp; iOS <span aria-hidden="true">↗</span></a>
-          <a href="/pc/">PC &amp; Console <span aria-hidden="true">↗</span></a>
-        </nav>
-      </div>
-    </div>
+    <h1 class="sr-only">Game Thủ Việt</h1>
 
     <!-- ============ HERO ============ -->
     <div id="hero" hidden={!heroPosts.length} aria-label="Bài viết mới và nổi bật" class="game-feature p-2.5 grid lg:grid-cols-[1fr_340px] gap-3">
@@ -150,19 +138,8 @@ const jsonLd = [
   #hero[hidden], #hero [hidden] { display: none; }
   .hero-viewport { touch-action: pan-y; }
 
-  .home-start{display:grid;gap:.6rem;align-items:center;margin-bottom:1rem;padding:clamp(.85rem,2vw,1.4rem);
-    background:linear-gradient(125deg,var(--gate-feature),var(--gate-panel) 72%);
-    border:1px solid var(--gate-border);border-top:2px solid #bd493b;border-radius:1.25rem;box-shadow:var(--gate-panel-shadow)}
-  .home-start h1{font-size:clamp(1.7rem,4vw,3.3rem);font-weight:900;line-height:1.1;letter-spacing:-.045em}
-  .home-start h1 span,.home-platforms a span{color:var(--gate-action)}
-  .home-start p{margin-top:.5rem;color:var(--gate-muted)}
-  .home-platforms{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .85rem;font-size:.8rem}
-  .home-platforms>span{color:var(--gate-muted)}
-  .home-platforms a{font-weight:700;padding:.35rem 0}
-  .home-platforms a:hover{color:var(--gate-action)}
   .reading-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
   .reading-empty{color:var(--gate-muted);padding-block:1rem;font-size:.875rem}
-  @media(min-width:850px){.home-start{grid-template-columns:1.17fr 1fr}}
   .hero-hot{border-radius:999px;background:#a62b22;color:white;padding:.3rem .75rem;font-size:.75rem;font-weight:800}
 </style>
 
