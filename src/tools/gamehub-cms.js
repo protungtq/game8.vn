@@ -1,3 +1,4 @@
+import { postCategories, matchesPostTopic } from '../lib/postTopics.js';
 import { createPostEditor, safeWebUrl } from "./post-editor.js";
 import { parse, stringify } from "yaml";
 import { DEFAULT_FEATURE_HOURS, featureWindow } from "../lib/featured.js";
@@ -249,8 +250,14 @@ function buildMarkdown() {
     ? values[key] === dateInput(original[key]) ? original[key] : values[key] + ":00+07:00"
     : "";
   const originalTags = Array.isArray(original.tags) ? original.tags : [];
-  const tags = values.tags === originalTags.join(", ")
+  let tags = values.tags === originalTags.join(", ")
     ? originalTags : values.tags.split(",").map((tag) => tag.trim()).filter(Boolean);
+  const previousCategory = postCategories.find(topic => matchesPostTopic(topic, originalTags));
+  const selectedCategory = postCategories.find(topic => topic.id === P("pcategory").value);
+  if (selectedCategory !== previousCategory) {
+    tags = tags.filter(tag => !postCategories.some(topic => matchesPostTopic(topic, [tag])));
+    if (selectedCategory) tags.unshift(selectedCategory.title);
+  }
   const originalSource = typeof original.source === "object" ? original.source : {};
   const source = { ...originalSource };
   delete source.name;
@@ -276,6 +283,8 @@ function buildMarkdown() {
 
 function fillPost(metadata, body, slug = "") {
   original = metadata;
+  const tags = Array.isArray(metadata.tags) ? metadata.tags : [];
+  P("pcategory").value = postCategories.find(topic => matchesPostTopic(topic, tags))?.id ?? "";
   const values = {
     ...metadata,
     date: dateInput(metadata.date),
@@ -382,6 +391,7 @@ P("ptitle").addEventListener("input", () => {
 });
 P("pslug").addEventListener("input", () => { slugEdited = true; });
 P("pgame").addEventListener("change", showGameLink);
+P("pcategory").addEventListener("change", saveDraft);
 P("reset-slug").onclick = () => {
   slugEdited = false;
   P("pslug").value = slugify(P("ptitle").value);

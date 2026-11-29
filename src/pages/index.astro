@@ -5,12 +5,12 @@ import { getCollection } from 'astro:content';
 import games from '../data/games.json';
 import { gameImage, latestPostImageMap } from '../lib/gameArt';
 import { sample } from '../lib/sample';
+import { postTopics, normalizeTag, matchesPostTopic, updateTopic } from '../lib/postTopics.js';
 
 // ===== Bài viết mới nhất =====
 const fmtDate = (d: any) =>
   d ? new Date(d).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
 const gameBySlug = Object.fromEntries(games.map((g) => [g.slug, g]));
-const normalizeTag = (tag: string) => tag.trim().normalize().toLowerCase();
 const allPostVMs = (await getCollection('posts'))
   .map((p) => ({
     slug: p.id.replace(/\.(md|mdx)$/i, ''),
@@ -31,18 +31,13 @@ const heroPosts = [...allPostVMs.filter(post => post.hot), ...allPostVMs.filter(
 const heroArt = (post: typeof allPostVMs[number]) =>
   post.image || gameImage(gameBySlug[post.gameSlug], postImageMap[post.gameSlug]);
 const activeSlug = heroPosts[0]?.slug;
-const topics = [
-  { id: 'trai-nghiem', title: 'Trải nghiệm game', tags: ['trải nghiệm', 'trải nghiệm game', 'chơi thử', 'đánh giá', 'đánh giá game', 'review'] },
-  { id: 'huong-dan', title: 'Hướng dẫn chơi', tags: ['hướng dẫn', 'hướng dẫn chơi', 'cẩm nang', 'mẹo', 'mẹo chơi', 'thủ thuật', 'mẹo & thủ thuật', 'tips & tricks'] },
-  { id: 'cong-dong', title: 'Cộng đồng game', tags: ['cộng đồng', 'cộng đồng game', 'cộng đồng game thủ', 'game thủ', 'esports', 'sự kiện cộng đồng'] },
-];
 const sections = [
   { id: 'xu-huong', title: 'Xu hướng', posts: sample(allPostVMs, 6) },
-  ...topics.map(topic => ({
+  ...postTopics.map(topic => ({
     ...topic,
-    posts: allPostVMs.filter(post => post.tags.some(tag => topic.tags.includes(normalizeTag(tag)))).slice(0, 6),
+    posts: allPostVMs.filter(post => matchesPostTopic(topic, post.tags)).slice(0, 6),
   })),
-  { id: 'cap-nhat-moi', title: 'Cập nhật mới', posts: latestPosts },
+  { ...updateTopic, posts: latestPosts },
 ];
 
 const site = Astro.site ?? Astro.url;

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { postTopics, updateTopic } from '../lib/postTopics.js';
 import games from '../data/games.json';
 import { absoluteImage } from '../lib/seo';
 
@@ -26,22 +27,22 @@ const gameBySlug = Object.fromEntries(games.map((g) => [g.slug, g]));
 
 // ===== Điều hướng =====
 const path = Astro.url.pathname;
-const NAV = [
-  { href: '/', label: 'Trang chủ', icon: '<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>' },
-  { href: '/mobile/', label: 'Game Mobile', icon: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>' },
-  { href: '/pc/', label: 'PC / Console', icon: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>' },
-  { href: '/cap-nhat/', label: 'Cập nhật mới', icon: '<path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/>' },
-];
-const communityNav = [
-  { href: '/#trai-nghiem', label: 'Trải nghiệm game', short: 'Trải nghiệm', icon: '<rect x="3" y="7" width="18" height="10" rx="4"/><path d="M7 12h4m-2-2v4m6-2h.01m3 0h.01"/>' },
-  { href: '/#huong-dan', label: 'Hướng dẫn chơi', short: 'Hướng dẫn', icon: '<path d="M4 5h5a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-5a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h5z"/>' },
-  { href: '/#cong-dong', label: 'Cộng đồng game', short: 'Cộng đồng', icon: '<path d="M20 11a7 7 0 0 1-7 7H6l-3 3V11a7 7 0 0 1 7-7h3a7 7 0 0 1 7 7zM8 11h.01m4 0h.01m4 0h.01"/>' },
-];
-const mobileNav = [
-  { ...NAV[0], short: 'Trang chủ' },
-  ...communityNav,
-  { ...NAV[3], short: 'Cập nhật' },
-];
+const homeNav = { href: '/', label: 'Trang chủ', icon: '<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>' };
+const updateNav = { href: '/cap-nhat/', label: updateTopic.title, short: 'Cập nhật', icon: '<path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/>' };
+const communityIcons = {
+  'trai-nghiem': '<rect x="3" y="7" width="18" height="10" rx="4"/><path d="M7 12h4m-2-2v4m6-2h.01m3 0h.01"/>',
+  'huong-dan': '<path d="M4 5h5a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-5a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h5z"/>',
+  'cong-dong': '<path d="M20 11a7 7 0 0 1-7 7H6l-3 3V11a7 7 0 0 1 7-7h3a7 7 0 0 1 7 7zM8 11h.01m4 0h.01m4 0h.01"/>',
+};
+const communityNav = postTopics.map(topic => ({
+  href: `/#${topic.id}`,
+  label: topic.title,
+  short: topic.short,
+  icon: communityIcons[topic.id as keyof typeof communityIcons],
+}));
+const trendNav = { href: '/#xu-huong', label: 'Xu hướng', icon: '<path d="m3 17 6-6 4 4 7-8m-5 0h5v5"/>' };
+const NAV = [homeNav, trendNav, ...communityNav, updateNav];
+const mobileNav = [{ ...homeNav, short: homeNav.label }, ...communityNav, updateNav];
 const detailGame = path.startsWith('/game/') ? gameBySlug[path.split('/')[2]] : undefined;
 const activePath = detailGame ? (detailGame.category === 'mobile' ? '/mobile/' : '/pc/') : path;
 const isActive = (href: string) =>
@@ -106,7 +107,7 @@ const isActive = (href: string) =>
       </a>
       <nav aria-label="Điều hướng chính" class="hidden lg:flex shrink-0 gap-1 text-sm font-semibold">
         {NAV.map((n) => (
-          <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined} class="px-4 h-10 grid place-items-center whitespace-nowrap rounded-full transition hover:bg-black/5 dark:hover:bg-white/10">{n.label}</a>
+          <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined} class="px-2 xl:px-3 h-10 grid place-items-center whitespace-nowrap rounded-full transition hover:bg-black/5 dark:hover:bg-white/10">{n.label}</a>
         ))}
       </nav>
       <button id="search-toggle" type="button" aria-label="Tìm kiếm" aria-controls="header-search" aria-expanded="false" class="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-full sf hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tap dark:hover:bg-white/15 lg:hidden">
@@ -256,6 +257,9 @@ const isActive = (href: string) =>
     }
     searchToggle.addEventListener('click', function () {
       setMobileSearch(searchToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    headerMenu.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.closest('a')) headerMenu.open = false;
     });
     headerMenu.addEventListener('toggle', function () {
       if (headerMenu.open) setMobileSearch(false);
