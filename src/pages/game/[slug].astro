@@ -1,9 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import NewsRow from '../../components/NewsRow.astro';
+import GameGallery from '../../components/GameGallery.astro';
 import { getCollection } from 'astro:content';
 import games from '../../data/games.json';
-import { gameArt, latestPostImageMap } from '../../lib/gameArt';
+import { absoluteImage } from '../../lib/seo';
+import { gameSearchMetadata } from '../../lib/gameSeo';
+import { gameArt, gameImage, latestPostImageMap } from '../../lib/gameArt';
 
 export async function getStaticPaths() {
   const entries = await getCollection('posts');
@@ -14,7 +17,7 @@ export async function getStaticPaths() {
     title: p.data.title,
     description: p.data.description || '',
     image: p.data.image || '',
-    tag: (p.data.tags && p.data.tags[0]) || 'Cập nhật',
+    tag: (p.data.tags && p.data.tags[0]) || 'Bài viết',
     tags: p.data.tags || [],
     dateText: fmt(p.data.date),
     _ts: p.data.date ? new Date(p.data.date).getTime() : 0,
@@ -47,19 +50,25 @@ const relatedGames = games
   })
   .slice(0, 4);
 
+const site = Astro.site ?? Astro.url;
+const gameUrl = new URL(Astro.url.pathname, site).href;
+const shareImage = absoluteImage(gameImage(game, postImg), site);
+const { title: seoTitle, description } = gameSearchMetadata(game, catLabel);
+
+const videoLabel = game.trailerType === 'gameplay' ? 'Video trải nghiệm' : game.trailerType === 'intro' ? 'Video giới thiệu' : 'Trailer';
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "VideoGame",
     "name": game.name,
-    "description": game.description,
+    "description": game.description?.trim() || description,
     "genre": game.genre,
     "gamePlatform": game.platforms,
     "applicationCategory": "Game",
     "inLanguage": "vi-VN",
-    "url": `https://game8.vn/game/${game.slug}/`,
-    "publisher": { "@type": "Organization", "name": game.publisher },
-    ...((game.cover || game.icon) && { "image": game.cover || game.icon }),
+    "url": gameUrl,
+    ...(game.publisher && { "publisher": { "@type": "Organization", "name": game.publisher } }),
+    ...(shareImage && { "image": shareImage }),
     ...(typeof game.rating === 'number' && {
       "aggregateRating": {
         "@type": "AggregateRating",
@@ -69,22 +78,17 @@ const jsonLd = [
         "ratingCount": 1,
       },
     }),
-    ...(game.trailer && {
-      "trailer": {
-        "@type": "VideoObject",
-        "name": `Trailer ${game.name}`,
-        "embedUrl": game.trailer,
-        "thumbnailUrl": gameArt(game),
-      },
-    }),
+    // Không gắn VideoObject cho trailer: Google yêu cầu uploadDate + description
+    // cho kết quả video, mà trailer không phải nội dung chính của trang hub
+    // (GSC báo thiếu 2 trường này trên 901 trang hub ngày 22/11/2026).
   },
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://game8.vn/" },
-      { "@type": "ListItem", "position": 2, "name": catLabel, "item": `https://game8.vn${catHref}` },
-      { "@type": "ListItem", "position": 3, "name": game.name, "item": `https://game8.vn/game/${game.slug}/` },
+      { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": new URL('/', site).href },
+      { "@type": "ListItem", "position": 2, "name": catLabel, "item": new URL(catHref, site).href },
+      { "@type": "ListItem", "position": 3, "name": game.name, "item": gameUrl },
     ],
   },
 ];
@@ -97,8 +101,7 @@ function youtubeEmbed(url: string): string {
 
 const embedUrl = youtubeEmbed(game.trailer);
 
-// Điểm đánh giá: điền tay trong dữ liệu (rating), hiển thị 1 chữ số lẻ + sao
-const ratingVal = typeof game.rating === 'number' ? game.rating : null;
+const ratingVal = game.rating ?? game.provisionalRating;
 const filledStars = ratingVal != null ? Math.round(ratingVal / 2) : 0;
 const starPath = 'M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z';
 
@@ -115,29 +118,31 @@ for (const p of game.platforms || []) {
   else platTokens.push(p);
 }
 type Act = { href: string; label: string; kind: string };
-const primary: Act | null = game.android
-  ? { href: game.android, label: 'Tải xuống', kind: 'android' }
-  : game.ios
-    ? { href: game.ios, label: 'Tải xuống', kind: 'ios' }
-    : game.website
-      ? { href: game.website, label: isMobile ? 'Trang chủ game' : 'Tải xuống', kind: 'web' }
-      : null;
-const secondary: Act[] = [
-  game.android && primary?.kind !== 'android' ? { href: game.android, label: 'Tải Android', kind: 'android' } : null,
-  game.ios && primary?.kind !== 'ios' ? { href: game.ios, label: 'Tải iOS', kind: 'ios' } : null,
-  game.website && primary?.kind !== 'web' ? { href: game.website, label: 'Trang chủ game', kind: 'web' } : null,
-].filter(Boolean) as Act[];
+const websiteLabel = /^https?:\/\/(?:[a-z0-9-]+\.)?facebook\.com(?:[/:?#]|$)/i.test(game.website || '')
+  ? 'Fanpage'
+  : 'Trang chủ game';
+const pcDownload = game.pcDownload?.trim() ||
+  (/^https?:\/\/store\.steampowered\.com\/app\/\d+(?:[/?#]|$)/i.test(game.website || '') ? game.website : '');
+const downloads: Act[] = [];
+if (game.android?.trim()) downloads.push({ href: game.android.trim(), label: 'Android', kind: 'android' });
+if (game.ios?.trim()) downloads.push({ href: game.ios.trim(), label: 'iOS', kind: 'ios' });
+if (pcDownload) downloads.push({ href: pcDownload, label: 'PC', kind: 'win' });
+
+const website: Act | null = game.website && game.website !== pcDownload
+  ? { href: game.website, label: websiteLabel, kind: 'web' }
+  : null;
+const mobileActions = downloads.length ? downloads : website ? [website] : [];
+
 ---
 
 <Layout
-  title={game.seoTitle || `${game.name} | Game8`}
-  description={game.seoDescription || game.description}
+  title={seoTitle}
+  description={description}
   keywords={game.seoKeywords}
-  ogImage={game.cover || game.icon}
-  ogType="article"
+  ogImage={shareImage}
   jsonLd={jsonLd}
 >
-  <div class="max-w-[1280px] mx-auto px-4 py-6">
+  <div class="py-6">
     <!-- Breadcrumb -->
     <div class="text-sm muted mb-5 flex items-center gap-1.5 flex-wrap">
       <a href="/" class="hover:text-tap">Trang chủ</a><span>›</span>
@@ -145,6 +150,8 @@ const secondary: Act[] = [
       <span class="font-semibold text-[#15171a] dark:text-white">{game.name}</span>
     </div>
 
+    <header class="game-feature p-4 sm:p-6 lg:p-7">
+    <h1 class="sr-only">{game.name}</h1>
     <!-- Đầu trang game (mobile, kiểu app-store) -->
     <div class="sm:hidden">
       <div class="flex gap-3.5">
@@ -154,7 +161,7 @@ const secondary: Act[] = [
           <div class="w-[72px] h-[72px] rounded-[20%] bg-gradient-to-br from-tap to-cyan-500 grid place-items-center text-white text-3xl font-black shrink-0 shadow">{game.name.charAt(0)}</div>
         )}
         <div class="min-w-0 flex-1">
-          <h1 class="text-xl font-extrabold leading-snug line-clamp-2">{game.name}</h1>
+          <p aria-hidden="true" class="text-xl font-extrabold leading-snug line-clamp-2">{game.name}</p>
           <div class="mt-1 flex items-center gap-1.5 text-xs muted flex-wrap">
             {platTokens.map((t) => (
               GLYPH[t]
@@ -167,24 +174,25 @@ const secondary: Act[] = [
           <div class="mt-1 text-xs font-bold uppercase tracking-wider text-tap">{game.publisher}</div>
         </div>
       </div>
-      {primary ? (
+      {mobileActions.length ? (
         <div class="relative mt-4">
           <div class="flex gap-2">
-            <a href={primary.href} target="_blank" rel="noopener" class="btn btn-p flex-1 !h-12 !text-base">
-              {primary.kind !== 'web' && GLYPH[primary.kind] && (
-                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d={GLYPH[primary.kind]} /></svg>
-              )}
-              {primary.label}
-            </a>
+            {mobileActions.map((action) => (
+              <a href={action.href} target="_blank" rel="noopener"
+                class:list={['btn btn-p min-w-0 flex-1 !h-12', mobileActions.length === 1 ? '!text-base' : '!px-1 !gap-1 !text-xs']}>
+                {GLYPH[action.kind] && <svg aria-hidden="true" class:list={['fill-current shrink-0', mobileActions.length === 1 ? 'w-5 h-5' : 'w-4 h-4']} viewBox="0 0 24 24"><path d={GLYPH[action.kind]} /></svg>}
+                {mobileActions.length === 1 && action.kind !== 'web' ? 'Tải xuống' : action.label}
+              </a>
+            ))}
             <button id="dl-more" type="button" aria-label="Thêm lựa chọn tải" class="btn btn-s !px-3.5 !h-12 shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </button>
           </div>
           <div id="dl-menu" class="hidden absolute right-0 top-full mt-2 w-60 max-w-[85vw] rounded-2xl bg-white dark:bg-[#1b1e23] ring-1 ring-black/10 dark:ring-white/10 shadow-xl p-1.5 z-30">
-            {secondary.map((a) => (
-              <a href={a.href} target="_blank" rel="noopener" class="flex items-center gap-2 px-3 h-10 rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10">{a.label}</a>
-            ))}
-            {embedUrl && <a href="#trailer" class="flex items-center gap-2 px-3 h-10 rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10">Xem trailer</a>}
+            {downloads.length > 0 && website && (
+              <a href={website.href} target="_blank" rel="noopener" class="flex items-center gap-2 px-3 h-10 rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10">{website.label}</a>
+            )}
+            {embedUrl && <a href="#trailer" class="flex items-center gap-2 px-3 h-10 rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10">Xem {videoLabel.toLowerCase()}</a>}
             <button type="button" class="follow-btn flex items-center gap-2 px-3 h-10 rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10 w-full text-left" data-slug={game.slug}>♡ Theo dõi</button>
           </div>
         </div>
@@ -196,12 +204,12 @@ const secondary: Act[] = [
     <!-- Đầu trang game (màn hình lớn) -->
     <div class="hidden sm:flex flex-row gap-5 sm:gap-7 sm:items-center">
       {game.icon ? (
-        <img src={game.icon} alt={`Icon ${game.name}`} class="w-[136px] h-[136px] rounded-[22.5%] object-cover ring-1 ring-black/10 shrink-0 shadow-lg" loading="eager" />
+        <img src={game.icon} alt={`Icon ${game.name}`} class="w-[136px] h-[136px] rounded-[22.5%] object-cover ring-1 ring-black/10 shrink-0 shadow-sm" loading="eager" />
       ) : (
         <div class="w-[136px] h-[136px] rounded-[22.5%] bg-gradient-to-br from-tap to-cyan-500 grid place-items-center text-white text-5xl font-black shrink-0 shadow-lg">{game.name.charAt(0)}</div>
       )}
       <div class="flex-1 min-w-0">
-        <h1 class="text-3xl sm:text-4xl font-extrabold">{game.name}</h1>
+        <p aria-hidden="true" class="text-3xl sm:text-4xl font-extrabold">{game.name}</p>
         <div class="muted text-sm mt-1">{game.publisher}</div>
         <div class="flex flex-wrap gap-2 mt-3">
           {[game.genre, ...(game.platforms || [])].map((t) => (
@@ -209,22 +217,22 @@ const secondary: Act[] = [
           ))}
         </div>
         <div class="flex gap-2 mt-4 flex-wrap">
-          {game.android && (
-            <a href={game.android} target="_blank" rel="noopener" class="btn btn-p">Tải Android</a>
+          {downloads.map(({ href, kind, label }) => (
+            <a href={href} target="_blank" rel="noopener" class="btn btn-p">
+              <svg aria-hidden="true" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d={GLYPH[kind]} /></svg>
+              Tải {label}
+            </a>
+          ))}
+          {website && downloads.length === 0 && (
+            <a href={website.href} target="_blank" rel="noopener" class="btn btn-p">{website.label}</a>
           )}
-          {game.ios && (
-            <a href={game.ios} target="_blank" rel="noopener" class="btn btn-s">Tải iOS</a>
-          )}
-          {!game.android && !game.ios && game.website && (
-            <a href={game.website} target="_blank" rel="noopener" class="btn btn-p">{isMobile ? 'Trang chủ game' : 'Tải game'}</a>
-          )}
-          {embedUrl && <a href="#trailer" class="btn btn-s">Xem trailer</a>}
+          {embedUrl && <a href="#trailer" class="btn btn-s">Xem {videoLabel.toLowerCase()}</a>}
           <button type="button" data-slug={game.slug} class="btn btn-o follow-btn">♡ Theo dõi</button>
         </div>
       </div>
       {ratingVal != null && (
-        <div class="sf rounded-2xl px-7 py-4 text-center shrink-0 sm:ml-auto">
-          <div class="text-5xl font-extrabold text-tap leading-none">{ratingVal.toFixed(1)}</div>
+        <div class="game-panel min-w-28 px-4 py-4 text-center shrink-0 lg:px-6">
+          <div class="leading-none text-tap"><span class="text-4xl font-extrabold">{ratingVal.toFixed(1)}</span><span class="ml-1 text-xs font-semibold muted">/ 10</span></div>
           <div class="text-amber-400 mt-2 flex justify-center gap-0.5">
             {Array.from({ length: filledStars }).map(() => (
               <svg class="w-3 h-3 fill-current" viewBox="0 0 20 20"><path d={starPath} /></svg>
@@ -233,92 +241,123 @@ const secondary: Act[] = [
               <svg class="w-3 h-3 fill-current opacity-25" viewBox="0 0 20 20"><path d={starPath} /></svg>
             ))}
           </div>
-          <div class="text-xs muted mt-1.5">Điểm đánh giá</div>
+          {game.rating != null && <div class="text-xs muted mt-1.5">Điểm đánh giá</div>}
         </div>
       )}
     </div>
 
-    <!-- Nội dung chính + cột phải -->
-    <div class="grid lg:grid-cols-[1fr_340px] gap-8 mt-9">
-      <div class="space-y-10 min-w-0">
-        {embedUrl && (
-          <section id="trailer">
-            <h2 class="text-xl font-extrabold mb-4">Trailer</h2>
-            <div id="trailer-cover" class="relative aspect-video rounded-2xl overflow-hidden cursor-pointer group ring-1 ring-black/5 dark:ring-white/10" data-embed={embedUrl}>
-              {gameArt(game, postImg) ? (
-                <img src={gameArt(game, postImg)} alt={`Trailer ${game.name}`} loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
-              ) : (
-                <div class="absolute inset-0 bg-gradient-to-br from-slate-600 to-slate-950 grid place-items-center">
-                  {game.icon && <img src={game.icon} alt={game.name} class="h-[72%] aspect-square object-cover rounded-[22%] opacity-80" />}
-                </div>
-              )}
-              <div class="absolute inset-0 bg-black/20"></div>
-              <span class="absolute inset-0 grid place-items-center">
-                <span class="w-16 h-16 rounded-full bg-white grid place-items-center shadow-xl group-hover:scale-110 transition text-tap">
-                  <svg class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-              </span>
-            </div>
-            <div id="trailer-frame" class="hidden relative aspect-video rounded-2xl overflow-hidden">
-              <iframe id="trailer-iframe" title={`Trailer ${game.name}`} class="absolute inset-0 w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </section>
-        )}
+    </header>
 
-        <section>
-          <h2 class="text-xl font-extrabold mb-3">Giới thiệu</h2>
-          <p id="game-desc" class="muted leading-relaxed line-clamp-3 sm:line-clamp-none">{game.description}</p>
+    <!-- Nội dung chính + cột phải -->
+    <div class="content-grid mt-6 lg:mt-8">
+      <div class="space-y-5 sm:space-y-6 min-w-0">
+        <section id="gioi-thieu" class="game-panel scroll-mt-24 p-4 sm:p-5">
+          <h2 class="section-title mb-2">Giới thiệu</h2>
+          <p id="game-desc" class="whitespace-pre-line text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 line-clamp-3 sm:line-clamp-none">{game.description}</p>
           <button id="desc-more" type="button" class="sm:hidden hidden text-tap text-sm font-semibold mt-1">Thêm</button>
         </section>
 
-        <section>
-          <h2 class="text-xl font-extrabold mb-4">Cập nhật mới</h2>
+        {!!game.legacy?.screenshots?.length && (
+          <GameGallery name={game.name} screenshots={game.legacy.screenshots} />
+        )}
+
+        {(embedUrl || gameArt(game, postImg)) && (
+          <section id="trailer" class="game-panel scroll-mt-24 p-3 sm:p-4">
+            <h2 class="section-title mb-3 px-1">{videoLabel}</h2>
+            {embedUrl ? (
+              <>
+                <button type="button" id="trailer-cover" aria-label={`Phát ${videoLabel.toLowerCase()} ${game.name}`} class="relative block w-full aspect-video rounded-xl overflow-hidden group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tap" data-embed={embedUrl}>
+                  {gameArt(game, postImg) ? (
+                    <img src={gameArt(game, postImg)} alt={`${videoLabel} ${game.name}`} loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+                  ) : (
+                    <div class="absolute inset-0 bg-gradient-to-br from-slate-600 to-slate-950 grid place-items-center">
+                      {game.icon && <img src={game.icon} alt={game.name} class="h-[72%] aspect-square object-cover rounded-[22%] opacity-80" />}
+                    </div>
+                  )}
+                  <div class="absolute inset-0 bg-black/20"></div>
+                  <span class="absolute inset-0 grid place-items-center">
+                    <span class="w-16 h-16 rounded-full bg-white grid place-items-center shadow-xl group-hover:scale-110 transition text-tap">
+                      <svg class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                  </span>
+                </button>
+                <div id="trailer-frame" class="hidden relative aspect-video rounded-2xl overflow-hidden">
+                  <iframe id="trailer-iframe" title={`${videoLabel} ${game.name}`} class="absolute inset-0 w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+              </>
+            ) : (
+              <div class="relative block w-full aspect-video rounded-xl overflow-hidden">
+                {gameArt(game, postImg) ? (
+                  <img src={gameArt(game, postImg)} alt={`${videoLabel} ${game.name}`} loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+                ) : (
+                  <div class="absolute inset-0 bg-gradient-to-br from-slate-600 to-slate-950 grid place-items-center">
+                    {game.icon && <img src={game.icon} alt={game.name} class="h-[72%] aspect-square object-cover rounded-[22%] opacity-80" />}
+                  </div>
+                )}
+                <div class="absolute inset-0 bg-black/20"></div>
+                <span class="absolute inset-0 grid place-items-center">
+                  <span class="w-16 h-16 rounded-full bg-white grid place-items-center shadow-xl text-tap">
+                    <svg class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </span>
+              </div>
+            )}
+          </section>
+        )}
+
+        <section id="bai-viet" class="game-panel scroll-mt-24 p-4 sm:p-5">
+          <h2 class="section-title mb-4">Bài viết về game này</h2>
           {relatedPosts.length > 0 ? (
-            <div class="space-y-3">
+            <div class="grid">
               {relatedPosts.map((p: any) => <NewsRow post={p} game={game} postImg={postImg} />)}
             </div>
           ) : (
-            <p class="muted text-sm">Chưa có cập nhật nào về {game.name}. Hãy quay lại sau!</p>
+            <p class="muted text-sm">Mình chưa có bài riêng về {game.name}.</p>
           )}
         </section>
       </div>
 
-      <aside class="space-y-8">
-        <div>
-          <h2 class="text-xl font-extrabold mb-3">Thông tin game</h2>
-          <dl class="sf rounded-2xl px-4 text-sm divide-y divide-black/5 dark:divide-white/10">
-            <div class="flex justify-between gap-3 py-3"><dt class="muted">Nhà phát hành</dt><dd class="font-semibold text-right">{game.publisher}</dd></div>
-            <div class="flex justify-between gap-3 py-3"><dt class="muted">Nền tảng</dt><dd class="font-semibold text-right">{platText}</dd></div>
-            <div class="flex justify-between gap-3 py-3"><dt class="muted">Thể loại</dt><dd class="font-semibold text-right">{game.genre}</dd></div>
+      <aside class="min-w-0 space-y-5 sm:space-y-6">
+        <section id="thong-tin" class="game-panel scroll-mt-24 p-4 sm:p-5">
+          <h2 class="section-title mb-2">Thông tin game</h2>
+          <dl class="text-sm divide-y divide-[var(--gate-border)] dark:divide-white/10">
+            <div class="flex justify-between gap-3 py-3"><dt class="muted">Nhà phát hành</dt><dd class="font-semibold text-right">{game.publisher || 'Chưa rõ'}</dd></div>
+            <div class="flex justify-between gap-3 py-3"><dt class="muted">Nền tảng</dt><dd class="font-semibold text-right">{platText || 'Chưa rõ'}</dd></div>
+            <div class="flex justify-between gap-3 py-3"><dt class="muted">Thể loại</dt><dd class="font-semibold text-right">{game.genre || 'Chưa rõ'}</dd></div>
+            {game.legacy?.status && (
+              <div class="flex justify-between gap-3 py-3"><dt class="muted">Tình trạng lúc lưu trữ</dt><dd class="font-semibold text-right">{game.legacy.status}</dd></div>
+            )}
+            {game.legacy?.releaseDate && (
+              <div class="flex justify-between gap-3 py-3"><dt class="muted">Ngày phát hành</dt><dd class="font-semibold text-right">{game.legacy.releaseDate}</dd></div>
+            )}
           </dl>
-        </div>
-        <div>
-          <h2 class="text-xl font-extrabold mb-3">Có thể bạn thích</h2>
-          <div class="space-y-1">
+        </section>
+        <section class="game-panel p-4 sm:p-5">
+          <h2 class="section-title mb-3">Có thể bạn thích</h2>
+          <div class="space-y-1" data-related-games={game.slug} data-game-genre={game.genre} data-game-mobile={String(isMobile)}>
             {relatedGames.map((x) => (
               <a href={`/game/${x.slug}/`} class="flex items-center gap-3 p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">
-                {x.icon ? (
-                  <img src={x.icon} alt={x.name} loading="lazy" class="w-14 h-14 rounded-[22.5%] object-cover ring-1 ring-black/10 shrink-0" />
-                ) : (
-                  <span class="w-14 h-14 rounded-[22.5%] bg-gradient-to-br from-slate-500 to-slate-800 grid place-items-center text-white font-black shrink-0">{x.name.charAt(0)}</span>
-                )}
-                <span class="min-w-0 flex-1">
-                  <span class="block font-bold text-sm truncate">{x.name}</span>
-                  <span class="block text-xs muted truncate">{x.genre} • {(x.platforms || [])[0] || ''}</span>
+                <span class="relative w-14 h-14 rounded-[22.5%] overflow-hidden bg-gradient-to-br from-slate-500 to-slate-800 grid place-items-center text-white font-black ring-1 ring-black/10 shrink-0" aria-hidden="true">
+                  <span data-game-initial>{x.name.charAt(0)}</span>
+                  <img data-game-icon src={x.icon || undefined} alt="" loading="lazy" hidden={!x.icon} class="absolute inset-0 size-full object-cover" />
                 </span>
-                {typeof x.rating === 'number' && (
-                  <span class="text-base font-extrabold text-tap leading-none shrink-0">{x.rating.toFixed(1)}</span>
-                )}
+                <span class="min-w-0 flex-1">
+                  <span data-game-name class="block font-bold text-sm truncate">{x.name}</span>
+                  <span data-game-meta class="block text-xs muted truncate">{[x.genre, x.platforms?.[0]].filter(Boolean).join(' • ')}</span>
+                </span>
+                <span data-game-score hidden={(x.rating ?? x.provisionalRating) == null} class="text-base font-extrabold text-tap leading-none shrink-0">{(x.rating ?? x.provisionalRating)?.toFixed(1)}</span>
               </a>
             ))}
           </div>
-        </div>
+        </section>
       </aside>
     </div>
   </div>
 </Layout>
 
 <script>
+  import '../../scripts/related-games';
+
   // ===== Trailer: bấm bìa mới nhúng video =====
   const cover = document.getElementById('trailer-cover');
   cover?.addEventListener('click', () => {
@@ -327,7 +366,9 @@ const secondary: Act[] = [
     if (frame && iframe) {
       iframe.src = (cover as HTMLElement).dataset.embed + '?autoplay=1&rel=0';
       frame.classList.remove('hidden');
+      cover.classList.remove('block');
       cover.classList.add('hidden');
+      iframe.focus({ preventScroll: true });
     }
   });
 

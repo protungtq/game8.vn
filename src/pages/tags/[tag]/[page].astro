@@ -1,0 +1,35 @@
+---
+import TagPage from '../../../components/TagPage.astro';
+import { getCollection } from 'astro:content';
+import { latestPostImageMap } from '../../../lib/gameArt';
+import { mapPost, sortPosts, groupPostsByTag, featuredGroups, recentTagLinks, POST_PAGE_SIZE } from '../../../lib/tags';
+
+export async function getStaticPaths({ paginate }) {
+  const entries = await getCollection('posts');
+  const posts = sortPosts(entries.map(({ id, data }) => mapPost(id, data)));
+  const postImageMap = latestPostImageMap(posts);
+  const groups = groupPostsByTag(posts);
+  const navTags = featuredGroups(groups);
+  const recentTags = recentTagLinks(groups);
+
+  return groups.flatMap((group) => {
+    const paginated = paginate(group.posts, {
+      params: { tag: group.slug },
+      props: { tagLabel: group.label, totalPosts: group.posts.length, navTags, recentTags, postImageMap },
+      pageSize: POST_PAGE_SIZE,
+    });
+
+    // Trang 1 được render tại /tags/<tag>/.
+    return paginated.filter((p) => p.params.page !== '1');
+  });
+}
+
+const { page, ...props } = Astro.props;
+const currentPage = page.currentPage;
+const totalPages = page.lastPage;
+const withSlash = (u?: string) => (u && !u.endsWith('/') ? `${u}/` : u);
+const previousHref = withSlash(currentPage === 2 ? `/tags/${Astro.params.tag}/` : page.url.prev);
+const nextHref = withSlash(page.url.next);
+---
+
+<TagPage {...props} posts={page.data} {...{ currentPage, totalPages, previousHref, nextHref }} />
