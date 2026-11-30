@@ -40,7 +40,7 @@ const communityNav = postTopics.map(topic => ({
   short: topic.short,
   icon: communityIcons[topic.id as keyof typeof communityIcons],
 }));
-const trendNav = { href: '/#xu-huong', label: 'Xu hướng', icon: '<path d="m3 17 6-6 4 4 7-8m-5 0h5v5"/>' };
+const trendNav = { href: '/xu-huong/', label: 'Xu hướng', icon: '<path d="m3 17 6-6 4 4 7-8m-5 0h5v5"/>' };
 const NAV = [homeNav, trendNav, ...communityNav, updateNav];
 const mobileNav = [{ ...homeNav, short: homeNav.label }, ...communityNav, updateNav];
 const detailGame = path.startsWith('/game/') ? gameBySlug[path.split('/')[2]] : undefined;
@@ -58,7 +58,7 @@ const isActive = (href: string) =>
   <meta name="description" content={description} />
   {keywords && <meta name="keywords" content={keywords} />}
   <meta name="robots" content={robots} />
-  <meta name="theme-color" content="#fb813e" />
+  <meta name="theme-color" content="#a3dbe5" />
   <link rel="canonical" href={pageUrl} />
 
   <!-- Open Graph -->
@@ -93,7 +93,7 @@ const isActive = (href: string) =>
       if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.classList.toggle('dark', t === 'dark');
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#191512' : '#fb813e');
+      if (m) m.setAttribute('content', t === 'dark' ? '#111d2b' : '#a3dbe5');
     })();
   </script>
 </head>
@@ -171,7 +171,7 @@ const isActive = (href: string) =>
       <div>
         <h4 class="font-bold text-white mb-3">Góc game thủ</h4>
         <ul class="space-y-2 text-sm">
-          <li><a class="hover:text-tap" href="/#xu-huong">Xu hướng</a></li>
+          <li><a class="hover:text-tap" href="/xu-huong/">Xu hướng</a></li>
           {communityNav.map(item => <li><a class="hover:text-tap" href={item.href}>{item.label}</a></li>)}
           <li><a class="hover:text-tap" href="/cap-nhat/">Cập nhật mới</a></li>
         </ul>
@@ -203,7 +203,7 @@ const isActive = (href: string) =>
       document.documentElement.classList.toggle('dark', t === 'dark');
       try { localStorage.setItem('theme', t); } catch (e) {}
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#191512' : '#fb813e');
+      if (m) m.setAttribute('content', t === 'dark' ? '#111d2b' : '#a3dbe5');
     }
     var tgBtn = document.getElementById('tg');
     if (tgBtn) tgBtn.addEventListener('click', function () {

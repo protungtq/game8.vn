@@ -4,19 +4,19 @@
 
 @layer base {
   :root {
-    --gate-canvas: #f5eeee;
-    --gate-chrome: #fff5f7;
-    --gate-header: #ef899c;
-    --gate-panel: #fffafb;
-    --gate-feature: #fbe5eb;
-    --gate-inset: #faeef2;
-    --gate-border: #e9cbd4;
-    --gate-muted: #69505d;
-    --gate-panel-shadow: 0 2px 4px #42220d0d, 0 8px 22px #73421618;
-    --gate-accent: 153 31 62;
-    --gate-action: #991f3e;
-    --gate-action-hover: #781531;
-    --gate-stripe: linear-gradient(90deg, #96183a, #d33359 55%, #f18091);
+    --gate-canvas: #edf3f8;
+    --gate-chrome: #f1f8fb;
+    --gate-header: #a3dbe5;
+    --gate-panel: #fbfdff;
+    --gate-feature: #e2eff6;
+    --gate-inset: #e9f4f8;
+    --gate-border: #cadbe6;
+    --gate-muted: #465e70;
+    --gate-panel-shadow: 0 2px 4px #1435530d, 0 8px 22px #244f7518;
+    --gate-accent: 10 96 125;
+    --gate-action: #0a607d;
+    --gate-action-hover: #084b64;
+    --gate-stripe: linear-gradient(90deg, #0d5273, #087fa5 55%, #53c6da);
     --mobile-nav-height: 3.75rem;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
@@ -28,22 +28,22 @@
     background: var(--gate-canvas);
   }
   html.dark {
-    --gate-canvas: #151118;
-    --gate-chrome: #1b1320;
-    --gate-header: #1b1320;
-    --gate-panel: #241b28;
-    --gate-feature: #302033;
-    --gate-inset: #34273a;
-    --gate-border: #50374d;
-    --gate-card: #332438;
-    --gate-card-border: #65475f;
+    --gate-canvas: #0d1522;
+    --gate-chrome: #111d2b;
+    --gate-header: #111d2b;
+    --gate-panel: #162437;
+    --gate-feature: #192d44;
+    --gate-inset: #21374e;
+    --gate-border: #344f69;
+    --gate-card: #1c3048;
+    --gate-card-border: #395874;
     --gate-card-shadow: inset 0 1px 0 #ffffff08, 0 3px 8px #0003, 0 8px 18px #0003;
-    --gate-muted: #d4b8cb;
+    --gate-muted: #b0c6da;
     --gate-panel-shadow: 0 6px 18px #0005;
-    --gate-accent: 255 159 181;
-    --gate-action: #b32a51;
-    --gate-action-hover: #942040;
-    --gate-stripe: linear-gradient(90deg, #ec4c6d, #ff91aa 60%, #66243f);
+    --gate-accent: 117 222 245;
+    --gate-action: #0b6f91;
+    --gate-action-hover: #085777;
+    --gate-stripe: linear-gradient(90deg, #168fb1, #62ddf2 60%, #165278);
     color-scheme: dark;
   }
   body {
@@ -52,8 +52,8 @@
   }
   html:not(.dark) body {
     background:
-      radial-gradient(ellipse 680px 620px at 0 10px, #ef95ac80, transparent 96%),
-      radial-gradient(ellipse 640px 580px at 100% 0, #f6bbd282, transparent 96%),
+      radial-gradient(ellipse 680px 620px at 0 10px, #a0dce480, transparent 96%),
+      radial-gradient(ellipse 640px 580px at 100% 0, #b7cde782, transparent 96%),
       var(--gate-canvas);
   }
   body::before {
@@ -174,37 +174,37 @@
     background-image: var(--gate-stripe);
   }
   .site-footer {
-    --gate-accent: 255 159 181;
-    background-color: #19121d;
+    --gate-accent: 117 222 245;
+    background-color: #101b29;
   }
   .site-header {
-    background: var(--gate-header) linear-gradient(108deg, var(--gate-header), #f5a2b3 52%, #f4c3d0);
+    background: var(--gate-header) linear-gradient(108deg, var(--gate-header), #b5e4ed 52%, #c4e5f1);
   }
   html.dark .site-header {
-    background: var(--gate-header) linear-gradient(108deg, #3c1e37, #28182b 50%, var(--gate-header));
+    background: var(--gate-header) linear-gradient(108deg, #193e53, #172b40 50%, var(--gate-header));
   }
   html:not(.dark) .site-header {
-    color: #42182b;
-    border-color: #c7658270;
+    color: #132f42;
+    border-color: #588da770;
   }
   html:not(.dark) .site-header :is(.sf, input[type="search"]) {
-    background-color: #fff0f5b8;
+    background-color: #f2fbffb8;
   }
   html:not(.dark) .site-header input::placeholder {
-    color: #674459;
+    color: #35576b;
   }
   html:not(.dark) .site-header nav a[aria-current="page"] {
-    background-color: #fff0f5;
-    color: #851c42;
+    background-color: #eaf9ff;
+    color: #0a5270;
   }
   html.dark .site-header nav a[aria-current="page"] {
-    background: linear-gradient(140deg, #60304d, #47233d);
-    color: #ffe0ed;
+    background: linear-gradient(140deg, #24546c, #203e59);
+    color: #d8f5ff;
     font-weight: 700;
-    box-shadow: inset 0 0 0 1px #b96183, 0 2px 7px #0004;
+    box-shadow: inset 0 0 0 1px #5296b5, 0 2px 7px #0004;
   }
   .game-feature {
-    background-image: linear-gradient(126deg, var(--gate-panel) 8%, var(--gate-feature) 67%, #f9d5e1);
+    background-image: linear-gradient(126deg, var(--gate-panel) 8%, var(--gate-feature) 67%, #d7edf6);
   }
   html.dark .game-feature {
     background-image: linear-gradient(126deg, var(--gate-panel) 8%, var(--gate-feature) 80%);
@@ -222,7 +222,7 @@
   }
   html:not(.dark) .home-section {
     --gate-card: #fff;
-    --gate-card-shadow: 0 2px 5px #6439130d, 0 5px 14px #8447190d;
+    --gate-card-shadow: 0 2px 5px #1842680d, 0 5px 14px #24557e0d;
   }
   :is(.game-card, .collection-card):is(:hover, :focus-visible) {
     border-color: rgb(var(--gate-accent) / .45);

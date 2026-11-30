@@ -32,6 +32,7 @@ export const GET: APIRoute = async ({ site, url }) => {
     { path: '/dieu-khoan/' },
     { path: '/chinh-sach-bao-mat/' },
     { path: '/tags/' },
+    { path: '/xu-huong/' },
     ...postTopics.flatMap(topic => {
       const count = postView.filter(post => matchesPostTopic(topic, post.tags)).length;
       return Array.from({ length: Math.max(1, Math.ceil(count / POST_PAGE_SIZE)) }, (_, index) => ({
