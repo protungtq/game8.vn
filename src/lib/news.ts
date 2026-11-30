@@ -7,7 +7,7 @@ const newsLabels = new Set([...updateTopic.tags, 'ra mắt', 'sự kiện', 'esp
 
 export function isNewsArticle(slug: string, type?: string, tags: string[] = []) {
   const labels = type ? [type, ...tags] : tags;
-  return slug !== 'chao-mung-game8vn'
+  return slug !== 'chao-mung-cac-game-thu-viet'
     && !nonNewsTopics.some(topic => matchesPostTopic(topic, labels))
     && labels.some(label => newsLabels.has(normalizeTag(label)));
 }
