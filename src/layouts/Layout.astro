@@ -27,20 +27,22 @@ const gameBySlug = Object.fromEntries(games.map((g) => [g.slug, g]));
 
 // ===== Điều hướng =====
 const path = Astro.url.pathname;
+const sectionHref = (id: string, categoryPath = `/${id}/`) =>
+  path === '/' ? `#${id}` : categoryPath;
 const homeNav = { href: '/', label: 'Trang chủ', icon: '<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>' };
-const updateNav = { href: '/cap-nhat/', label: updateTopic.title, short: 'Cập nhật', icon: '<path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/>' };
+const updateNav = { href: sectionHref(updateTopic.id, '/cap-nhat/'), label: updateTopic.title, short: 'Cập nhật', icon: '<path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/>' };
 const communityIcons = {
   'trai-nghiem': '<rect x="3" y="7" width="18" height="10" rx="4"/><path d="M7 12h4m-2-2v4m6-2h.01m3 0h.01"/>',
   'huong-dan': '<path d="M4 5h5a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-5a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h5z"/>',
   'cong-dong': '<path d="M20 11a7 7 0 0 1-7 7H6l-3 3V11a7 7 0 0 1 7-7h3a7 7 0 0 1 7 7zM8 11h.01m4 0h.01m4 0h.01"/>',
 };
 const communityNav = postTopics.map(topic => ({
-  href: `/${topic.id}/`,
+  href: sectionHref(topic.id),
   label: topic.title,
   short: topic.short,
   icon: communityIcons[topic.id as keyof typeof communityIcons],
 }));
-const trendNav = { href: '/xu-huong/', label: 'Xu hướng', icon: '<path d="m3 17 6-6 4 4 7-8m-5 0h5v5"/>' };
+const trendNav = { href: sectionHref('xu-huong'), label: 'Xu hướng', icon: '<path d="m3 17 6-6 4 4 7-8m-5 0h5v5"/>' };
 const NAV = [homeNav, trendNav, ...communityNav, updateNav];
 const mobileNav = [{ ...homeNav, short: homeNav.label }, ...communityNav, updateNav];
 const detailGame = path.startsWith('/game/') ? gameBySlug[path.split('/')[2]] : undefined;
@@ -171,9 +173,9 @@ const isActive = (href: string) =>
       <div>
         <h4 class="font-bold text-white mb-3">Góc game thủ</h4>
         <ul class="space-y-2 text-sm">
-          <li><a class="hover:text-tap" href="/xu-huong/">Xu hướng</a></li>
+          <li><a class="hover:text-tap" href={trendNav.href}>Xu hướng</a></li>
           {communityNav.map(item => <li><a class="hover:text-tap" href={item.href}>{item.label}</a></li>)}
-          <li><a class="hover:text-tap" href="/cap-nhat/">Cập nhật mới</a></li>
+          <li><a class="hover:text-tap" href={updateNav.href}>Cập nhật mới</a></li>
         </ul>
       </div>
       <div>
