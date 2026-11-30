@@ -29,7 +29,7 @@ const allPostVMs = (await getCollection('posts'))
 const latestPosts = allPostVMs.slice(0, 6);
 const postImageMap = latestPostImageMap(allPostVMs);
 
-const heroPosts = [...allPostVMs.filter(post => post.hot), ...allPostVMs.filter(post => !post.hot)].slice(0, 6);
+const heroPosts = [...allPostVMs.filter(post => post.hot), ...allPostVMs.filter(post => !post.hot)].slice(0, 5);
 const heroArt = (post: typeof allPostVMs[number]) =>
   post.image || gameImage(gameBySlug[post.gameSlug], postImageMap[post.gameSlug]);
 const activeSlug = heroPosts[0]?.slug;
@@ -102,11 +102,10 @@ const jsonLd = [
           ))}
         </div>
       </div>
-      <div class="hidden lg:block relative">
-        <div class="absolute inset-0 overflow-y-auto fadeb space-y-1 pb-10" style="scrollbar-width:none">
+      <div class="hidden lg:flex flex-col justify-between gap-2 min-w-0">
           {heroPosts.map((post) => (
-            <button type="button" aria-pressed={post.slug === activeSlug ? 'true' : 'false'} data-pl={post.slug} class={`hero-pl w-full flex items-center gap-3 p-2 rounded-xl text-left transition ${post.slug === activeSlug ? 'bg-tap/10 ring-1 ring-inset ring-tap/35' : 'hover:bg-black/5 dark:hover:bg-white/5'}`}>
-              <span class="w-36 aspect-video rounded-lg overflow-hidden relative shrink-0 block">
+            <button type="button" hidden={post.slug === activeSlug} data-pl={post.slug} class="hero-pl flex w-full flex-1 items-center gap-3 rounded-xl border border-[var(--gate-border)] p-2 text-left transition hover:bg-black/5 dark:hover:bg-white/5">
+              <span class="w-[38%] aspect-video rounded-lg overflow-hidden relative shrink-0 block">
                 {heroArt(post) && <img src={heroArt(post)} alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center" />}
               </span>
               <span class="min-w-0 flex-1">
@@ -115,7 +114,6 @@ const jsonLd = [
               </span>
             </button>
           ))}
-        </div>
       </div>
     </div>
 
