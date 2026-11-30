@@ -42,3 +42,21 @@ export function listSchema(base: URL, name: string, entries: { name: string; pat
     })),
   };
 }
+
+export function xmlEscape(value: string) {
+  return value.replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
+  })[char]!);
+}
+
+export function publisherSchema(base: URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': new URL('/#organization', base).href,
+    name: 'Game Thủ Việt',
+    url: new URL('/', base).href,
+    logo: new URL('/favicon-192.png', base).href,
+    email: 'contact@gamethuviet.com',
+  };
+}

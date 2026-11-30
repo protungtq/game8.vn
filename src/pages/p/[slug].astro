@@ -7,8 +7,8 @@ import { getCollection, render } from 'astro:content';
 import games from '../../data/games.json';
 import { gameImage, latestPostImageMap } from '../../lib/gameArt';
 import { tagSlug } from '../../lib/tags';
-import { articleDate, articleDateMetadata, isNewsArticle } from '../../lib/news';
-import { absoluteImage, seoSummary } from '../../lib/seo';
+import { articleBylineDate, articleDateMetadata, isNewsArticle } from '../../lib/news';
+import { absoluteImage, publisherSchema, seoSummary } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -26,17 +26,12 @@ const description = seoSummary(post.data.description?.trim() || title);
 const image = post.data.image ?? '';
 const tags: string[] = post.data.tags || [];
 const tagText = tags[0] || 'Bài viết';
-const publicationDate = articleDate(post.data.date);
 const published = articleDateMetadata(post.data.date);
 const updated = articleDateMetadata(post.data.updated);
-const modified = publicationDate && updated && Date.parse(updated) > publicationDate.getTime() ? updated : undefined;
-const displayDate = (value: string | Date) => new Date(value).toLocaleDateString('vi-VN', {
-  day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh',
-});
-const dateText = publicationDate ? displayDate(publicationDate) : '';
+const modified = published && updated && Date.parse(updated) > Date.parse(published) ? updated : undefined;
 const originalAuthor = (post.data.legacyAuthor || '').trim();
+const editorialTeam = !originalAuthor || originalAuthor === 'Game Thủ Việt';
 const authorName = originalAuthor || 'Game Thủ Việt';
-const editorialTeam = !originalAuthor || /^(9gate|bqt 9gate|admin|administrator)$/i.test(originalAuthor);
 const game = games.find((g) => g.slug === post.data.game);
 const shareImage = absoluteImage(image || gameImage(game), Astro.site ?? Astro.url);
 const BADGES = ['bg-cyan-500', 'bg-violet-500', 'bg-rose-500', 'bg-amber-500', 'bg-emerald-500'];
@@ -80,11 +75,14 @@ const sidebarPosts = allPosts.slice(0, 4).map((p) => ({
 const site = Astro.site ?? Astro.url;
 const articleUrl = new URL(Astro.url.pathname, site).href;
 const homeUrl = new URL('/', site).href;
+const publisher = publisherSchema(site);
 
 const jsonLd = [
+  publisher,
   {
     "@context": "https://schema.org",
-    "@type": published && isNewsArticle(selfSlug, post.data.type) ? "NewsArticle" : "Article",
+    "@type": published && isNewsArticle(selfSlug, post.data.type, tags) ? "NewsArticle" : "BlogPosting",
+    "@id": `${articleUrl}#article`,
     "headline": title,
     "description": description,
     ...(published && { "datePublished": published }),
@@ -94,15 +92,10 @@ const jsonLd = [
     "mainEntityOfPage": { "@type": "WebPage", "@id": articleUrl },
     ...(shareImage && { "image": shareImage }),
     "author": editorialTeam
-      ? { "@type": "Organization", "name": authorName, "url": homeUrl }
+      ? { "@type": "Organization", "@id": publisher['@id'], "name": authorName, "url": homeUrl }
       : { "@type": "Person", "name": authorName },
-    "publisher": {
-      "@type": "Organization",
-      "@id": new URL('/#organization', site).href,
-      "name": "Game Thủ Việt",
-      "url": homeUrl,
-      "logo": new URL('/favicon.svg', site).href,
-    },
+    "publisher": { "@id": publisher['@id'] },
+    ...(tags.length && { "keywords": tags }),
     ...(game && { "about": { "@type": "VideoGame", "name": game.name, "url": new URL(`/game/${game.slug}/`, site).href } }),
   },
   {
@@ -124,6 +117,7 @@ const jsonLd = [
   ogImage={shareImage}
   ogType="article"
   published={published}
+  modified={modified}
   jsonLd={jsonLd}
 >
   <div class="py-6 sm:py-8">
@@ -147,9 +141,9 @@ const jsonLd = [
           <ArticleActions placement="top" />
           <div class="flex flex-wrap items-center gap-2">
             <span class={`text-[11px] font-bold text-white rounded px-1.5 py-0.5 ${badge}`}>{tagText}</span>
-            {published && <time class="text-sm muted" datetime={published}>{dateText}</time>}
-            {modified && <span class="text-sm muted">· Cập nhật <time datetime={modified}>{displayDate(modified)}</time></span>}
-            <span class="text-sm muted">· {authorName}</span>
+            {published && <time class="text-sm muted" datetime={published}>{articleBylineDate(published)}</time>}
+            {modified && <span class="text-sm muted">· Cập nhật <time datetime={modified}>{articleBylineDate(modified)}</time></span>}
+            <span class="text-sm muted">· {editorialTeam ? <a class="hover:text-tap" href="/gioi-thieu/">{authorName}</a> : authorName}</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight mt-3">{title}</h1>
 

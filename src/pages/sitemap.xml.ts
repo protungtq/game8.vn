@@ -3,21 +3,24 @@ import { getCollection } from 'astro:content';
 import games from '../data/games.json';
 import { categoryPagePath, gameCategoryPaths } from '../lib/gameCategory';
 import { gameImage, latestPostImageMap } from '../lib/gameArt';
-import { absoluteImage } from '../lib/seo';
+import { articleDateMetadata } from '../lib/news';
+import { absoluteImage, xmlEscape } from '../lib/seo';
 import { groupPostsByTag, mapPost, sortPosts, POST_PAGE_SIZE } from '../lib/tags';
 
 import { postTopics, matchesPostTopic } from '../lib/postTopics.js';
 
 export const prerender = true;
 
-const escapeXml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
-})[char]!);
-
 export const GET: APIRoute = async ({ site, url }) => {
   const base = site ?? url;
   const posts = await getCollection('posts');
   const postView = sortPosts(posts.map(({ id, data }) => mapPost(id, data)));
+  const lastModified = new Map(posts.map(({ id, data }) => {
+    const published = articleDateMetadata(data.date);
+    const updated = articleDateMetadata(data.updated);
+    const lastmod = updated && (!published || Date.parse(updated) > Date.parse(published)) ? updated : published;
+    return [id.replace(/\.(md|mdx)$/i, ''), lastmod && Date.parse(lastmod) <= Date.now() ? lastmod : undefined];
+  }));
   const postImages = latestPostImageMap(postView);
   const gameBySlug = new Map(games.map((game) => [game.slug, game]));
   const categories = await Promise.all((['mobile', 'pc'] as const).map(async (category) =>
@@ -26,9 +29,10 @@ export const GET: APIRoute = async ({ site, url }) => {
       .map(({ props }) => categoryPagePath(category, props.currentPage, props.activeFilter)),
   ));
 
-  type Entry = { path: string; image?: string };
+  type Entry = { path: string; image?: string; lastmod?: string };
   const entries: Entry[] = [
     { path: '/' },
+    { path: '/gioi-thieu/' },
     { path: '/dieu-khoan/' },
     { path: '/chinh-sach-bao-mat/' },
     { path: '/tags/' },
@@ -49,6 +53,7 @@ export const GET: APIRoute = async ({ site, url }) => {
     })),
     ...postView.map((post) => ({
       path: `/p/${post.slug}/`,
+      lastmod: lastModified.get(post.slug),
       image: post.image || gameImage(gameBySlug.get(post.gameSlug)),
     })),
     ...groupPostsByTag(postView).flatMap((group) =>
@@ -58,11 +63,11 @@ export const GET: APIRoute = async ({ site, url }) => {
     ),
   ];
 
-  const rows = entries.map(({ path, image }) => {
-    const location = escapeXml(new URL(path, base).href);
+  const rows = entries.map(({ path, image, lastmod }) => {
+    const location = xmlEscape(new URL(path, base).href);
     const imageUrl = absoluteImage(image, base);
-    const imageNode = imageUrl ? `<image:image><image:loc>${escapeXml(imageUrl)}</image:loc></image:image>` : '';
-    return `  <url><loc>${location}</loc>${imageNode}</url>`;
+    const imageNode = imageUrl ? `<image:image><image:loc>${xmlEscape(imageUrl)}</image:loc></image:image>` : '';
+    return `  <url><loc>${location}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${imageNode}</url>`;
   });
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
     + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'

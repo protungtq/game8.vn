@@ -1,14 +1,9 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { articleDate, articleDateMetadata, isNewsArticle, NEWS_WINDOW_MS } from '../lib/news';
+import { xmlEscape } from '../lib/seo';
 
 export const prerender = true;
-
-function escapeXml(value: string) {
-  return value.replace(/[&<>"']/g, (char) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
-  })[char]!);
-}
 
 export const GET: APIRoute = async ({ site, url }) => {
   const now = Date.now();
@@ -18,15 +13,15 @@ export const GET: APIRoute = async ({ site, url }) => {
       const date = articleDate(data.date)?.getTime();
       const title = data.title?.replace(/\s+/g, ' ').trim();
       if (!title || date === undefined || date > now || date <= now - NEWS_WINDOW_MS ||
-          !isNewsArticle(slug, data.type)) return [];
+          !isNewsArticle(slug, data.type, data.tags)) return [];
       return [{ slug, date, title, published: articleDateMetadata(data.date)! }];
     })
     .sort((a, b) => b.date - a.date)
     .slice(0, 1000);
 
   const rows = articles.map(({ slug, title, published }) => {
-    const location = escapeXml(new URL(`/p/${slug}/`, site ?? url).href);
-    return `  <url><loc>${location}</loc><news:news><news:publication><news:name>Game Thủ Việt</news:name><news:language>vi</news:language></news:publication><news:publication_date>${published}</news:publication_date><news:title>${escapeXml(title)}</news:title></news:news></url>\n`;
+    const location = xmlEscape(new URL(`/p/${slug}/`, site ?? url).href);
+    return `  <url><loc>${location}</loc><news:news><news:publication><news:name>Game Thủ Việt</news:name><news:language>vi</news:language></news:publication><news:publication_date>${published}</news:publication_date><news:title>${xmlEscape(title)}</news:title></news:news></url>\n`;
   });
 
   return new Response(

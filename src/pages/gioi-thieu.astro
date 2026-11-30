@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { publisherSchema } from '../lib/seo';
+
+const site = Astro.site ?? Astro.url;
+const publisher = publisherSchema(site);
+const title = 'Giới thiệu Game Thủ Việt';
+const description = 'Tìm hiểu Game Thủ Việt, blog tiếng Việt về trải nghiệm game, hướng dẫn chơi và cộng đồng. Liên hệ để góp ý hoặc báo lỗi bài viết.';
+const jsonLd = [
+  publisher,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: title,
+    description,
+    url: new URL('/gioi-thieu/', site).href,
+    inLanguage: 'vi-VN',
+    mainEntity: { '@id': publisher['@id'] },
+  },
+];
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd}>
+  <article class="post-panel mx-auto my-6 max-w-3xl p-5 sm:my-10 sm:p-8">
+    <h1 class="text-3xl font-extrabold">{title}</h1>
+    <div class="article-body mt-5">
+      <p>Game Thủ Việt là blog tiếng Việt dành cho người chơi game trên mobile, PC và console. Trang chia sẻ <a href="/trai-nghiem/">trải nghiệm và đánh giá game</a>, <a href="/huong-dan/">hướng dẫn chơi</a>, <a href="/cong-dong/">chuyện cộng đồng</a> và <a href="/cap-nhat/">các cập nhật mới</a>.</p>
+      <h2>Tác giả và thông tin bài viết</h2>
+      <p>Tên tác giả và ngày đăng nằm ngay đầu bài. Bài ký tên Game Thủ Việt được đăng dưới tên của trang. Với thông tin thay đổi theo thời gian như giá, lịch mở máy chủ, phiên bản hay ưu đãi, hãy kiểm tra mốc thời gian trong bài trước khi áp dụng.</p>
+      <h2>Góp ý và đính chính</h2>
+      <p>Gửi email đến <a href="mailto:contact@gamethuviet.com">contact@gamethuviet.com</a> nếu bạn muốn góp ý, báo lỗi hoặc đề nghị đính chính. Vui lòng gửi kèm đường dẫn bài, đoạn cần xem lại và nguồn đối chiếu nếu có.</p>
+    </div>
+  </article>
+</Layout>

@@ -4,19 +4,24 @@ export const GET: APIRoute = ({ site, url }) => {
   const link = (path: string) => new URL(path, site ?? url).href;
   const content = `# Game Thủ Việt
 
-> Game Thủ Việt là blog cá nhân về game. Danh mục gồm game mobile và game PC/console; mỗi game có một trang riêng với trailer, điểm đánh giá, link tải Android/iOS/Steam và những bài mình viết về game đó.
+> Blog tiếng Việt về trải nghiệm game, hướng dẫn chơi và cộng đồng game thủ. Bài viết và hồ sơ game có URL riêng.
 
-## Các mục chính
+## Bài viết
 
-- [Game Mobile](${link('/mobile/')}): game cho Android và iOS — VTC, VNGGames, Funtap, Gosu và các nhà phát hành quốc tế.
-- [Game PC / Console](${link('/pc/')}): game trên Steam, PlayStation, Xbox và Nintendo Switch, từ indie đến bom tấn AAA.
-- [Cập nhật mới](${link('/cap-nhat/')}): góc nhìn và những điều đáng chú ý quanh từng game.
+- [Trải nghiệm game](${link('/trai-nghiem/')}): chơi thử, đánh giá và góc nhìn về từng game.
+- [Hướng dẫn chơi](${link('/huong-dan/')}): cẩm nang cho người mới, mẹo và thủ thuật.
+- [Cộng đồng game](${link('/cong-dong/')}): câu chuyện game thủ, esports và sự kiện cộng đồng.
+- [Cập nhật mới](${link('/cap-nhat/')}): danh sách bài viết theo thời gian đăng.
 
-## Cách Game Thủ Việt tổ chức nội dung
+## Hồ sơ game
 
-- Mỗi game một trang riêng tại /game/<slug>/: thể loại, nền tảng, nhà phát hành, trailer, điểm đánh giá và các bài viết liên quan.
-- Người chơi có thể bấm Theo dõi để lưu game quan tâm ngay trên trình duyệt, không cần tài khoản.
-- Ô tìm kiếm hỗ trợ gõ tiếng Việt không dấu.
+- [Game Mobile](${link('/mobile/')}): game Android và iOS.
+- [Game PC / Console](${link('/pc/')}): game trên PC, PlayStation, Xbox và Nintendo Switch.
+
+## Thông tin xuất bản
+
+- [Giới thiệu Game Thủ Việt](${link('/gioi-thieu/')}): thông tin về trang, tác giả và liên hệ đính chính.
+- [Sitemap](${link('/sitemap.xml')}): đường dẫn bài viết, danh mục và hồ sơ game.
 `;
   return new Response(content, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

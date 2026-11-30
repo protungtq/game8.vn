@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { publisherSchema } from '../lib/seo';
 import NewsRow from '../components/NewsRow.astro';
 import { getCollection } from 'astro:content';
 import games from '../data/games.json';
@@ -50,12 +51,11 @@ const popularTags = groupPostsByTag(allPostVMs)
 const site = Astro.site ?? Astro.url;
 const siteUrl = new URL('/', site).href;
 const siteDescription = 'Game Thủ Việt là nơi cộng đồng game thủ tìm hướng dẫn chơi, mẹo và thủ thuật, trải nghiệm, đánh giá và link tải game Mobile, PC, Console.';
-const publisherId = new URL('/#organization', site).href;
+const publisher = publisherSchema(site);
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new URL('/#website', site).href,
-    name: 'Game Thủ Việt', url: siteUrl, description: siteDescription, inLanguage: 'vi-VN', publisher: { '@id': publisherId } },
-  { '@context': 'https://schema.org', '@type': 'Organization', '@id': publisherId, name: 'Game Thủ Việt',
-    url: siteUrl, logo: new URL('/brand/gamethuviet-logo.webp', site).href },
+    name: 'Game Thủ Việt', url: siteUrl, description: siteDescription, inLanguage: 'vi-VN', publisher: { '@id': publisher['@id'] } },
+  publisher,
 ];
 ---
 
