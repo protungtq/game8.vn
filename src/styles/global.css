@@ -6,7 +6,7 @@
   :root {
     --gate-canvas: #f0edeb;
     --gate-chrome: #f8f5f3;
-    --gate-header: #ead8dc;
+    --gate-header: #cf8297;
     --gate-panel: #fdfbf9;
     --gate-feature: #f1e8e7;
     --gate-inset: #f4eeeb;
@@ -178,14 +178,14 @@
     background: linear-gradient(145deg, #321521, #141015 65%);
   }
   .site-header {
-    background: var(--gate-header) linear-gradient(108deg, var(--gate-header), #e5d3d8 52%, #f8efec);
+    background: var(--gate-header) linear-gradient(108deg, var(--gate-header), #dfacb9 52%, #efd3dc);
   }
   html.dark .site-header {
     background: var(--gate-header) linear-gradient(108deg, #52182c, #2b1923 50%, var(--gate-header));
   }
   html:not(.dark) .site-header {
     color: #432331;
-    border-color: #94506a70;
+    border-color: #94506aa6;
   }
   html:not(.dark) .site-header :is(.sf, input[type="search"]) {
     background-color: #fff9f8b8;
