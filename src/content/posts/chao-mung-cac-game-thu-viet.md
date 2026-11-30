@@ -2,7 +2,7 @@
 title: "Chào mừng các game thủ Việt đến với Game Thủ Việt"
 description: "Game Thủ Việt là nhà của game thủ Việt: hướng dẫn chơi game, cày chay, chuyện cộng đồng, cùng kho game mobile và PC/console với trailer, điểm đánh giá và link tải."
 date: "2026-10-16"
-image: ""
+image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIyZi4Fz5759hP8UQc_9YveJHmbizmQzFpjiEm_YqQPSExUXZ0jvelgHSaSoQo1D41tQ41Vk1oJrTzAh1kA55RDFMnQeYJxWSNO29jnkjiMO6dIMCtiED49DIp-szbP1nnVQEimjawnwhTjHhX-gN0ysyOG2kFt7rQR-ZZQ-yNcW-100pzgsrJBBChyphenhyphenOU/s1600/gamethuviet-welcome-thumb.webp"
 game: ""
 tags: ["Game Thủ Việt", "ra mắt"]
 ---
