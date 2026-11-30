@@ -9,7 +9,7 @@ export default {
         tap: 'rgb(var(--gate-accent) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['"Google Sans Flex"', 'system-ui', 'sans-serif'],
+        sans: ['Bitter', 'Georgia', 'serif'],
       },
     },
   },
