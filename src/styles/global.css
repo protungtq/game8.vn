@@ -6,7 +6,7 @@
   :root {
     --gate-canvas: #e7ded7;
     --gate-chrome: #f1e8e1;
-    --gate-header: #cf8297;
+    --gate-header: #691d35;
     --gate-panel: #f7efe8;
     --gate-feature: #efe1e0;
     --gate-inset: #eee2dc;
@@ -185,24 +185,47 @@
     background: linear-gradient(145deg, #321521, #141015 65%);
   }
   .site-header {
-    background: var(--gate-header) linear-gradient(108deg, var(--gate-header), #dfacb9 52%, #efd3dc);
+    background: var(--gate-header) linear-gradient(108deg, var(--gate-header), #79243c 55%, #561528);
   }
   html.dark .site-header {
     background: var(--gate-header) linear-gradient(108deg, #52182c, #2b1923 50%, var(--gate-header));
   }
   html:not(.dark) .site-header {
+    color: #fff3f1;
+    border-color: #4a1023;
+  }
+  html:not(.dark) .site-header .header-progress-track {
+    background-color: #481426;
+  }
+  html:not(.dark) .site-header .sf {
+    background-color: #ffffff20;
+  }
+  html:not(.dark) .site-header .sf:hover {
+    background-color: #ffffff32;
+  }
+  html:not(.dark) .site-header .brand-link img {
+    filter: drop-shadow(0 1px 2px #270811b3);
+  }
+  html:not(.dark) .site-header :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  html:not(.dark) .site-header :is(#header-menu nav, #header-search, #sr) {
     color: #432331;
-    border-color: #94506aa6;
-  }
-  html:not(.dark) .site-header :is(.sf, input[type="search"]) {
-    background-color: #fff9f8b8;
-  }
-  html:not(.dark) .site-header input::placeholder {
-    color: #654c57;
   }
   html:not(.dark) .site-header nav a[aria-current="page"] {
     background-color: #f7eaed;
-    color: #852441;
+    color: #762039;
+  }
+  @media (min-width: 1024px) {
+    html:not(.dark) .site-header #header-search input {
+      background-color: #ffffff20;
+      color: #fff3f1;
+    }
+    html:not(.dark) .site-header #header-search input::placeholder,
+    html:not(.dark) .site-header #header-search form > svg {
+      color: #f2cdd5;
+    }
   }
   html.dark .site-header nav a[aria-current="page"] {
     background: linear-gradient(140deg, #60263d, #3a202e);
