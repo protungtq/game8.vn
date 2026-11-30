@@ -135,10 +135,10 @@ const jsonLd = [
           </section>
         ))}
       </div>
-      <aside class="min-w-0 space-y-5" aria-label="Khám phá thêm">
+      <aside class="home-sidebar min-w-0 space-y-5" aria-label="Khám phá thêm">
         {randomPosts.length > 0 && (
           <section class="post-panel p-4 sm:p-5" aria-labelledby="home-random-title">
-            <h2 id="home-random-title" class="section-title mb-3">Bài ngẫu nhiên</h2>
+            <h2 id="home-random-title" class="section-title mb-3">Nên xem</h2>
             <ol class="divide-y divide-[var(--gate-border)]">
               {randomPosts.map((post, index) => (
                 <li>
@@ -153,7 +153,7 @@ const jsonLd = [
         )}
         {popularTags.length > 0 && (
           <section class="post-panel p-4 sm:p-5" aria-labelledby="home-keywords-title">
-            <h2 id="home-keywords-title" class="section-title mb-3">Từ khóa nổi bật</h2>
+            <h2 id="home-keywords-title" class="section-title mb-3">Thịnh hành</h2>
             <ul class="flex flex-wrap gap-2">
               {popularTags.map(tag => (
                 <li><a class="chip hover:text-tap" href={`/tags/${tag.slug}/`}>#{tag.label}</a></li>
@@ -162,7 +162,7 @@ const jsonLd = [
           </section>
         )}
         <section class="post-panel p-4 sm:p-5" aria-labelledby="home-sponsor-title">
-          <h2 id="home-sponsor-title" class="section-title mb-3">Tài trợ</h2>
+          <h2 id="home-sponsor-title" class="section-title mb-3">Liên kết</h2>
           <a href="mailto:contact@gamethuviet.com" class="home-sponsor grid justify-items-center gap-3 rounded-xl border border-[var(--gate-border)] px-4 py-7 text-center hover:border-tap">
             <img src="/brand/gamethuviet-logo.webp" alt="" width="600" height="128" loading="lazy" class="h-auto w-full max-w-[190px]" />
             <span class="text-sm font-bold">Đồng hành cùng Game Thủ Việt</span>
@@ -178,6 +178,15 @@ const jsonLd = [
   #hero[hidden], #hero [hidden] { display: none; }
   .hero-viewport { touch-action: pan-y pinch-zoom; user-select: none; }
 
+  @media (min-width: 1024px) {
+    .home-sidebar {
+      position: sticky;
+      top: calc(5.75rem + env(safe-area-inset-top, 0px));
+      max-height: calc(100dvh - 6.75rem - env(safe-area-inset-top, 0px));
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+  }
   .home-sponsor{background:linear-gradient(145deg,var(--gate-feature),var(--gate-inset))}
   .reading-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
   .reading-empty{color:var(--gate-muted);padding-block:1rem;font-size:.875rem}
