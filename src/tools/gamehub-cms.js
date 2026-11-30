@@ -256,7 +256,9 @@ function buildMarkdown() {
   const selectedCategory = postCategories.find(topic => topic.id === P("pcategory").value);
   if (selectedCategory !== previousCategory) {
     tags = tags.filter(tag => !postCategories.some(topic => matchesPostTopic(topic, [tag])));
-    if (selectedCategory) tags.unshift(selectedCategory.title);
+  }
+  if (selectedCategory && !matchesPostTopic(selectedCategory, tags)) {
+    tags.unshift(selectedCategory.title);
   }
   const originalSource = typeof original.source === "object" ? original.source : {};
   const source = { ...originalSource };
@@ -281,10 +283,25 @@ function buildMarkdown() {
   return `---\n${stringify(frontmatter, { lineWidth: 0 })}---\n\n${P("body").value.trimEnd()}\n`;
 }
 
+function showPostCategoryLink() {
+  const option = P("pcategory").selectedOptions[0];
+  const link = P("post-category-link");
+  const href = option?.dataset.href;
+  link.hidden = !href;
+  if (href) {
+    link.href = href;
+    link.textContent = "Xem chuyên mục: " + option.textContent;
+  } else {
+    link.removeAttribute("href");
+    link.textContent = "";
+  }
+}
+
 function fillPost(metadata, body, slug = "") {
   original = metadata;
   const tags = Array.isArray(metadata.tags) ? metadata.tags : [];
   P("pcategory").value = postCategories.find(topic => matchesPostTopic(topic, tags))?.id ?? "";
+  showPostCategoryLink();
   const values = {
     ...metadata,
     date: dateInput(metadata.date),
@@ -391,7 +408,10 @@ P("ptitle").addEventListener("input", () => {
 });
 P("pslug").addEventListener("input", () => { slugEdited = true; });
 P("pgame").addEventListener("change", showGameLink);
-P("pcategory").addEventListener("change", saveDraft);
+P("pcategory").addEventListener("change", () => {
+  showPostCategoryLink();
+  saveDraft();
+});
 P("reset-slug").onclick = () => {
   slugEdited = false;
   P("pslug").value = slugify(P("ptitle").value);

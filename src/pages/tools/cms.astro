@@ -136,11 +136,12 @@ details{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-b
     <div class="g3"><div class="f"><label for="ptitle">Tiêu đề *</label><input id="ptitle"></div><div class="f"><label for="pslug">Slug</label><input id="pslug"><button class="text-btn" id="reset-slug" type="button">Tạo lại từ tiêu đề</button></div><div class="f"><label>Ngày xuất bản (giờ Việt Nam)</label><input id="pdate" type="datetime-local"></div></div>
     <div class="g3"><div class="f"><label>Game liên quan</label><select id="pgame"></select><p class="hint" id="game-link"></p></div><div class="f"><label>Loại bài</label><select id="ptype"><option>Cập nhật</option><option>Hướng dẫn</option><option>Sự kiện</option></select></div><div class="f"><label>Ngày cập nhật (giờ Việt Nam)</label><input id="pupd" type="datetime-local"></div></div>
     <div class="f">
-      <label for="pcategory">Chuyên mục trang chủ</label>
+      <label for="pcategory">Chuyên mục bài viết</label>
       <select id="pcategory">
         <option value="">Chưa chọn</option>
-        {postCategories.map(topic => <option value={topic.id}>{topic.title}</option>)}
+        {postCategories.map(topic => <option value={topic.id} data-href={topic.id === "cap-nhat-moi" ? "/cap-nhat/" : `/${topic.id}/`}>{topic.title}</option>)}
       </select>
+      <p class="hint"><a id="post-category-link" target="_blank" rel="noopener" hidden></a></p>
       <p class="hint">Chuyên mục sẽ được lưu vào thẻ bài viết. Xu hướng tự chọn khi build. Dùng thẻ Hot để ưu tiên bài trên slide.</p>
     </div>
     <div class="f"><label>Mô tả ngắn</label><textarea id="pdesc" style="min-height:64px"></textarea></div>
