@@ -4,13 +4,13 @@
 
 @layer base {
   :root {
-    --gate-canvas: #f0edeb;
-    --gate-chrome: #f8f5f3;
+    --gate-canvas: #e7ded7;
+    --gate-chrome: #f1e8e1;
     --gate-header: #cf8297;
-    --gate-panel: #fdfbf9;
-    --gate-feature: #f1e8e7;
-    --gate-inset: #f4eeeb;
-    --gate-border: #dacbc9;
+    --gate-panel: #f7efe8;
+    --gate-feature: #efe1e0;
+    --gate-inset: #eee2dc;
+    --gate-border: #d4c1bb;
     --gate-muted: #5b4c51;
     --gate-panel-shadow: 0 2px 4px #30212d0d, 0 8px 22px #54213918;
     --gate-accent: 140 37 69;
@@ -51,9 +51,16 @@
     background: var(--gate-canvas);
   }
   html:not(.dark) body {
+    --game-pattern: #7b3d5720;
     background:
-      radial-gradient(ellipse 680px 620px at 0 10px, #b57b9024, transparent 96%),
-      radial-gradient(ellipse 640px 580px at 100% 0, #bc92811a, transparent 96%),
+      radial-gradient(ellipse 680px 620px at 0 10px, #b57b902b, transparent 96%) no-repeat,
+      radial-gradient(ellipse 640px 580px at 100% 0, #bc928129, transparent 96%) no-repeat,
+      /* Four dots in a diamond evoke a controller's action buttons. */
+      radial-gradient(circle at 32px 23px, var(--game-pattern) 1.9px, transparent 2.4px) 0 0 / 144px 112px,
+      radial-gradient(circle at 23px 32px, var(--game-pattern) 1.9px, transparent 2.4px) 0 0 / 144px 112px,
+      radial-gradient(circle at 41px 32px, var(--game-pattern) 1.9px, transparent 2.4px) 0 0 / 144px 112px,
+      radial-gradient(circle at 32px 41px, var(--game-pattern) 1.9px, transparent 2.4px) 0 0 / 144px 112px,
+      radial-gradient(circle at 103px 83px, #7b3d5716 1.2px, transparent 1.8px) 0 0 / 144px 112px,
       var(--gate-canvas);
   }
   body::before {
@@ -221,7 +228,7 @@
     transition: border-color .2s ease, box-shadow .2s ease;
   }
   html:not(.dark) .home-section {
-    --gate-card: #fff;
+    --gate-card: #fbf4ed;
     --gate-card-shadow: 0 2px 5px #30212d0d, 0 5px 14px #5421390d;
   }
   :is(.game-card, .collection-card):is(:hover, :focus-visible) {
