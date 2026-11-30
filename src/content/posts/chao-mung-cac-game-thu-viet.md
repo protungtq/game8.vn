@@ -1,0 +1,27 @@
+---
+title: "Chào mừng các game thủ Việt đến với Game Thủ Việt"
+description: "Game Thủ Việt là nhà của game thủ Việt: hướng dẫn chơi game, cày chay, chuyện cộng đồng, cùng kho game mobile và PC/console với trailer, điểm đánh giá và link tải."
+date: "2026-10-16"
+image: ""
+game: ""
+tags: ["Game Thủ Việt", "ra mắt"]
+---
+
+Chào mừng bạn đến với **Game Thủ Việt** — nhà của game thủ Việt.
+
+## Ở đây có gì?
+
+- **Hướng dẫn chơi game**: cách chơi, mẹo, build đội hình, viết bằng tiếng Việt, cho người mới lẫn người chơi lâu năm.
+- **Cày chay**: game chơi miễn phí, giftcode, sự kiện — chơi không nạp vẫn vui, vẫn theo kịp.
+- **Chuyện game thủ**: những câu chuyện, kinh nghiệm và góc nhìn từ chính cộng đồng người chơi Việt.
+- Các game được chia gọn vào hai mục [Game Mobile](/mobile/) và [Game PC / Console](/pc/) — từ các nhà phát hành quen thuộc như VTC, VNGGames, Funtap, Gosu,... đến những bom tấn quốc tế mới nhất.
+- **Mỗi game một trang riêng**: trailer, điểm đánh giá, link tải Android/iOS, thông tin nhà phát hành và toàn bộ cập nhật liên quan nằm cùng một chỗ.
+- Mục [Cập nhật](/cap-nhat/) gom những cập nhật mới nhất của từng game — ra mắt, sự kiện, phiên bản mới — để bạn không bỏ lỡ nhịp nào.
+- Nút **Theo dõi** ở mỗi trang game giúp lưu lại những game bạn quan tâm, không cần đăng ký tài khoản.
+- Ô tìm kiếm ở đầu trang hỗ trợ gõ không dấu — gõ "lien quan" vẫn tìm ra đúng game.
+
+## Vì sao lại là Game Thủ Việt?
+
+Vì game thủ Việt cần một nơi viết cho mình: hướng dẫn bằng tiếng Việt, cày chay không nạp vẫn chơi được, và một cộng đồng chia sẻ kinh nghiệm thật thay vì chỉ đọc tin. Game Thủ Việt được dựng để trả lời đúng những câu hỏi đó — mở trang game là thấy đủ, khỏi phải đào bới giữa một rừng thông tin không liên quan.
+
+Hãy bắt đầu bằng một vòng [Game Mobile](/mobile/) hoặc [Game PC / Console](/pc/), chọn một game bạn thích và bấm Theo dõi nhé!
