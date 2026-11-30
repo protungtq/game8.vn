@@ -1,7 +1,7 @@
 ---
 import { gameImage } from '../lib/gameArt';
 
-const { post, game, postImg } = Astro.props;
+const { post, game, postImg, largeThumb = false } = Astro.props;
 const tagText = post.tag || 'Bài viết';
 const thumb = post.image || gameImage(game, postImg);
 ---
@@ -11,7 +11,10 @@ const thumb = post.image || gameImage(game, postImg);
   class="news-row flex min-w-0 gap-3 px-1 py-3 transition fade"
   data-tags={(post.tags || []).join('|').toLowerCase()}
 >
-  <div class="news-thumb relative aspect-video w-32 max-w-[36%] shrink-0 self-start overflow-hidden rounded-sm bg-gradient-to-br from-slate-600 to-slate-900">
+  <div class:list={[
+    "news-thumb relative aspect-video shrink-0 self-start overflow-hidden rounded-sm bg-gradient-to-br from-slate-600 to-slate-900",
+    largeThumb ? "w-40 max-w-[42%]" : "w-32 max-w-[36%]",
+  ]}>
     {thumb ? (
       <img src={thumb} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-center" />
     ) : (

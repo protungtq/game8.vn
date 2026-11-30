@@ -119,8 +119,8 @@ const jsonLd = [
           {<a href={section.id === 'cap-nhat-moi' ? '/cap-nhat/' : `/${section.id}/`} class="text-sm font-semibold text-tap">Xem thêm →</a>}
         </div>
         {section.posts.length ? (
-          <div class="mt-3 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5">
-            {section.posts.map(post => <NewsRow post={post} game={gameBySlug[post.gameSlug]} postImg={postImageMap[post.gameSlug]} />)}
+          <div class="mt-3 grid md:grid-cols-2 xl:grid-cols-3 gap-x-5">
+            {section.posts.map(post => <NewsRow largeThumb post={post} game={gameBySlug[post.gameSlug]} postImg={postImageMap[post.gameSlug]} />)}
           </div>
         ) : <p class="reading-empty">Chưa có bài trong mục này.</p>}
       </section>
