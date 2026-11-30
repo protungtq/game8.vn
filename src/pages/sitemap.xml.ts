@@ -6,6 +6,8 @@ import { gameImage, latestPostImageMap } from '../lib/gameArt';
 import { absoluteImage } from '../lib/seo';
 import { groupPostsByTag, mapPost, sortPosts, POST_PAGE_SIZE } from '../lib/tags';
 
+import { postTopics, matchesPostTopic } from '../lib/postTopics.js';
+
 export const prerender = true;
 
 const escapeXml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
@@ -30,6 +32,12 @@ export const GET: APIRoute = async ({ site, url }) => {
     { path: '/dieu-khoan/' },
     { path: '/chinh-sach-bao-mat/' },
     { path: '/tags/' },
+    ...postTopics.flatMap(topic => {
+      const count = postView.filter(post => matchesPostTopic(topic, post.tags)).length;
+      return Array.from({ length: Math.max(1, Math.ceil(count / POST_PAGE_SIZE)) }, (_, index) => ({
+        path: index ? `/${topic.id}/${index + 1}/` : `/${topic.id}/`,
+      }));
+    }),
     ...categories.flat().map((path) => ({ path })),
     ...Array.from({ length: Math.max(1, Math.ceil(posts.length / POST_PAGE_SIZE)) }, (_, index) => ({
       path: index === 0 ? '/cap-nhat/' : `/cap-nhat/${index + 1}/`,

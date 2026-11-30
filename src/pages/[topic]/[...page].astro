@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NewsRow from '../../components/NewsRow.astro';
+import Pagination from '../../components/Pagination.astro';
+import { getCollection } from 'astro:content';
+import games from '../../data/games.json';
+import { latestPostImageMap } from '../../lib/gameArt';
+import { postTopics, matchesPostTopic } from '../../lib/postTopics.js';
+import { mapPost, sortPosts, POST_PAGE_SIZE } from '../../lib/tags';
+
+export async function getStaticPaths() {
+  const posts = sortPosts((await getCollection('posts')).map(({ id, data }) => mapPost(id, data)));
+  return postTopics.flatMap(topic => {
+    const filtered = posts.filter(post => matchesPostTopic(topic, post.tags));
+    const totalPages = Math.max(1, Math.ceil(filtered.length / POST_PAGE_SIZE));
+    return Array.from({ length: totalPages }, (_, index) => ({
+      params: { topic: topic.id, page: index ? String(index + 1) : undefined },
+      props: { topic, posts: filtered.slice(index * POST_PAGE_SIZE, (index + 1) * POST_PAGE_SIZE), currentPage: index + 1, totalPages },
+    }));
+  });
+}
+
+const { topic, posts, currentPage, totalPages } = Astro.props;
+const gameBySlug = new Map(games.map(game => [game.slug, game]));
+const postImages = latestPostImageMap(posts);
+const pageHref = (page: number) => page === 1 ? `/${topic.id}/` : `/${topic.id}/${page}/`;
+const title = currentPage === 1 ? topic.title : `${topic.title} – Trang ${currentPage}`;
+---
+<Layout title={title} description={topic.description}>
+  <section class="content-panel my-6">
+    <h1 class="section-title">{title}</h1>
+    <p class="muted mt-2">{topic.description}</p>
+    {posts.length ? (
+      <div class="mt-4 grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map(post => <NewsRow post={post} game={gameBySlug.get(post.gameSlug)} postImg={postImages[post.gameSlug]} />)}
+      </div>
+    ) : <p class="muted mt-4 text-sm">Chưa có bài trong chuyên mục này.</p>}
+    <Pagination label={`Phân trang ${topic.title}`} currentPage={currentPage} totalPages={totalPages}
+      previousHref={currentPage > 1 ? pageHref(currentPage - 1) : undefined}
+      nextHref={currentPage < totalPages ? pageHref(currentPage + 1) : undefined} />
+  </section>
+</Layout>

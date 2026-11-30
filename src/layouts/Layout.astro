@@ -35,7 +35,7 @@ const communityIcons = {
   'cong-dong': '<path d="M20 11a7 7 0 0 1-7 7H6l-3 3V11a7 7 0 0 1 7-7h3a7 7 0 0 1 7 7zM8 11h.01m4 0h.01m4 0h.01"/>',
 };
 const communityNav = postTopics.map(topic => ({
-  href: `/#${topic.id}`,
+  href: `/${topic.id}/`,
   label: topic.title,
   short: topic.short,
   icon: communityIcons[topic.id as keyof typeof communityIcons],
@@ -79,7 +79,8 @@ const isActive = (href: string) =>
 
   {schemaText && <script type="application/ld+json" set:html={schemaText} />}
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />

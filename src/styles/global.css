@@ -4,19 +4,19 @@
 
 @layer base {
   :root {
-    --gate-canvas: #f8f1ea;
-    --gate-chrome: #fff9f4;
-    --gate-header: #fb813e;
-    --gate-panel: #fffdfa;
-    --gate-feature: #fff2df;
-    --gate-inset: #fff5ed;
-    --gate-border: #ead3be;
-    --gate-muted: #6b5448;
+    --gate-canvas: #f5eeee;
+    --gate-chrome: #fff5f7;
+    --gate-header: #ef899c;
+    --gate-panel: #fffafb;
+    --gate-feature: #fbe5eb;
+    --gate-inset: #faeef2;
+    --gate-border: #e9cbd4;
+    --gate-muted: #69505d;
     --gate-panel-shadow: 0 2px 4px #42220d0d, 0 8px 22px #73421618;
-    --gate-accent: 163 54 14;
-    --gate-action: #a3360e;
-    --gate-action-hover: #842907;
-    --gate-stripe: linear-gradient(90deg, #bc3a0d, #e95419 55%, #ef8f31);
+    --gate-accent: 153 31 62;
+    --gate-action: #991f3e;
+    --gate-action-hover: #781531;
+    --gate-stripe: linear-gradient(90deg, #96183a, #d33359 55%, #f18091);
     --mobile-nav-height: 3.75rem;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
@@ -28,22 +28,22 @@
     background: var(--gate-canvas);
   }
   html.dark {
-    --gate-canvas: #141211;
-    --gate-chrome: #191512;
-    --gate-header: #191512;
-    --gate-panel: #231c18;
-    --gate-feature: #2b2019;
-    --gate-inset: #30251e;
-    --gate-border: #48372d;
-    --gate-card: #302721;
-    --gate-card-border: #57453a;
+    --gate-canvas: #151118;
+    --gate-chrome: #1b1320;
+    --gate-header: #1b1320;
+    --gate-panel: #241b28;
+    --gate-feature: #302033;
+    --gate-inset: #34273a;
+    --gate-border: #50374d;
+    --gate-card: #332438;
+    --gate-card-border: #65475f;
     --gate-card-shadow: inset 0 1px 0 #ffffff08, 0 3px 8px #0003, 0 8px 18px #0003;
-    --gate-muted: #c4b2a7;
+    --gate-muted: #d4b8cb;
     --gate-panel-shadow: 0 6px 18px #0005;
-    --gate-accent: 255 157 107;
-    --gate-action: #ad3e19;
-    --gate-action-hover: #933114;
-    --gate-stripe: linear-gradient(90deg, #fa6833, #ffa24e 60%, #6f2e13);
+    --gate-accent: 255 159 181;
+    --gate-action: #b32a51;
+    --gate-action-hover: #942040;
+    --gate-stripe: linear-gradient(90deg, #ec4c6d, #ff91aa 60%, #66243f);
     color-scheme: dark;
   }
   body {
@@ -52,8 +52,8 @@
   }
   html:not(.dark) body {
     background:
-      radial-gradient(ellipse 680px 620px at 0 10px, #ffb16ba1, transparent 96%),
-      radial-gradient(ellipse 640px 580px at 100% 0, #ffcd81a6, transparent 96%),
+      radial-gradient(ellipse 680px 620px at 0 10px, #ef95ac80, transparent 96%),
+      radial-gradient(ellipse 640px 580px at 100% 0, #f6bbd282, transparent 96%),
       var(--gate-canvas);
   }
   body::before {
@@ -174,37 +174,37 @@
     background-image: var(--gate-stripe);
   }
   .site-footer {
-    --gate-accent: 255 157 107;
-    background-color: #161311;
+    --gate-accent: 255 159 181;
+    background-color: #19121d;
   }
   .site-header {
-    background: var(--gate-header) linear-gradient(108deg, var(--gate-header), #ffa350 52%, #ffbf71);
+    background: var(--gate-header) linear-gradient(108deg, var(--gate-header), #f5a2b3 52%, #f4c3d0);
   }
   html.dark .site-header {
-    background: var(--gate-header) linear-gradient(108deg, #3d2115, #251914 50%, var(--gate-header));
+    background: var(--gate-header) linear-gradient(108deg, #3c1e37, #28182b 50%, var(--gate-header));
   }
   html:not(.dark) .site-header {
-    color: #391a0d;
-    border-color: #d4743870;
+    color: #42182b;
+    border-color: #c7658270;
   }
   html:not(.dark) .site-header :is(.sf, input[type="search"]) {
-    background-color: #fff5e7b8;
+    background-color: #fff0f5b8;
   }
   html:not(.dark) .site-header input::placeholder {
-    color: #674631;
+    color: #674459;
   }
   html:not(.dark) .site-header nav a[aria-current="page"] {
-    background-color: #fff6e9;
-    color: #863008;
+    background-color: #fff0f5;
+    color: #851c42;
   }
   html.dark .site-header nav a[aria-current="page"] {
-    background: linear-gradient(140deg, #63361f, #4c2a1a);
-    color: #ffe1c9;
+    background: linear-gradient(140deg, #60304d, #47233d);
+    color: #ffe0ed;
     font-weight: 700;
-    box-shadow: inset 0 0 0 1px #c37648, 0 2px 7px #0004;
+    box-shadow: inset 0 0 0 1px #b96183, 0 2px 7px #0004;
   }
   .game-feature {
-    background-image: linear-gradient(126deg, var(--gate-panel) 8%, var(--gate-feature) 67%, #ffe5bf);
+    background-image: linear-gradient(126deg, var(--gate-panel) 8%, var(--gate-feature) 67%, #f9d5e1);
   }
   html.dark .game-feature {
     background-image: linear-gradient(126deg, var(--gate-panel) 8%, var(--gate-feature) 80%);
