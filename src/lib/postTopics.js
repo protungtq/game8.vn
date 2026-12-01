@@ -20,3 +20,5 @@ export function getPostCategory(tags = []) {
 }
 
 export const postCategoryLabel = (tags) => getPostCategory(tags)?.title ?? 'Bài viết';
+
+export const postCategoryPath = id => id === updateTopic.id ? '/cap-nhat/' : `/${id}/`;

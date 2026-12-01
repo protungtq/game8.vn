@@ -5,14 +5,14 @@ import Pagination from '../../components/Pagination.astro';
 import { getCollection } from 'astro:content';
 import games from '../../data/games.json';
 import { latestPostImageMap } from '../../lib/gameArt';
-import { postTopics, matchesPostTopic } from '../../lib/postTopics.js';
+import { postTopics, getPostCategory } from '../../lib/postTopics.js';
 import { trendingPosts } from '../../lib/trendingPosts';
 import { mapPost, sortPosts, POST_PAGE_SIZE } from '../../lib/tags';
 
 export async function getStaticPaths() {
   const posts = sortPosts((await getCollection('posts')).map(({ id, data }) => mapPost(id, data)));
   const categoryPages = postTopics.flatMap(topic => {
-    const filtered = posts.filter(post => matchesPostTopic(topic, post.tags));
+    const filtered = posts.filter(post => getPostCategory(post.tags)?.id === topic.id);
     const totalPages = Math.max(1, Math.ceil(filtered.length / POST_PAGE_SIZE));
     return Array.from({ length: totalPages }, (_, index) => ({
       params: { topic: topic.id, page: index ? String(index + 1) : undefined },

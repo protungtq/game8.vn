@@ -8,7 +8,7 @@ import { gameImage, latestPostImageMap } from '../lib/gameArt';
 import { trendingPosts } from '../lib/trendingPosts';
 import { sample } from '../lib/sample';
 import { groupPostsByTag } from '../lib/tags';
-import { postTopics, normalizeTag, matchesPostTopic, postCategoryLabel, updateTopic } from '../lib/postTopics.js';
+import { postTopics, normalizeTag, getPostCategory, postCategoryLabel, postCategoryPath, updateTopic } from '../lib/postTopics.js';
 
 // ===== Bài viết mới nhất =====
 const fmtDate = (d: any) =>
@@ -39,7 +39,7 @@ const sections = [
   { id: 'xu-huong', title: 'Xu hướng', posts: trendingPosts(allPostVMs).slice(0, 6) },
   ...postTopics.map(topic => ({
     ...topic,
-    posts: allPostVMs.filter(post => matchesPostTopic(topic, post.tags)).slice(0, 6),
+    posts: allPostVMs.filter(post => getPostCategory(post.tags)?.id === topic.id).slice(0, 6),
   })),
   { ...updateTopic, posts: latestPosts },
 ];
@@ -123,7 +123,7 @@ const jsonLd = [
           <section id={section.id} class="content-panel scroll-mt-24" aria-labelledby={`${section.id}-title`}>
             <div class="reading-head">
               <h2 id={`${section.id}-title`} class="section-title">{section.title}</h2>
-              {<a href={section.id === 'cap-nhat-moi' ? '/cap-nhat/' : `/${section.id}/`} class="text-sm font-semibold text-tap">Xem thêm →</a>}
+              {<a href={postCategoryPath(section.id)} class="text-sm font-semibold text-tap">Xem thêm →</a>}
             </div>
             {section.posts.length ? (
               <div class="mt-3 grid md:grid-cols-2 gap-x-5">

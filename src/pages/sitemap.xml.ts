@@ -7,7 +7,7 @@ import { articleDateMetadata } from '../lib/news';
 import { absoluteImage, xmlEscape } from '../lib/seo';
 import { groupPostsByTag, mapPost, sortPosts, POST_PAGE_SIZE } from '../lib/tags';
 
-import { postTopics, matchesPostTopic } from '../lib/postTopics.js';
+import { postTopics, getPostCategory } from '../lib/postTopics.js';
 
 export const prerender = true;
 
@@ -38,7 +38,7 @@ export const GET: APIRoute = async ({ site, url }) => {
     { path: '/tags/' },
     { path: '/xu-huong/' },
     ...postTopics.flatMap(topic => {
-      const count = postView.filter(post => matchesPostTopic(topic, post.tags)).length;
+      const count = postView.filter(post => getPostCategory(post.tags)?.id === topic.id).length;
       return Array.from({ length: Math.max(1, Math.ceil(count / POST_PAGE_SIZE)) }, (_, index) => ({
         path: index ? `/${topic.id}/${index + 1}/` : `/${topic.id}/`,
       }));
