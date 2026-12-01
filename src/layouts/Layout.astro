@@ -9,6 +9,7 @@ interface Props {
   description: string;
   keywords?: string;
   ogImage?: string;
+  ogImageDetails?: { alt: string; width: number; height: number; type: string };
   ogType?: string;
   published?: string;
   modified?: string;
@@ -18,7 +19,7 @@ interface Props {
   activeSectionPath?: string;
 }
 
-const { title, description, keywords, ogImage, ogType = 'website', published, modified, canonical, jsonLd, activeSectionPath, robots = 'index, follow, max-image-preview:large' } = Astro.props;
+const { title, description, keywords, ogImage, ogImageDetails, ogType = 'website', published, modified, canonical, jsonLd, activeSectionPath, robots = 'index, follow, max-image-preview:large' } = Astro.props;
 const siteName = 'Game Thủ Việt';
 const pageUrl = canonical || new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const fullTitle = /(?:^Game Thủ Việt\b|\bGame Thủ Việt$)/i.test(title) ? title : `${title} | ${siteName}`;
@@ -71,6 +72,14 @@ const isActive = (href: string) =>
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   {socialImage && <meta property="og:image" content={socialImage} />}
+  {socialImage && ogImageDetails && (
+    <>
+      <meta property="og:image:alt" content={ogImageDetails.alt} />
+      <meta property="og:image:width" content={String(ogImageDetails.width)} />
+      <meta property="og:image:height" content={String(ogImageDetails.height)} />
+      <meta property="og:image:type" content={ogImageDetails.type} />
+    </>
+  )}
   {ogType === 'article' && published && <meta property="article:published_time" content={published} />}
   {ogType === 'article' && modified && <meta property="article:modified_time" content={modified} />}
   <meta property="og:url" content={pageUrl} />
@@ -81,6 +90,7 @@ const isActive = (href: string) =>
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
   {socialImage && <meta name="twitter:image" content={socialImage} />}
+  {socialImage && ogImageDetails && <meta name="twitter:image:alt" content={ogImageDetails.alt} />}
 
   {schemaText && <script type="application/ld+json" set:html={schemaText} />}
 
