@@ -1,0 +1,17 @@
+{
+  "appId": "gamethuviet.com.app",
+  "appName": "Game Thủ Việt",
+  "webDir": "dist",
+  "server": {
+    "url": "https://gamethuviet.com",
+    "cleartext": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "launchAutoHide": true,
+      "backgroundColor": "#8c2545",
+      "androidScaleType": "CENTER_CROP"
+    }
+  }
+}
