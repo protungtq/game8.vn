@@ -5,7 +5,7 @@ import { categoryPagePath, gameCategoryPaths } from '../lib/gameCategory';
 import { gameImage, latestPostImageMap } from '../lib/gameArt';
 import { articleDateMetadata } from '../lib/news';
 import { absoluteImage, xmlEscape } from '../lib/seo';
-import { groupPostsByTag, mapPost, sortPosts, POST_PAGE_SIZE } from '../lib/tags';
+import { groupPostsByTag, mapPost, sortPosts, tagDirectoryPagePath, POST_PAGE_SIZE, TAG_DIRECTORY_PAGE_SIZE } from '../lib/tags';
 
 import { postTopics, getPostCategory } from '../lib/postTopics.js';
 
@@ -29,13 +29,16 @@ export const GET: APIRoute = async ({ site, url }) => {
       .map(({ props }) => categoryPagePath(category, props.currentPage, props.activeFilter)),
   ));
 
+  const tagGroups = groupPostsByTag(postView);
+  const tagDirectoryPages = Math.max(1, Math.ceil(tagGroups.length / TAG_DIRECTORY_PAGE_SIZE));
+
   type Entry = { path: string; image?: string; lastmod?: string };
   const entries: Entry[] = [
     { path: '/' },
     { path: '/gioi-thieu/' },
     { path: '/dieu-khoan/' },
     { path: '/chinh-sach-bao-mat/' },
-    { path: '/tags/' },
+    ...Array.from({ length: tagDirectoryPages }, (_, index) => ({ path: tagDirectoryPagePath(index + 1) })),
     { path: '/xu-huong/' },
     ...postTopics.flatMap(topic => {
       const count = postView.filter(post => getPostCategory(post.tags)?.id === topic.id).length;
@@ -56,7 +59,7 @@ export const GET: APIRoute = async ({ site, url }) => {
       lastmod: lastModified.get(post.slug),
       image: post.image || gameImage(gameBySlug.get(post.gameSlug)),
     })),
-    ...groupPostsByTag(postView).flatMap((group) =>
+    ...tagGroups.flatMap((group) =>
       Array.from({ length: Math.ceil(group.posts.length / POST_PAGE_SIZE) }, (_, index) => ({
         path: `/tags/${group.slug}/${index === 0 ? '' : `${index + 1}/`}`,
       })),
