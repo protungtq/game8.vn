@@ -38,7 +38,6 @@ const jsonLd = breadcrumbSchema(Astro.site ?? Astro.url, [
           <li>
             <a class:list={['cloud-tag', { 'cloud-tag-medium': tag.posts.length >= 2, 'cloud-tag-large': tag.posts.length >= 5 }]} href={`/tags/${tag.slug}/`}>
               <span class="cloud-tag-label">{tag.label}</span>
-              <span class="muted cloud-tag-count">{tag.posts.length} bài</span>
             </a>
           </li>
         ))}
@@ -67,7 +66,6 @@ const jsonLd = breadcrumbSchema(Astro.site ?? Astro.url, [
     max-width: 100%;
     min-height: 2.75rem;
     align-items: center;
-    gap: .5rem;
     padding: .4rem .8rem;
     border: 1px solid var(--gate-border);
     border-radius: 999px;
@@ -83,13 +81,6 @@ const jsonLd = breadcrumbSchema(Astro.site ?? Astro.url, [
     color: rgb(var(--gate-accent));
   }
   .cloud-tag-label { min-width: 0; overflow-wrap: anywhere; }
-  .cloud-tag-count {
-    padding: .18rem .4rem;
-    border-radius: 999px;
-    background: var(--gate-panel);
-    font-size: .6875rem;
-    white-space: nowrap;
-  }
   .cloud-tag:hover, .cloud-tag:focus-visible {
     border-color: rgb(var(--gate-accent));
     color: rgb(var(--gate-accent));
