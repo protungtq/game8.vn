@@ -8,7 +8,7 @@ import { gameImage, latestPostImageMap } from '../lib/gameArt';
 import { trendingPosts } from '../lib/trendingPosts';
 import { sample } from '../lib/sample';
 import { groupPostsByTag } from '../lib/tags';
-import { postTopics, normalizeTag, matchesPostTopic, updateTopic } from '../lib/postTopics.js';
+import { postTopics, normalizeTag, matchesPostTopic, postCategoryLabel, updateTopic } from '../lib/postTopics.js';
 
 // ===== Bài viết mới nhất =====
 const fmtDate = (d: any) =>
@@ -20,7 +20,7 @@ const allPostVMs = (await getCollection('posts'))
     title: p.data.title,
     description: p.data.description || '',
     image: p.data.image || '',
-    tag: (p.data.tags && p.data.tags[0]) || 'Bài viết',
+    tag: postCategoryLabel(p.data.tags),
     tags: p.data.tags || [],
     hot: (p.data.tags || []).some((tag: string) => normalizeTag(tag) === 'hot'),
     dateText: fmtDate(p.data.date),
@@ -89,7 +89,7 @@ const jsonLd = [
                 {post.description && <p class="hero-summary mt-1.5 max-w-2xl text-sm xl:text-lg font-semibold text-white/90">{post.description}</p>}
                 <div class="mt-2 sm:mt-3 flex flex-wrap items-center gap-2">
                   {post.hot && <span class="hero-hot">Hot</span>}
-                  {normalizeTag(post.tag) !== 'hot' && <span class="hero-chip">{post.tag}</span>}
+                  <span class="hero-chip">{post.tag}</span>
                   {post.dateText && <span class="hero-chip">{post.dateText}</span>}
                 </div>
               </div>
@@ -110,7 +110,7 @@ const jsonLd = [
               </span>
               <span class="min-w-0 flex-1">
                 <span class="block text-sm font-bold leading-snug line-clamp-2">{post.title}</span>
-                <span class="block text-xs muted mt-1 truncate">{[post.hot ? 'Hot' : post.tag, post.dateText].filter(Boolean).join(' · ')}</span>
+                <span class="block text-xs muted mt-1 truncate">{[post.hot ? 'Hot' : '', post.tag, post.dateText].filter(Boolean).join(' · ')}</span>
               </span>
             </button>
           ))}

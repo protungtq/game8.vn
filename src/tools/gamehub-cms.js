@@ -1,4 +1,4 @@
-import { postCategories, matchesPostTopic } from '../lib/postTopics.js';
+import { postCategories, getPostCategory, matchesPostTopic, normalizeTag } from '../lib/postTopics.js';
 import { createPostEditor, safeWebUrl } from "./post-editor.js";
 import { parse, stringify } from "yaml";
 import { DEFAULT_FEATURE_HOURS, featureWindow } from "../lib/featured.js";
@@ -252,13 +252,14 @@ function buildMarkdown() {
   const originalTags = Array.isArray(original.tags) ? original.tags : [];
   let tags = values.tags === originalTags.join(", ")
     ? originalTags : values.tags.split(",").map((tag) => tag.trim()).filter(Boolean);
-  const previousCategory = postCategories.find(topic => matchesPostTopic(topic, originalTags));
+  const previousCategory = getPostCategory(originalTags);
   const selectedCategory = postCategories.find(topic => topic.id === P("pcategory").value);
   if (selectedCategory !== previousCategory) {
     tags = tags.filter(tag => !postCategories.some(topic => matchesPostTopic(topic, [tag])));
   }
-  if (selectedCategory && !matchesPostTopic(selectedCategory, tags)) {
-    tags.unshift(selectedCategory.title);
+  if (selectedCategory) {
+    const categoryTag = normalizeTag(selectedCategory.title);
+    tags = [selectedCategory.title, ...tags.filter(tag => normalizeTag(tag) !== categoryTag)];
   }
   const originalSource = typeof original.source === "object" ? original.source : {};
   const source = { ...originalSource };
@@ -275,7 +276,7 @@ function buildMarkdown() {
     image: values.image,
     ...(values.author && { author: values.author }),
     ...(values.game && { game: values.game }),
-    type: values.type,
+    ...(values.type && { type: values.type }),
     ...(Object.keys(source).length && { source }),
     ...(tags.length && { tags }),
     ...metadata,
@@ -300,7 +301,7 @@ function showPostCategoryLink() {
 function fillPost(metadata, body, slug = "") {
   original = metadata;
   const tags = Array.isArray(metadata.tags) ? metadata.tags : [];
-  P("pcategory").value = postCategories.find(topic => matchesPostTopic(topic, tags))?.id ?? "";
+  P("pcategory").value = getPostCategory(tags)?.id ?? "";
   showPostCategoryLink();
   const values = {
     ...metadata,
@@ -309,7 +310,7 @@ function fillPost(metadata, body, slug = "") {
     sourceName: metadata.source?.name,
     sourceUrl: metadata.source?.url,
     tags: Array.isArray(metadata.tags) ? metadata.tags.join(", ") : "",
-    type: metadata.type || "Cập nhật",
+    type: metadata.type || "",
   };
   for (const [id, key] of Object.entries(fields)) {
     if (id !== "pgame") P(id).value = values[key] ?? "";

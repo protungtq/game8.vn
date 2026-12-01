@@ -134,7 +134,7 @@ details{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-b
   <div class="card" style="padding:14px"><div class="bar" style="margin:0"><input id="lp" placeholder="Dán link bài hoặc nhập slug để mở bài đã đăng"><button class="btn" id="lo">Mở bài</button><button class="btn d" id="ld">Xóa bài</button><button class="btn" id="ln">Bài mới</button><button class="btn" id="import-post">Nhập .md</button><input type="file" id="post-file" accept=".md,.markdown,text/markdown" hidden></div></div>
   <div class="card">
     <div class="g3"><div class="f"><label for="ptitle">Tiêu đề *</label><input id="ptitle"></div><div class="f"><label for="pslug">Slug</label><input id="pslug"><button class="text-btn" id="reset-slug" type="button">Tạo lại từ tiêu đề</button></div><div class="f"><label>Ngày xuất bản (giờ Việt Nam)</label><input id="pdate" type="datetime-local"></div></div>
-    <div class="g3"><div class="f"><label>Game liên quan</label><select id="pgame"></select><p class="hint" id="game-link"></p></div><div class="f"><label>Loại bài</label><select id="ptype"><option>Cập nhật</option><option>Hướng dẫn</option><option>Sự kiện</option></select></div><div class="f"><label>Ngày cập nhật (giờ Việt Nam)</label><input id="pupd" type="datetime-local"></div></div>
+    <div class="g3"><div class="f"><label>Game liên quan</label><select id="pgame"></select><p class="hint" id="game-link"></p></div><div class="f"><label for="ptype">Loại bài cho Google News</label><select id="ptype"><option value="">Tự xác định</option><option>Cập nhật</option><option>Hướng dẫn</option><option>Sự kiện</option></select></div><div class="f"><label>Ngày cập nhật (giờ Việt Nam)</label><input id="pupd" type="datetime-local"></div></div>
     <div class="f">
       <label for="pcategory">Chuyên mục bài viết</label>
       <select id="pcategory">
@@ -142,7 +142,7 @@ details{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-b
         {postCategories.map(topic => <option value={topic.id} data-href={topic.id === "cap-nhat-moi" ? "/cap-nhat/" : `/${topic.id}/`}>{topic.title}</option>)}
       </select>
       <p class="hint"><a id="post-category-link" target="_blank" rel="noopener" hidden></a></p>
-      <p class="hint">Chuyên mục sẽ được lưu vào thẻ bài viết. Xu hướng tự chọn khi build. Dùng thẻ Hot để ưu tiên bài trên slide.</p>
+      <p class="hint">Chuyên mục dùng làm nhãn hiển thị trên website và được lưu vào thẻ bài viết. Dùng thẻ Hot để ưu tiên bài trên slide.</p>
     </div>
     <div class="f"><label>Mô tả ngắn</label><textarea id="pdesc" style="min-height:64px"></textarea></div>
     <div class="g2"><div class="f"><label>Ảnh đại diện (URL)</label><input id="pimage" data-pv="ppi"><div class="asset-actions"><button class="btn" type="button" id="thumb-upload">Tải ảnh đại diện</button></div><input type="file" id="thumb-file" accept="image/*" hidden><img id="ppi" class="pv" alt=""></div><div class="f"><label>Thẻ</label><input id="ptags" placeholder="Cách nhau bằng dấu phẩy"></div></div>

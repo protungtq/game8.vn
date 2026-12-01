@@ -6,6 +6,17 @@ export const postTopics = [
 
 export const updateTopic = { id: 'cap-nhat-moi', title: 'Cập nhật mới', tags: ['cập nhật', 'cập nhật mới'] };
 export const postCategories = [...postTopics, updateTopic];
-export const normalizeTag = tag => tag.trim().normalize().toLowerCase();
+export const normalizeTag = tag => typeof tag === 'string' ? tag.trim().normalize().toLowerCase() : '';
 export const matchesPostTopic = (topic, tags) =>
   tags.some(tag => typeof tag === 'string' && topic.tags.includes(normalizeTag(tag)));
+
+export function getPostCategory(tags = []) {
+  for (const tag of tags) {
+    const label = normalizeTag(tag);
+    const category = postCategories.find(topic => normalizeTag(topic.title) === label);
+    if (category) return category;
+  }
+  return postCategories.find(topic => matchesPostTopic(topic, tags));
+}
+
+export const postCategoryLabel = (tags) => getPostCategory(tags)?.title ?? 'Bài viết';

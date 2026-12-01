@@ -6,6 +6,8 @@
 // - groupPostsByTag(): gom bài theo slug của tag, nhãn hiển thị lấy theo biến thể
 //   xuất hiện nhiều nhất trong nhóm.
 
+import { postCategoryLabel } from './postTopics.js';
+
 export const POST_PAGE_SIZE = 12;
 
 export interface TagPost {
@@ -40,7 +42,7 @@ export function mapPost(id: string, data: any): TagPost {
     slug: id.replace(/\.(md|mdx)$/i, ''),
     title: data.title ?? 'Bài viết',
     image: data.image ?? '',
-    tag: data.tags?.[0] || 'Bài viết',
+    tag: postCategoryLabel(data.tags),
     tags: data.tags ?? [],
     dateText: data.date
       ? new Date(data.date).toLocaleDateString('vi-VN', {
