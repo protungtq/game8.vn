@@ -4,7 +4,7 @@ description: "Demo Attack on Titan 3 đã ra mắt 1/12 trên PS5, Xbox Series, 
 date: "2026-12-01"
 image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhjhDv-40T6nywtomcwxww485XWSwJ5-G6hoWdgG36t2GBth13zcurDzKGeoZXhEcMZLbRLBOt8c38kM1RyuJaqR2d-5F2hwHQJH6CfZm1Xb7h27xs_kxn3c1lzGbx56JNHVA8EtZ9ytBYjTho9unnAxAn3_Cr7KE-0hYK1lGU4C3ELe31MGBl7VjOIF_c/s1600/aot3-demo-thumb-750.webp"
 game: "attack-on-titan-3"
-tags: ["Attack on Titan 3", "Koei Tecmo", "Omega Force", "Hành động"]
+tags: ["Attack on Titan 3", "Đánh giá", "Hành động", "Cộng đồng"]
 ---
 
 Demo **Attack on Titan 3** đã ra mắt hôm nay 1/12/2026 trên PS5, Xbox Series, Nintendo Switch 2 và PC (Steam). Bài viết này tổng hợp từ thông tin chính thức Koei Tecmo công bố về bản demo để đánh giá: demo này cho bạn thử được những gì, và có đáng tải không.
