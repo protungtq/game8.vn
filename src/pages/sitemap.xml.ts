@@ -5,9 +5,9 @@ import { categoryPagePath, gameCategoryPaths } from '../lib/gameCategory';
 import { gameImage, latestPostImageMap } from '../lib/gameArt';
 import { articleDateMetadata } from '../lib/news';
 import { absoluteImage, xmlEscape } from '../lib/seo';
-import { groupPostsByTag, mapPost, sortPosts, tagDirectoryPagePath, POST_PAGE_SIZE, TAG_DIRECTORY_PAGE_SIZE } from '../lib/tags';
+import { groupPostsByTag, mapPost, sortPosts } from '../lib/tags';
 
-import { postTopics, getPostCategory } from '../lib/postTopics.js';
+import { postTopics, postCategoryPath } from '../lib/postTopics.js';
 
 export const prerender = true;
 
@@ -25,12 +25,11 @@ export const GET: APIRoute = async ({ site, url }) => {
   const gameBySlug = new Map(games.map((game) => [game.slug, game]));
   const categories = await Promise.all((['mobile', 'pc'] as const).map(async (category) =>
     (await gameCategoryPaths(category))
-      .filter(({ props }) => !props.activeSort && props.games.length > 0)
-      .map(({ props }) => categoryPagePath(category, props.currentPage, props.activeFilter)),
+      .filter(({ props }) => props.currentPage === 1 && !props.activeSort && props.games.length > 0)
+      .map(({ props }) => categoryPagePath(category, 1, props.activeFilter)),
   ));
 
   const tagGroups = groupPostsByTag(postView);
-  const tagDirectoryPages = Math.max(1, Math.ceil(tagGroups.length / TAG_DIRECTORY_PAGE_SIZE));
 
   type Entry = { path: string; image?: string; lastmod?: string };
   const entries: Entry[] = [
@@ -38,18 +37,11 @@ export const GET: APIRoute = async ({ site, url }) => {
     { path: '/gioi-thieu/' },
     { path: '/dieu-khoan/' },
     { path: '/chinh-sach-bao-mat/' },
-    ...Array.from({ length: tagDirectoryPages }, (_, index) => ({ path: tagDirectoryPagePath(index + 1) })),
+    { path: '/tags/' },
     { path: '/xu-huong/' },
-    ...postTopics.flatMap(topic => {
-      const count = postView.filter(post => getPostCategory(post.tags)?.id === topic.id).length;
-      return Array.from({ length: Math.max(1, Math.ceil(count / POST_PAGE_SIZE)) }, (_, index) => ({
-        path: index ? `/${topic.id}/${index + 1}/` : `/${topic.id}/`,
-      }));
-    }),
+    ...postTopics.map(topic => ({ path: postCategoryPath(topic.id) })),
     ...categories.flat().map((path) => ({ path })),
-    ...Array.from({ length: Math.max(1, Math.ceil(posts.length / POST_PAGE_SIZE)) }, (_, index) => ({
-      path: index === 0 ? '/cap-nhat/' : `/cap-nhat/${index + 1}/`,
-    })),
+    { path: '/cap-nhat/' },
     ...games.map((game) => ({
       path: `/game/${game.slug}/`,
       image: gameImage(game, postImages[game.slug]),
@@ -59,11 +51,7 @@ export const GET: APIRoute = async ({ site, url }) => {
       lastmod: lastModified.get(post.slug),
       image: post.image || gameImage(gameBySlug.get(post.gameSlug)),
     })),
-    ...tagGroups.flatMap((group) =>
-      Array.from({ length: Math.ceil(group.posts.length / POST_PAGE_SIZE) }, (_, index) => ({
-        path: `/tags/${group.slug}/${index === 0 ? '' : `${index + 1}/`}`,
-      })),
-    ),
+    ...tagGroups.map(group => ({ path: `/tags/${group.slug}/` })),
   ];
 
   const rows = entries.map(({ path, image, lastmod }) => {
