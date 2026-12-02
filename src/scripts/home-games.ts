@@ -99,3 +99,55 @@ if (hero) {
   if (candidates.length) show(candidates[0].slug);
   restart();
 }
+
+
+const hotTrack = document.querySelector<HTMLElement>('[data-hot-track]');
+if (hotTrack) {
+  let drag: { id: number; x: number; scrollLeft: number } | undefined;
+  let suppressClick = false;
+
+  const updateDraggable = () => {
+    hotTrack.toggleAttribute('data-draggable', hotTrack.scrollWidth > hotTrack.clientWidth + 1);
+  };
+  updateDraggable();
+  new ResizeObserver(updateDraggable).observe(hotTrack);
+
+  hotTrack.addEventListener('dragstart', event => event.preventDefault());
+  hotTrack.addEventListener('pointerdown', event => {
+    suppressClick = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary ||
+      !hotTrack.hasAttribute('data-draggable')) return;
+
+    drag = { id: event.pointerId, x: event.clientX, scrollLeft: hotTrack.scrollLeft };
+  });
+
+  hotTrack.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const offset = event.clientX - drag.x;
+    if (!suppressClick && Math.abs(offset) < 6) return;
+    if (!suppressClick) {
+      suppressClick = true;
+      hotTrack.setAttribute('data-dragging', '');
+      hotTrack.setPointerCapture(event.pointerId);
+    }
+    hotTrack.scrollLeft = drag.scrollLeft - offset;
+  });
+
+  const endDrag = (event: PointerEvent) => {
+    if (drag?.id !== event.pointerId) return;
+    drag = undefined;
+    hotTrack.removeAttribute('data-dragging');
+  };
+  hotTrack.addEventListener('pointerup', endDrag);
+  hotTrack.addEventListener('pointercancel', endDrag);
+  hotTrack.addEventListener('lostpointercapture', endDrag);
+  hotTrack.addEventListener('pointerleave', event => {
+    if (!suppressClick) endDrag(event);
+  });
+  hotTrack.addEventListener('click', event => {
+    if (suppressClick && event.detail > 0) {
+      event.preventDefault();
+      suppressClick = false;
+    }
+  }, true);
+}
