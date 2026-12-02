@@ -1,0 +1,18 @@
+---
+import NewsRow from './NewsRow.astro';
+import { postCategoryPath } from '../lib/postTopics.js';
+
+const { section, gameBySlug, postImageMap, class: className } = Astro.props;
+---
+
+<section id={section.id} class:list={["content-panel scroll-mt-24", className]} aria-labelledby={`${section.id}-title`}>
+  <div class="flex flex-wrap items-center justify-between gap-2.5">
+    <h2 id={`${section.id}-title`} class="section-title">{section.title}</h2>
+    <a href={postCategoryPath(section.id)} class="text-sm font-semibold text-tap">Xem thêm →</a>
+  </div>
+  {section.posts.length ? (
+    <div class="mt-3 grid md:grid-cols-2 gap-x-5">
+      {section.posts.map(post => <NewsRow largeThumb post={post} game={gameBySlug[post.gameSlug]} postImg={postImageMap[post.gameSlug]} />)}
+    </div>
+  ) : <p class="muted py-4 text-sm">Chưa có bài trong mục này.</p>}
+</section>

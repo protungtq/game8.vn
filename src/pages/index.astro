@@ -1,14 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { publisherSchema } from '../lib/seo';
-import NewsRow from '../components/NewsRow.astro';
+import HomeReadingSection from '../components/HomeReadingSection.astro';
 import { getCollection } from 'astro:content';
 import games from '../data/games.json';
 import { gameImage, latestPostImageMap } from '../lib/gameArt';
 import { trendingPosts } from '../lib/trendingPosts';
 import { sample } from '../lib/sample';
 import { groupPostsByTag } from '../lib/tags';
-import { postTopics, normalizeTag, getPostCategory, postCategoryLabel, postCategoryPath, updateTopic } from '../lib/postTopics.js';
+import { postTopics, normalizeTag, getPostCategory, postCategoryLabel, updateTopic } from '../lib/postTopics.js';
 
 // ===== Bài viết mới nhất =====
 const fmtDate = (d: any) =>
@@ -35,8 +35,8 @@ const heroPosts = [...allPostVMs.filter(post => post.hot), ...allPostVMs.filter(
 const heroArt = (post: typeof allPostVMs[number]) =>
   post.image || gameImage(gameBySlug[post.gameSlug], postImageMap[post.gameSlug]);
 const activeSlug = heroPosts[0]?.slug;
+const trendingSection = { id: 'xu-huong', title: 'Xu hướng', posts: trendingPosts(allPostVMs).slice(0, 6) };
 const sections = [
-  { id: 'xu-huong', title: 'Xu hướng', posts: trendingPosts(allPostVMs).slice(0, 6) },
   ...postTopics.map(topic => ({
     ...topic,
     posts: allPostVMs.filter(post => getPostCategory(post.tags)?.id === topic.id).slice(0, 6),
@@ -145,37 +145,26 @@ const jsonLd = [
     </div>
 
     <div class="content-grid home-section">
-      <div class="min-w-0 space-y-6 sm:space-y-8">
-        {sections.map(section => (
-          <section id={section.id} class="content-panel scroll-mt-24" aria-labelledby={`${section.id}-title`}>
-            <div class="reading-head">
-              <h2 id={`${section.id}-title`} class="section-title">{section.title}</h2>
-              {<a href={postCategoryPath(section.id)} class="text-sm font-semibold text-tap">Xem thêm →</a>}
-            </div>
-            {section.posts.length ? (
-              <div class="mt-3 grid md:grid-cols-2 gap-x-5">
-                {section.posts.map(post => <NewsRow largeThumb post={post} game={gameBySlug[post.gameSlug]} postImg={postImageMap[post.gameSlug]} />)}
-              </div>
-            ) : <p class="reading-empty">Chưa có bài trong mục này.</p>}
-          </section>
-        ))}
+      <HomeReadingSection section={trendingSection} {gameBySlug} {postImageMap} class="lg:col-start-1 lg:row-start-1 lg:self-stretch" />
+      <div class="min-w-0 space-y-6 sm:space-y-8 lg:col-start-1 lg:row-start-2">
+        {sections.map(section => <HomeReadingSection {section} {gameBySlug} {postImageMap} />)}
       </div>
-      <aside class="home-sidebar min-w-0 space-y-5" aria-label="Khám phá thêm">
-        {randomPosts.length > 0 && (
-          <section class="post-panel p-4 sm:p-5" aria-labelledby="home-random-title">
-            <h2 id="home-random-title" class="section-title mb-3">Nên xem</h2>
-            <ol class="divide-y divide-[var(--gate-border)]">
-              {randomPosts.map((post, index) => (
-                <li>
-                  <a href={`/p/${post.slug}/`} class="flex items-start gap-3 py-3 text-sm font-semibold hover:text-tap">
-                    <span aria-hidden="true" class="sf grid size-6 shrink-0 place-items-center rounded-md text-xs text-tap">{index + 1}</span>
-                    <span class="line-clamp-2 leading-snug">{post.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
+      {randomPosts.length > 0 && (
+        <section class="post-panel min-w-0 p-4 sm:p-5 lg:col-start-2 lg:row-start-1 lg:flex lg:flex-col lg:self-stretch" aria-labelledby="home-random-title">
+          <h2 id="home-random-title" class="section-title mb-3">Nên xem</h2>
+          <ol class="divide-y divide-[var(--gate-border)] lg:grid lg:flex-1 lg:auto-rows-fr">
+            {randomPosts.map((post, index) => (
+              <li>
+                <a href={`/p/${post.slug}/`} class="flex items-start gap-3 py-3 text-sm font-semibold hover:text-tap lg:h-full lg:items-center">
+                  <span aria-hidden="true" class="sf grid size-6 shrink-0 place-items-center rounded-md text-xs text-tap">{index + 1}</span>
+                  <span class="line-clamp-2 min-w-0 leading-snug">{post.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <aside class="home-sidebar min-w-0 space-y-5 lg:col-start-2 lg:row-start-2" aria-label="Khám phá thêm">
         {popularTags.length > 0 && (
           <section class="post-panel p-4 sm:p-5" aria-labelledby="home-keywords-title">
             <h2 id="home-keywords-title" class="section-title mb-3">Thịnh hành</h2>
@@ -252,8 +241,6 @@ const jsonLd = [
     }
   }
   .home-sponsor{background:linear-gradient(145deg,var(--gate-feature),var(--gate-inset))}
-  .reading-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
-  .reading-empty{color:var(--gate-muted);padding-block:1rem;font-size:.875rem}
   .hero-viewport:active { cursor: grabbing; }
   .hero-hot{border-radius:999px;background:#a62b22;color:white;padding:.3rem .75rem;font-size:.75rem;font-weight:800}
 </style>
