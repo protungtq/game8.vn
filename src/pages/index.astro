@@ -36,7 +36,7 @@ const weekStart = buildTime - 7 * 24 * 60 * 60 * 1000;
 const weeklyGameSlugs = [...new Set(allPostVMs
   .filter(post => post._ts >= weekStart && post._ts <= buildTime && Object.hasOwn(gameBySlug, post.gameSlug))
   .map(post => post.gameSlug))];
-const weeklyGames = sample(weeklyGameSlugs, 3).map(slug => gameBySlug[slug]);
+const weeklyGames = sample(weeklyGameSlugs, weeklyGameSlugs.length).map(slug => gameBySlug[slug]);
 
 const heroPosts = [...allPostVMs.filter(post => post.hot), ...allPostVMs.filter(post => !post.hot)].slice(0, 5);
 const heroArt = (post: typeof allPostVMs[number]) =>
@@ -159,7 +159,7 @@ const jsonLd = [
         {weeklyGames.length > 0 && (
           <section id="game-hot" class="content-panel min-w-0 lg:col-start-1 lg:row-start-2 lg:self-stretch" aria-labelledby="home-weekly-games-title">
             <h2 id="home-weekly-games-title" class="section-title">Game HOT</h2>
-            <div class="mt-4 grid auto-cols-[46%] grid-flow-col gap-3 overflow-x-auto overscroll-x-contain snap-x snap-proximity sm:auto-cols-fr sm:overflow-visible sm:gap-4">
+            <div data-hot-track class="hot-track mt-4 grid auto-cols-[46%] grid-flow-col gap-3 overflow-x-auto overscroll-x-contain snap-x snap-proximity sm:gap-4" tabindex="0" role="region" aria-labelledby="home-weekly-games-title">
               {weeklyGames.map(game => (
                 <div class="min-w-0 snap-start">
                   <GameCard {game} postImg={postImageMap[game.slug]} compact />
@@ -264,6 +264,26 @@ const jsonLd = [
     }
   }
   .home-sponsor{background:linear-gradient(145deg,var(--gate-feature),var(--gate-inset))}
+  .hot-track { scrollbar-width: none; }
+  .hot-track::-webkit-scrollbar { display: none; }
+  .hot-track :global(.game-card h3),
+  .hot-track :global([data-card-genre]) { min-width: 0; }
+  .hot-track :global(.game-card h3),
+  .hot-track :global(div:has(> [data-card-genre])) {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .hot-track :global([data-card-platforms]:not([hidden])) { margin-inline-start: .25em; }
+  @media (min-width: 640px) {
+    .hot-track { grid-auto-columns: calc((100% - 2rem) / 3); }
+  }
+  @media (pointer: fine) {
+    .hot-track[data-draggable] { cursor: grab; user-select: none; }
+    .hot-track[data-draggable] :global(a) { cursor: inherit; }
+    .hot-track[data-dragging] { cursor: grabbing; scroll-snap-type: none; }
+  }
   .hero-viewport:active { cursor: grabbing; }
   .hero-hot{border-radius:999px;background:#a62b22;color:white;padding:.3rem .75rem;font-size:.75rem;font-weight:800}
 </style>
