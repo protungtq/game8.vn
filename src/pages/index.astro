@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { publisherSchema } from '../lib/seo';
 import HomeReadingSection from '../components/HomeReadingSection.astro';
+import GameCard from '../components/GameCard.astro';
 import { getCollection } from 'astro:content';
 import games from '../data/games.json';
 import { gameImage, latestPostImageMap } from '../lib/gameArt';
@@ -30,12 +31,18 @@ const allPostVMs = (await getCollection('posts'))
   .sort((a, b) => b._ts - a._ts || a.slug.localeCompare(b.slug));
 const latestPosts = allPostVMs.slice(0, 6);
 const postImageMap = latestPostImageMap(allPostVMs);
+const buildTime = Date.now();
+const weekStart = buildTime - 7 * 24 * 60 * 60 * 1000;
+const weeklyGameSlugs = [...new Set(allPostVMs
+  .filter(post => post._ts >= weekStart && post._ts <= buildTime && Object.hasOwn(gameBySlug, post.gameSlug))
+  .map(post => post.gameSlug))];
+const weeklyGames = sample(weeklyGameSlugs, 3).map(slug => gameBySlug[slug]);
 
 const heroPosts = [...allPostVMs.filter(post => post.hot), ...allPostVMs.filter(post => !post.hot)].slice(0, 5);
 const heroArt = (post: typeof allPostVMs[number]) =>
   post.image || gameImage(gameBySlug[post.gameSlug], postImageMap[post.gameSlug]);
 const activeSlug = heroPosts[0]?.slug;
-const trendingSection = { id: 'xu-huong', title: 'Xu hướng', posts: trendingPosts(allPostVMs).slice(0, 6) };
+const trendingSection = { id: 'xu-huong', title: 'Xu hướng', posts: trendingPosts(allPostVMs).slice(0, weeklyGames.length ? 4 : 6) };
 const sections = [
   ...postTopics.map(topic => ({
     ...topic,
@@ -145,7 +152,21 @@ const jsonLd = [
     </div>
 
     <div class="content-grid home-section">
-      <HomeReadingSection section={trendingSection} {gameBySlug} {postImageMap} class="lg:col-start-1 lg:row-start-1 lg:self-stretch" />
+      <div class="grid min-w-0 gap-4 lg:col-start-1 lg:row-start-1 lg:self-stretch">
+        <HomeReadingSection section={trendingSection} {gameBySlug} {postImageMap} />
+        {weeklyGames.length > 0 && (
+          <section id="game-hot" class="content-panel" aria-labelledby="home-weekly-games-title">
+            <h2 id="home-weekly-games-title" class="section-title">Game HOT</h2>
+            <div class="mt-4 grid auto-cols-[46%] grid-flow-col gap-3 overflow-x-auto overscroll-x-contain snap-x snap-proximity sm:auto-cols-fr sm:overflow-visible sm:gap-4">
+              {weeklyGames.map(game => (
+                <div class="min-w-0 snap-start">
+                  <GameCard {game} postImg={postImageMap[game.slug]} compact />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
       <div class="min-w-0 space-y-6 sm:space-y-8 lg:col-start-1 lg:row-start-2">
         {sections.map(section => <HomeReadingSection {section} {gameBySlug} {postImageMap} />)}
       </div>
