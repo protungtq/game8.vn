@@ -7,11 +7,11 @@ game: "zenless-zone-zero"
 tags: ["Zenless Zone Zero", "Đánh giá", "Honkai: Star Rail", "Cộng đồng"]
 ---
 
-**Zenless Zone Zero** bản 3.4 "The Finality of the Day" (ra mắt 2/12/2026) mang tới một món quà mà gần như người chơi nào cũng nhận được: Robin — ca sĩ Halovian của Penacony từ **Honkai: Star Rail** — sang New Eridu làm nhân vật S-Rank hệ Ether, vai trò Phòng thủ, nhận miễn phí chỉ bằng cách đăng nhập. Bài viết này tổng hợp từ thông tin chính thức của HoYoverse và hướng dẫn ra trước thềm bản cập nhật để đánh giá: Robin mạnh ở đâu, build thế nào, và có đáng đầu tư thêm không. Số liệu chi tiết vẫn dựa trên dữ liệu trước khi bản 3.4 mở, có thể được HoYoverse chỉnh vào giờ chót.
+**Zenless Zone Zero** bản 3.4 "The Finality of the Day" (ra mắt 2/12/2026) mang tới một món quà mà gần như người chơi nào cũng nhận được: Robin — ca sĩ Halovian của Penacony từ **Honkai: Star Rail** — sang New Eridu làm nhân vật S-Rank hệ Ether, vai trò Phòng thủ, nhận miễn phí chỉ bằng cách đăng nhập. Bài viết này tổng hợp từ thông tin chính thức của HoYoverse và hướng dẫn ra trước thềm bản cập nhật để đánh giá: Robin mạnh ở đâu, build thế nào, và có đáng đầu tư thêm không. Số liệu chi tiết đã được đối chiếu với dữ liệu chính thức của bản 3.4 sau khi bản mở ngày 2/12/2026.
 
 ## Cách nhận Robin miễn phí
 
-**Đăng nhập sau khi cập nhật 3.4 là nhận được Robin bản gốc**, kèm nguyên liệu nâng cấp và một bộ Drive Disc may sẵn. HoYoverse chưa công bố hạn cuối của chương trình tặng, nên nhận ngay ngày đầu là chắc nhất — đừng để tới lúc bận rồi quên.
+**Đăng nhập sau khi cập nhật 3.4 là nhận được Robin bản gốc**, kèm nguyên liệu nâng lên Lv. 40, 2 mảnh Yunkui Tales và 4 mảnh Bunny in Wonderland. Sự kiện tặng Robin (Special Visitor) chạy tới **24/2/2027** (05:59 giờ UTC+8), tức hết cả bản 3.5 — nhận ngay ngày đầu vẫn là chắc nhất, đừng để tới lúc bận rồi quên. Điều kiện nhận: Inter-Knot Lv. 5, hoàn thành chương mở đầu "The Hare and the Proxy" và mở khóa tính năng Sự kiện.
 
 Trailer chính thức trên fanpage Zenless Zone Zero còn nhắc mã quà **ZZZHSRCOLLAB** cho sự kiện hợp tác — thử nhập trong game, nếu mã hết hạn thì cũng không mất gì.
 
@@ -62,7 +62,7 @@ Ai muốn đầu tư thêm: banner Robin chạy nửa đầu 3.4 (2/12/2026–12
 ## Hỏi nhanh
 
 **Nhận Robin miễn phí bằng cách nào?**
-Đăng nhập sau khi cập nhật Zenless Zone Zero 3.4 (từ 2/12/2026), nhận bản gốc kèm nguyên liệu nâng cấp và bộ Drive Disc.
+Đăng nhập sau khi cập nhật Zenless Zone Zero 3.4 (từ 2/12/2026), nhận bản gốc kèm nguyên liệu nâng lên Lv. 40, 2 mảnh Yunkui Tales và 4 mảnh Bunny in Wonderland. Hạn nhận tới 24/2/2027.
 
 **Robin build theo chỉ số nào?**
 HP tối đa — mốc khoảng 26.000 HP để mở toàn bộ buff DEF cho cả đội.

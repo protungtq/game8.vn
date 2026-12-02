@@ -7,7 +7,7 @@ game: "zenless-zone-zero"
 tags: ["Zenless Zone Zero", "Đánh giá", "Hành động", "Cộng đồng"]
 ---
 
-**Zenless Zone Zero** bản 3.4 "The Finality of the Day" ra mắt ngày 2/12/2026, và cái tên được nhắc nhiều nhất trước giờ G là Sunbringer — Void Hunter đầu tiên của game, đồng thời là Enchainer (vai trò hoàn toàn mới) đầu tiên. Bài viết này tổng hợp từ thông tin chính thức của HoYoverse và các hướng dẫn ra trước thềm bản cập nhật để đánh giá: Sunbringer chơi ra sao, build thế nào cho đúng, và có đáng roll không. Lưu ý thẳng: số liệu chi tiết dưới đây vẫn dựa trên dữ liệu trước khi bản 3.4 chính thức mở, HoYoverse có thể chỉnh cân bằng vào giờ chót.
+**Zenless Zone Zero** bản 3.4 "The Finality of the Day" ra mắt ngày 2/12/2026, và cái tên được nhắc nhiều nhất trước giờ G là Sunbringer — Void Hunter đầu tiên của game, đồng thời là Enchainer (vai trò hoàn toàn mới) đầu tiên. Bài viết này tổng hợp từ thông tin chính thức của HoYoverse và các hướng dẫn ra trước thềm bản cập nhật để đánh giá: Sunbringer chơi ra sao, build thế nào cho đúng, và có đáng roll không. Lưu ý: số liệu chi tiết dưới đây đã được đối chiếu với dữ liệu chính thức của bản 3.4 sau khi bản mở ngày 2/12/2026.
 
 ## Sunbringer là ai?
 
@@ -19,11 +19,11 @@ Demo chính thức "Before the Sun Fell" đã ra mắt ngày 25/11 trên kênh Y
 
 **1. Sát thương Sharp scale theo DEF, không phải ATK.** Đây là điểm khác biệt lớn nhất của Sunbringer so với các DPS khác: mọi kỹ năng của cô nhân hệ số DEF, nên DEF% là chỉ số tấn công chính, không phải ATK%. Build sai hướng này là coi như build sai nhân vật.
 
-**2. Vòng lặp Gash → Maim → Willpower.** Đòn Sharp tích Gash lên địch; đòn nặng tiêu Gash để gây sát thương diện rộng Maim và tích Willpower (còn được gọi là Wishfire trong một số nguồn). Đánh giá thẳng: đây là vòng lặp "tích rồi xả", không phải kiểu spam nút — người chơi cần quen nhịp tích Gash trước khi xả, xả sớm thì phí, xả muộn thì dễ bị ngắt.
+**2. Vòng lặp Gash → Maim → Wishfire.** Đòn Sharp tích Gash lên địch; đòn nặng tiêu Gash để gây sát thương diện rộng Maim và tích Wishfire. Đánh giá thẳng: đây là vòng lặp "tích rồi xả", không phải kiểu spam nút — người chơi cần quen nhịp tích Gash trước khi xả, xả sớm thì phí, xả muộn thì dễ bị ngắt.
 
 **3. Laceration và Midnight Sun.** Đòn chí mạng chuyển sát thương chí mạng thành Laceration; tỉ lệ chí mạng vượt 100% có thêm lần kiểm tra Laceration. Buff Midnight Sun — nhận khi vào trận, dùng Chiến kỹ EX hoặc đổi hình thái — cho khoảng +40% tỉ lệ chí mạng và 20% xuyên DEF trong thời gian ngắn. Nhờ vậy mà tỉ lệ chí mạng trong trận của Sunbringer được đẩy lên rất cao, giúp Laceration kích hoạt đều.
 
-**4. Đổi hình thái bằng Converging Edge.** Tích đủ Willpower qua Maim rồi dùng Converging Edge để đổi hình thái và tung đòn kết liễu; Tuyệt kỹ rút cạn Ember Scar để gây sát thương kết liễu lớn. Ba hình thái không chỉ khác ngoại hình — Eldreda và Lindverne đánh trực diện, Dracaene thiên về đỡ đòn và phản công.
+**4. Đổi hình thái bằng Converging Edge.** Tích đủ Wishfire qua Maim rồi dùng Converging Edge để đổi hình thái và tung đòn kết liễu; Tuyệt kỹ rút cạn Embermark để gây sát thương kết liễu lớn. Ba hình thái không chỉ khác ngoại hình — Eldreda và Lindverne đánh trực diện, Dracaene thiên về đỡ đòn và phản công.
 
 ## W-Engine: trấn là tốt nhất, nhưng có phương án thay thế
 
@@ -37,7 +37,7 @@ Demo chính thức "Before the Sun Fell" đã ra mắt ngày 25/11 trên kênh Y
 
 ## Drive Disc và chỉ số cần ưu tiên
 
-**Bộ chính: 4 mảnh Rank Stele** (một số nguồn gọi là Monument of the Star) — 2 mảnh +16% DEF; 4 mảnh +12% tỉ lệ chí mạng, sát thương Sharp Lửa bỏ qua 16% DEF của địch. Đây là bộ sinh ra cho Sunbringer.
+**Bộ chính: 4 mảnh Monument of the Star** — 2 mảnh +16% DEF; 4 mảnh +12% tỉ lệ chí mạng, sát thương Sharp Lửa bỏ qua 20% DEF của địch. Đây là bộ sinh ra cho Sunbringer.
 
 **Ghép 2 mảnh:** Soul Rock hoặc Thorned Rose để thêm DEF%, hoặc Woodpecker Electro để thêm tỉ lệ chí mạng.
 
@@ -61,7 +61,7 @@ Demo chính thức "Before the Sun Fell" đã ra mắt ngày 25/11 trên kênh Y
 
 ## Có nên roll Sunbringer không?
 
-Banner nửa đầu 3.4 chạy từ 2/12/2026 đến 12/1/2027, chung banner với Robin.
+Banner nửa đầu 3.4 chạy từ 2/12/2026 đến 12/1/2027; Sunbringer ("Burning Night Into Day") và Robin ("Radiant Timbre") có 2 banner riêng chạy song song trong cùng thời gian này.
 
 **Nên roll nếu:** đã có đội Lửa hoặc muốn một DPS chủ lực mới cho mùa 3.4; Sunbringer là nhân vật "ba trong một" nên cảm giác chơi khác hẳn các DPS hiện tại.
 
@@ -78,7 +78,7 @@ Ngày 2/12/2026, cùng bản cập nhật Zenless Zone Zero 3.4 "The Finality of
 DEF% là chỉ số tấn công chính vì sát thương Sharp scale theo DEF; tiếp theo là tỉ lệ chí mạng để kích Laceration đều.
 
 **Đĩa nhạc nào tốt nhất cho Sunbringer?**
-4 mảnh Rank Stele (Monument of the Star) ghép 2 mảnh Soul Rock, Thorned Rose hoặc Woodpecker Electro.
+4 mảnh Monument of the Star ghép 2 mảnh Soul Rock, Thorned Rose hoặc Woodpecker Electro.
 
 **Sunbringer đi với ai hợp nhất?**
 Robin (buff DEF, khiên) và một nhân vật Choáng như Roxy hoặc Norma; tránh xếp hai Armorer cùng đội.
