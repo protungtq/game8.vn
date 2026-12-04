@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import InstallPwa from '../components/InstallPwa.astro';
 import { postTopics, postCategoryPath, updateTopic } from '../lib/postTopics.js';
 import games from '../data/games.json';
 import { absoluteImage } from '../lib/seo';
@@ -209,6 +210,8 @@ const isActive = (href: string) =>
       </div>
     </div>
   </footer>
+
+  {!/^\/tools(?:\/|$)/.test(path) && <InstallPwa {siteName} />}
 
   <script>
     import { loadSearchIndex, searchEntries, searchResultLink } from '../lib/siteSearch';
