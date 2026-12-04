@@ -5,7 +5,7 @@ if (hero) {
     slide,
   }));
   const dots = new Map([...hero.querySelectorAll<HTMLButtonElement>('[data-dot]')].map((dot) => [dot.dataset.dot!, dot]));
-  const playlist = new Map([...hero.querySelectorAll<HTMLButtonElement>('[data-pl]')].map((button) => [button.dataset.pl!, button]));
+  const playlist = new Map([...hero.querySelectorAll<HTMLAnchorElement>('[data-pl]')].map((link) => [link.dataset.pl!, link]));
   let active = '';
   let rotation: number | undefined;
 
@@ -27,9 +27,9 @@ if (hero) {
       dot.classList.toggle('bg-tap', on);
       dot.classList.toggle('bg-black/20', !on);
       dot.classList.toggle('dark:bg-white/30', !on);
-      const button = playlist.get(candidate)!;
-      if (on && document.activeElement === button) slide.focus({ preventScroll: true });
-      button.hidden = on;
+      const link = playlist.get(candidate)!;
+      if (on && document.activeElement === link) slide.focus({ preventScroll: true });
+      link.hidden = on;
     }
   }
 
@@ -46,7 +46,7 @@ if (hero) {
     }, 10_000);
   }
 
-  for (const [slug, button] of [...dots, ...playlist]) {
+  for (const [slug, button] of dots) {
     button.addEventListener('click', () => { show(slug); restart(); });
   }
 
