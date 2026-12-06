@@ -3,6 +3,7 @@ import { postCategoryLabel } from '../../lib/postTopics.js';
 import Layout from '../../layouts/Layout.astro';
 import NewsRow from '../../components/NewsRow.astro';
 import GameGallery from '../../components/GameGallery.astro';
+import GameRating from '../../components/GameRating.astro';
 import { getCollection } from 'astro:content';
 import games from '../../data/games.json';
 import { absoluteImage } from '../../lib/seo';
@@ -67,18 +68,10 @@ const jsonLd = [
     "gamePlatform": game.platforms,
     "applicationCategory": "Game",
     "inLanguage": "vi-VN",
+    "@id": gameUrl + "#game",
     "url": gameUrl,
     ...(game.publisher && { "publisher": { "@type": "Organization", "name": game.publisher } }),
     ...(shareImage && { "image": shareImage }),
-    ...(typeof game.rating === 'number' && {
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": game.rating,
-        "bestRating": 10,
-        "worstRating": 0,
-        "ratingCount": 1,
-      },
-    }),
     // Không gắn VideoObject cho trailer: Google yêu cầu uploadDate + description
     // cho kết quả video, mà trailer không phải nội dung chính của trang hub
     // (GSC báo thiếu 2 trường này trên 901 trang hub ngày 22/11/2026).
@@ -170,7 +163,7 @@ const mobileActions = downloads.length ? downloads : website ? [website] : [];
                 : <b class="text-[10px] opacity-70">{t}</b>
             ))}
             <span>•</span><span>{game.genre}</span>
-            {ratingVal != null && (<><span>•</span><span class="text-tap font-bold">★ {ratingVal.toFixed(1)}</span></>)}
+            {ratingVal != null && (<><span>•</span><span class="text-tap font-bold">★ {ratingVal.toFixed(1)} <small class="font-normal muted">tham khảo</small></span></>)}
           </div>
           <div class="mt-1 text-xs font-bold uppercase tracking-wider text-tap">{game.publisher}</div>
         </div>
@@ -242,11 +235,12 @@ const mobileActions = downloads.length ? downloads : website ? [website] : [];
               <svg class="w-3 h-3 fill-current opacity-25" viewBox="0 0 20 20"><path d={starPath} /></svg>
             ))}
           </div>
-          {game.rating != null && <div class="text-xs muted mt-1.5">Điểm đánh giá</div>}
+          <div class="text-xs muted mt-1.5">Điểm tham khảo</div>
         </div>
       )}
     </div>
 
+    <GameRating slug={game.slug} name={game.name} schemaId={gameUrl + "#game"} />
     </header>
 
     <!-- Nội dung chính + cột phải -->

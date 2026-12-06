@@ -1,0 +1,33 @@
+---
+const { slug, name, schemaId } = Astro.props;
+---
+<section class="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-current/10 pt-3"
+  data-game-rating={slug}>
+  <div>
+    <h2 class="text-sm font-bold" id="game-rating-label">Đánh giá game</h2>
+    <p class="text-xs muted mt-1" data-rating-summary data-game-name={name} data-schema-id={schemaId}>Chưa có lượt đánh giá</p>
+  </div>
+  <div>
+    <div class="flex gap-1" role="group" aria-labelledby="game-rating-label">
+      {Array.from({ length: 5 }, (_, index) => index + 1).map(score => (
+        <button type="button" data-rating-star={score} aria-label={`${score} sao`} aria-pressed="false" disabled
+          class="rating-star grid size-9 place-items-center rounded-md text-2xl leading-none disabled:opacity-50"
+        >☆</button>
+      ))}
+    </div>
+    <p class="text-xs muted mt-1 min-h-4" role="status" data-rating-status></p>
+  </div>
+</section>
+
+<style>
+  .rating-star:hover,
+  .rating-star:focus-visible {
+    color: rgb(var(--gate-accent));
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .rating-star.filled { color: rgb(var(--gate-accent)); }
+</style>
+
+<script>
+  import '../scripts/game-rating';
+</script>
