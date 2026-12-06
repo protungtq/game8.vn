@@ -1,5 +1,18 @@
 ---
-const { slug, name, schemaId } = Astro.props;
+const { slug, name, schemaId, legacyScore } = Astro.props;
+const legacySchema = typeof legacyScore === 'number' && JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  '@id': schemaId,
+  name,
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: legacyScore,
+    bestRating: 10,
+    worstRating: 0,
+    ratingCount: 1,
+  },
+}).replace(/</g, '\\u003c');
 ---
 <section class="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-current/10 pt-3"
   data-game-rating={slug}>
@@ -18,6 +31,7 @@ const { slug, name, schemaId } = Astro.props;
     <p class="text-xs muted mt-1 min-h-4" role="status" data-rating-status></p>
   </div>
 </section>
+{legacySchema && <script id="game-legacy-rating" type="application/ld+json" set:html={legacySchema} />}
 
 <style>
   .rating-star:hover,

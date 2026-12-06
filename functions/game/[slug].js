@@ -10,7 +10,9 @@ export async function onRequestGet({ env, params, next }) {
     const { count, average } = await readRating(env.GAME_RATINGS, params.slug);
     if (!count) return response;
 
-    return new HTMLRewriter().on('[data-rating-summary]', {
+    return new HTMLRewriter().on('#game-legacy-rating', {
+      element(element) { element.remove(); },
+    }).on('[data-rating-summary]', {
       element(element) {
         const text = `${average.toLocaleString('vi-VN')} / 5 · ${count} lượt đánh giá`;
         const schema = {

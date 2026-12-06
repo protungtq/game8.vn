@@ -12,5 +12,6 @@ Trang game cho phép chọn 1–5 sao và đổi điểm. Trình duyệt lưu m�
 ẩn danh cùng điểm đã chọn. Để công khai điểm trung bình và số lượt bình
 chọn, tạo cơ sở dữ liệu Cloudflare D1, chạy `migrations/0001_game_votes.sql`,
 gắn D1 vào dự án Pages với tên `GAME_RATINGS` rồi triển khai lại. Điểm chọn
-khi máy chủ chưa lưu được sẽ được lưu trên trình duyệt. Chỉ lượt bình chọn
-đã lưu vào D1 mới được đưa vào đoạn trích đánh giá.
+khi máy chủ chưa lưu được sẽ được lưu trên trình duyệt. Khi một game có
+lượt bình chọn trong D1, điểm cộng đồng sẽ thay dữ liệu đánh giá cũ trong
+schema của trang đó. Điểm tham khảo trên giao diện vẫn lấy từ dữ liệu game.
