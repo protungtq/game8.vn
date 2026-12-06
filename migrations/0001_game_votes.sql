@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS game_votes (
+  slug TEXT NOT NULL,
+  voter TEXT NOT NULL,
+  score INTEGER NOT NULL CHECK (score BETWEEN 1 AND 5),
+  PRIMARY KEY (slug, voter)
+) WITHOUT ROWID;
