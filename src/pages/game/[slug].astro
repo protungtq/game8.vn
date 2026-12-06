@@ -240,7 +240,12 @@ const mobileActions = downloads.length ? downloads : website ? [website] : [];
       )}
     </div>
 
-    <GameRating slug={game.slug} name={game.name} schemaId={gameUrl + "#game"} />
+    <GameRating
+      slug={game.slug}
+      name={game.name}
+      schemaId={gameUrl + "#game"}
+      legacyScore={game.rating}
+    />
     </header>
 
     <!-- Nội dung chính + cột phải -->
