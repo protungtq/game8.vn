@@ -25,7 +25,7 @@ Gameplay của Sandcastle đúng chất "xây lâu đài cát ngoài bãi biển
 
 Cái hay là vật lý nước và cát được mô phỏng thật. Cát ẩm thì nén chặt, đứng vững; đào hào quá mỏng thì tháp dễ sụt; sóng biển chảy vào hào, đọng thành vũng và bào mòn dần chân tường. Muốn lâu đài trụ lâu trước thủy triều thì anh em phải tính toán độ dày tường và hướng dẫn nước, chứ không chỉ đắp cho đẹp.
 
-<img src="https://i.postimg.cc/x81q3C6v/sandcastle-1.webp" width="750" height="422" loading="lazy" alt="Lâu đài cát trong Sandcastle với tường thành, tháp và đồ trang trí bãi biển">
+<img src="https://i.postimg.cc/cLKLXP0k/sandcastle-1b.webp" width="750" height="422" loading="lazy" alt="Lâu đài cát trong Sandcastle với tường thành, tháp và đồ trang trí bãi biển">
 
 ## **3. Nội dung chơi lâu dài**
 

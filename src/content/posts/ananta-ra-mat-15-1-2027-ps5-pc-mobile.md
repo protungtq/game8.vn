@@ -3,16 +3,16 @@ title: ANANTA ra mắt 15/1/2027 trên PS5, PC và mobile
 description: ANANTA chốt lịch ra mắt toàn cầu 15/1/2027, miễn phí trên PS5, PC, iOS và Android. Anh em xem nhanh nền tảng, gói đặt trước PS5 và cách chơi của game.
 date: "2026-12-08"
 image: https://i.postimg.cc/9Mpr9TY0/ananta-cover.webp
-tags: ["ANANTA", "tải game ANANTA", "NetEase Games", "game thế giới mở", "game mobile"]
+tags: ["ANANTA", "tải game ANANTA", "VNGGames", "NetEase Games", "game thế giới mở", "game mobile"]
 ---
 
-Anh em đang chờ ANANTA thì có tin vui đây: game đã chốt lịch ra mắt toàn cầu vào ngày 15/1/2027, chơi miễn phí trên PS5, PC, iOS và Android. Trailer tổng quan mới dài khoảng 8 phút cũng vừa lên sóng, và bản PS5 đã mở đặt trước. Anh em điểm qua nhanh những thông tin cần nắm nhé.
+Anh em đang chờ ANANTA thì có tin vui đây: game đã chốt lịch ra mắt toàn cầu vào ngày 15/1/2027, chơi miễn phí trên PS5, PC, iOS và Android. Trailer tổng quan mới dài khoảng 8 phút cũng vừa lên sóng, và bản PS5 đã mở đặt trước. Tại Việt Nam, ANANTA do VNGGames phát hành độc quyền nhé anh em. Anh em điểm qua nhanh những thông tin cần nắm nhé.
 
 ## **1. Thông tin cơ bản anh em cần biết**
 
 - **Tên game:** ANANTA
 - **Nhà phát triển:** Naked Rain Studio
-- **Nhà phát hành:** NetEase Games
+- **Nhà phát hành:** NetEase Games (toàn cầu), VNGGames (Việt Nam)
 - **Thể loại:** RPG thế giới mở đô thị
 - **Ngày ra mắt:** 15/1/2027
 - **Nền tảng:** PS5, PC (client riêng và Steam), iOS, Android
