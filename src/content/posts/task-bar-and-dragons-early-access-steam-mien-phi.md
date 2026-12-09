@@ -3,6 +3,7 @@ title: TASK BAR & DRAGONS mở Early Access Steam 23/12, miễn phí
 description: TASK BAR & DRAGONS của GungHo mở Early Access trên Steam ngày 23/12/2026, chơi miễn phí. Anh em xem lịch, nền tảng, cách chơi idle trên taskbar và cấu hình tại đây.
 date: "2026-12-08"
 image: https://i.postimg.cc/4d5mctQ6/task-bar-and-dragons-cover.webp
+game: "task-bar-and-dragons"
 tags: ["TASK BAR & DRAGONS", "tải game TASK BAR & DRAGONS", "GungHo", "Early Access Steam", "game idle", "game PC"]
 ---
 

@@ -3,6 +3,7 @@ title: Sandcastle chốt lịch ra mắt Steam 15/12, anh em đã wishlist chưa
 description: Sandcastle, game sandbox xây lâu đài cát vật lý nước và cát thật, ra mắt Steam 15/12/2026 trên Windows, macOS, Linux. Đã có demo miễn phí chơi thử.
 date: "2026-12-08"
 image: https://i.postimg.cc/Gtm9x2Xv/sandcastle-cover.webp
+game: "sandcastle"
 tags: ["Sandcastle", "tải game Sandcastle", "Future Friends Games", "game sandbox", "game thư giãn", "Steam"]
 ---
 
