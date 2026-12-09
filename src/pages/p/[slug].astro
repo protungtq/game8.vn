@@ -1,4 +1,5 @@
 ---
+import { seoKeywords } from '../../lib/seo';
 import { getPostCategory, postCategoryLabel, postCategoryPath, updateTopic } from '../../lib/postTopics.js';
 import Layout from '../../layouts/Layout.astro';
 import NewsRow from '../../components/NewsRow.astro';
@@ -131,6 +132,7 @@ const jsonLd = [
 <Layout
   title={title}
   description={description}
+  keywords={seoKeywords(game?.name, ...tags) || title}
   ogImage={shareImage}
   ogType="article"
   activeSectionPath={sectionPath}

@@ -30,13 +30,19 @@ export async function getStaticPaths() {
   }];
 }
 
+const topicKeywords: Record<string, string> = {
+  'huong-dan': 'hướng dẫn chơi game, mẹo chơi game, game cho người mới',
+  'trai-nghiem': 'trải nghiệm game, đánh giá game, gameplay',
+  'cong-dong': 'cộng đồng game thủ, game thủ Việt, sự kiện game',
+  'xu-huong': 'xu hướng game, game đáng chú ý, bài viết game',
+};
 const { topic, posts, currentPage, totalPages } = Astro.props;
 const gameBySlug = new Map(games.map(game => [game.slug, game]));
 const postImages = latestPostImageMap(posts);
 const pageHref = (page: number) => page === 1 ? `/${topic.id}/` : `/${topic.id}/${page}/`;
 const title = currentPage === 1 ? topic.title : `${topic.title} – Trang ${currentPage}`;
 ---
-<Layout title={title} description={topic.description}>
+<Layout title={title} description={topic.description} keywords={topicKeywords[topic.id] || topic.title}>
   <section class="content-panel my-6">
     <h1 class="section-title">{title}</h1>
     <p class="muted mt-2">{topic.description}</p>
