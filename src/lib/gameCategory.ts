@@ -102,9 +102,28 @@ export async function gameCategoryPaths(category: Category) {
       byGenre.set(genre, genreGames);
     }
   }
+  const platformFilters = category === 'mobile'
+    ? [
+        { slug: 'android', label: 'Game Android', matches: (game: (typeof allGames)[number]) =>
+          Boolean(game.android) || game.platforms?.some(platform => /android/i.test(platform)) },
+        { slug: 'ios', label: 'Game iOS', matches: (game: (typeof allGames)[number]) =>
+          Boolean(game.ios) || game.platforms?.some(platform => /^ios$/i.test(platform)) },
+      ]
+    : [
+        { slug: 'pc', label: 'Game PC', matches: (game: (typeof allGames)[number]) =>
+          game.category === 'pc' || game.platforms?.some(platform => /^(pc|windows|steam)$/i.test(platform)) },
+        { slug: 'console', label: 'Game Console', matches: (game: (typeof allGames)[number]) =>
+          game.platforms?.some(platform => /playstation|^ps(?:[1-5]|$)|xbox|switch|console/i.test(platform)) },
+      ];
+
   const usedSlugs = new Set<string>();
   const filters = [
     { path: '', label: 'Tất cả', games: allGames },
+    ...platformFilters.map(({ slug, label, matches }) => ({
+      path: `nen-tang/${slug}`,
+      label,
+      games: allGames.filter(matches),
+    })),
     ...(category === 'mobile' ? mobileLegacyLists() : []),
     ...[...byGenre].sort((a, b) => b[1].length - a[1].length).slice(0, 12)
       .map(([label, genreGames]) => {

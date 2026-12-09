@@ -4,7 +4,7 @@ description: "Anh em nhận 12 gift code Phá Đảo Tam Giới tháng 12/2026 c
 date: "2026-12-09"
 image: "https://i.ibb.co/yc7fyYZV/pha-dao-tam-gioi-cover.webp"
 game: "pha-dao-tam-gioi"
-tags: ["Phá Đảo Tam Giới", "tải game Phá Đảo Tam Giới", "VGP", "gift code Phá Đảo Tam Giới", "Thẻ bài chiến thuật", "Nhập vai"]
+tags: ["Phá Đảo Tam Giới", "Giftcode", "tải game Phá Đảo Tam Giới", "VGP", "gift code Phá Đảo Tam Giới", "Thẻ bài chiến thuật", "Nhập vai"]
 ---
 
 Phá Đảo Tam Giới là game thẻ bài chiến thuật nhập vai do VGP phát hành tại Việt Nam trên Android và iOS, chính thức mở cửa lúc 10h ngày 09/12/2026. Anh em có sẵn 12 gift code tháng 12/2026 trong bài này: vào game chạm Avatar nhân vật ở góc trên bên trái, chọn Mã Gift Code, nhập mã rồi mở Thư nhận quà.
