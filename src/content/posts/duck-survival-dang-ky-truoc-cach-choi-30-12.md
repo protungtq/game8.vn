@@ -2,7 +2,7 @@
 title: "Duck Survival mở đăng ký trước, dự kiến ra mắt 30/12"
 description: "Anh em ơi, Duck Survival: Đại Chiến Zombie của Funtap đã mở đăng ký trước trên Android và iOS, dự kiến 30/12/2026 ra mắt, vào game nhận 777 lượt quay."
 date: "2026-12-09"
-image: https://i.postimg.cc/fRjhXdV2/duck-survival-cover.webp
+image: https://i.postimg.cc/V6CjKn3C/duck-survival-cover.webp
 game: "duck-survival"
 tags: ["Duck Survival: Đại Chiến Zombie", "tải game Duck Survival", "Funtap", "đăng ký trước", "thủ thành roguelike"]
 ---
@@ -13,7 +13,7 @@ Anh em nào mê thủ thành mà chán cảnh người đánh zombie rồi thì 
 
 Lối chơi của Duck Survival chia ngày - đêm rất rõ. Ban ngày anh em gom tài nguyên, mở rộng căn cứ, chiêu mộ lính vịt và bố trí tháp súng máy quanh phòng tuyến. Đêm xuống là zombie tràn tới từng đàn, kèm boss khổng lồ, nhiệm vụ là giữ thành đến bình minh.
 
-<img src="https://i.postimg.cc/nhYt7mXW/duck-survival-1.webp" alt="Đội quân vịt bảo vệ căn cứ trong Duck Survival" width="750" height="422" loading="lazy" />
+<img src="https://i.postimg.cc/rmXdFbPx/duck-survival-1.webp" alt="Đội quân vịt bảo vệ căn cứ trong Duck Survival" width="750" height="422" loading="lazy" />
 
 Điểm hay là mọi tính toán ban ngày đều bị "kiểm tra" ngay trong đêm đó. Anh em tham mở rộng căn cứ mà quên nâng hỏa lực là đêm tới biết tay nhau ngay, mà các đêm sau còn khốc liệt hơn nữa.
 
@@ -21,7 +21,7 @@ Lối chơi của Duck Survival chia ngày - đêm rất rõ. Ban ngày anh em g
 
 Anh em sẽ chiêu mộ các anh hùng vịt với vai trò riêng, từ hỏa lực hạng nặng đến hỗ trợ, rồi tùy biến đội hình để khắc chế zombie đột kích nhanh, quái áp chế tầm xa hay đám tinh anh lì đòn. Kho trang phục cũng đa dạng cho anh em sưu tầm, làm mới diện mạo đội quân.
 
-<img src="https://i.postimg.cc/jSQrNfDF/duck-survival-2.webp" alt="Các anh hùng vịt trong Duck Survival" width="750" height="422" loading="lazy" />
+<img src="https://i.postimg.cc/85QFP30w/duck-survival-2.webp" alt="Các anh hùng vịt trong Duck Survival" width="750" height="422" loading="lazy" />
 
 Mỗi lần lên cấp giữa trận, game đưa ra kỹ năng ngẫu nhiên như thiên thạch oanh tạc, lá chắn băng hay tia laser xuyên phá, đúng chất roguelike, không trận nào giống trận nào. Anh em ghép tướng, kỹ năng và tháp cùng hệ trong 5 hệ Lửa, Sét, Băng, Năng lượng và Vật lý sẽ kích hoạt cộng hưởng cực mạnh.
 
