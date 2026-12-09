@@ -2,7 +2,7 @@
 title: "Drone vs Zombie: Air Strike: anh em cầm AC130 quét zombie"
 description: "Drone vs Zombie: Air Strike của VNGGames Studios đã có trên Google Play: anh em lái War Drone, cầm pháo hạm AC130 quét zombie từ trên cao, bảo vệ người sống sót."
 date: "2026-12-09"
-image: https://i.postimg.cc/W4KGmXft/drone-vs-zombie-air-strike-cover.webp
+image: https://i.ibb.co/B5v5Kh48/drone-vs-zombie-air-strike-cover.webp
 game: "drone-vs-zombie-air-strike"
 tags: ["Drone vs Zombie: Air Strike", "tải game Drone vs Zombie: Air Strike", VNGGames Studios, zombie, "bắn súng 3D"]
 ---
@@ -24,7 +24,7 @@ Anh em nào chán cảnh cầm súng chạy bộ dí zombie dưới đất thì 
 
 Game cho anh em hai khí tài để đổi qua đổi lại. War Drone nhanh, cơ động, bắn chính xác từng con zombie chạy nhanh đang lao vào đội hình. Còn AC130 thì bay vòng trên cao, khi bầy zombie tràn kín đường là xả đạn hạng nặng xuống cả một khu vực, đã tay hơn hẳn.
 
-<img src="https://i.postimg.cc/Ls7tkN01/drone-vs-zombie-air-strike-1.webp" width="750" height="422" loading="lazy" alt="Drone vs Zombie: Air Strike - ngắm bắn zombie từ trên cao">
+<img src="https://i.ibb.co/v6bt8v31/drone-vs-zombie-air-strike-1.webp" width="750" height="422" loading="lazy" alt="Drone vs Zombie: Air Strike - ngắm bắn zombie từ trên cao">
 
 Nhiệm vụ cốt lõi là giữ người sống sót còn thở: quét mặt đất, chọn mục tiêu nguy hiểm nhất, bắn trước khi bầy zombie phá vỡ phòng tuyến. Anh em bắn bừa là dễ toang lắm.
 
@@ -34,7 +34,7 @@ Kho vũ khí gồm súng Gatling, rocket và tên lửa. Nghe thì sướng như
 
 Sau mỗi trận, anh em lấy vàng nâng cấp súng, rocket, tên lửa, mở đạn thông minh, thiết bị gây nhiễu và tháp pháo tự bám mục tiêu. Kẹt quá thì gọi xe tăng, bộ binh xuống giữ đất, hoặc tung siêu vũ khí drone EMP, tên lửa chùm, đàn drone để xoay chuyển cục diện.
 
-<img src="https://i.postimg.cc/CKtGCm68/drone-vs-zombie-air-strike-2.webp" width="750" height="422" loading="lazy" alt="Drone vs Zombie: Air Strike - đối đầu zombie đột biến">
+<img src="https://i.ibb.co/R4H0czq9/drone-vs-zombie-air-strike-2.webp" width="750" height="422" loading="lazy" alt="Drone vs Zombie: Air Strike - đối đầu zombie đột biến">
 
 ## **3. Zombie đột biến, trùm lì và đủ kiểu nhiệm vụ**
 

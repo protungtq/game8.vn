@@ -2,7 +2,7 @@
 title: "3Q Hợp Tướng chính thức lên Google Play, anh em tải về thủ thành"
 description: "3Q Hợp Tướng của Funtap đã lên Google Play cho anh em Android: thủ thành Tam Quốc ghép tướng xếp bài Bộ ba, Tứ quý, Sảnh, tung Át chủ bài dọn sạch màn hình."
 date: "2026-12-09"
-image: https://i.postimg.cc/zfMCw0PK/3q-hop-tuong-cover.webp
+image: https://i.ibb.co/qY0B9Byj/3q-hop-tuong-cover.webp
 game: "3q-hop-tuong"
 tags: ["3Q Hợp Tướng", "tải game 3Q Hợp Tướng", "Funtap", "Tam Quốc", "thủ thành"]
 ---
@@ -24,13 +24,13 @@ Anh em mê Tam Quốc có thêm game mới để cày: 3Q Hợp Tướng của F
 
 Điểm ăn tiền của game là cơ chế ghép tướng thành bộ bài kiểu Poker và mạt chược. Anh em gom đủ Bộ ba, Tứ quý hay Sảnh để kích buff cho cả đội, rồi canh lúc địch đông nhất mà tung lá Át chủ bài quét sạch màn hình. Thủ thành mà cảm giác như đang đánh bài, càng chơi càng cuốn.
 
-<img src="https://i.postimg.cc/W3kM5gQF/3q-hop-tuong-2.webp" alt="3Q Hợp Tướng nhìn bài ra chiêu" width="750" height="422" loading="lazy" />
+<img src="https://i.ibb.co/8LjmYY5K/3q-hop-tuong-2.webp" alt="3Q Hợp Tướng nhìn bài ra chiêu" width="750" height="422" loading="lazy" />
 
 ## **3. Gộp lính hóa thần tướng, chibi mà hỏa lực gắt**
 
 Anh em kéo thả các tướng giống nhau để hợp nhất, nâng lính quèn thành danh tướng Tam Quốc như Gia Cát Lượng, Quan Vũ, Điêu Thuyền — toàn tạo hình chibi bé xíu nhưng xả đạn cực gắt. Giữ đông quân hay gộp lấy tướng xịn là lựa chọn anh em phải cân não từng ván.
 
-<img src="https://i.postimg.cc/k5ZQNfhQ/3q-hop-tuong-1.webp" alt="3Q Hợp Tướng gộp lính hóa thần tướng" width="750" height="422" loading="lazy" />
+<img src="https://i.ibb.co/zWf296sK/3q-hop-tuong-1.webp" alt="3Q Hợp Tướng gộp lính hóa thần tướng" width="750" height="422" loading="lazy" />
 
 ## **4. Roguelike ngẫu nhiên, gift code theo dõi fanpage**
 
