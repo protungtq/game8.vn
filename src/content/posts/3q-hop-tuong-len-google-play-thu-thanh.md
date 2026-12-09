@@ -3,6 +3,7 @@ title: "3Q Hợp Tướng chính thức lên Google Play, anh em tải về th�
 description: "3Q Hợp Tướng của Funtap đã lên Google Play cho anh em Android: thủ thành Tam Quốc ghép tướng xếp bài Bộ ba, Tứ quý, Sảnh, tung Át chủ bài dọn sạch màn hình."
 date: "2026-12-09"
 image: https://i.postimg.cc/RZzBNdZ8/3q-hop-tuong-cover.webp
+game: "3q-hop-tuong"
 tags: ["3Q Hợp Tướng", "tải game 3Q Hợp Tướng", "Funtap", "Tam Quốc", "thủ thành"]
 ---
 
