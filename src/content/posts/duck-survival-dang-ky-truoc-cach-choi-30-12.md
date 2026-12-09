@@ -3,6 +3,7 @@ title: "Duck Survival mở đăng ký trước, dự kiến ra mắt 30/12"
 description: "Anh em ơi, Duck Survival: Đại Chiến Zombie của Funtap đã mở đăng ký trước trên Android và iOS, dự kiến 30/12/2026 ra mắt, vào game nhận 777 lượt quay."
 date: "2026-12-09"
 image: https://i.postimg.cc/fRjhXdV2/duck-survival-cover.webp
+game: "duck-survival"
 tags: ["Duck Survival: Đại Chiến Zombie", "tải game Duck Survival", "Funtap", "đăng ký trước", "thủ thành roguelike"]
 ---
 

@@ -3,6 +3,7 @@ title: "Drone vs Zombie: Air Strike: anh em cầm AC130 quét zombie"
 description: "Drone vs Zombie: Air Strike của VNGGames Studios đã có trên Google Play: anh em lái War Drone, cầm pháo hạm AC130 quét zombie từ trên cao, bảo vệ người sống sót."
 date: "2026-12-09"
 image: https://i.postimg.cc/FHQ47pHp/drone-vs-zombie-air-strike-cover.webp
+game: "drone-vs-zombie-air-strike"
 tags: ["Drone vs Zombie: Air Strike", "tải game Drone vs Zombie: Air Strike", VNGGames Studios, zombie, "bắn súng 3D"]
 ---
 
