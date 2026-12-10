@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { articleDate, articleDateMetadata, isNewsArticle, NEWS_WINDOW_MS } from '../lib/news';
+import { articleDate, articleDateMetadata, NEWS_WINDOW_MS } from '../lib/news';
 import { xmlEscape } from '../lib/seo';
 
 export const prerender = true;
@@ -12,8 +12,7 @@ export const GET: APIRoute = async ({ site, url }) => {
       const slug = id.replace(/\.(md|mdx)$/i, '');
       const date = articleDate(data.date)?.getTime();
       const title = data.title?.replace(/\s+/g, ' ').trim();
-      if (!title || date === undefined || date > now || date <= now - NEWS_WINDOW_MS ||
-          !isNewsArticle(slug, data.type, data.tags)) return [];
+      if (!title || date === undefined || date > now || date <= now - NEWS_WINDOW_MS) return [];
       return [{ slug, date, title, published: articleDateMetadata(data.date)! }];
     })
     .sort((a, b) => b.date - a.date)
