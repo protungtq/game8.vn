@@ -14,8 +14,9 @@ const { siteName } = Astro.props;
     <button type="button" data-install-later class="rounded-lg px-3 py-2 text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10">Bỏ qua</button>
     <button type="button" data-install-action class="rounded-lg border border-[var(--gate-border)] px-3 py-2 text-sm font-bold text-tap hover:bg-black/5 dark:hover:bg-white/10">Cài ứng dụng</button>
   </div>
-  <div id="pwa-install-ios" class="muted mt-3 border-t border-[var(--gate-border)] pt-3 text-sm" hidden>
-    Trong Safari, bấm <strong>Chia sẻ</strong>, chọn <strong>Thêm vào màn hình chính</strong> và bật <strong>Mở dưới dạng ứng dụng web</strong> nếu có.
+  <div id="pwa-install-instructions" class="muted mt-3 border-t border-[var(--gate-border)] pt-3 text-sm" hidden>
+    <p data-install-safari hidden>Trong Safari, bấm <strong>Chia sẻ</strong>, chọn <strong>Thêm vào màn hình chính</strong> và bật <strong>Mở dưới dạng ứng dụng web</strong> nếu có.</p>
+    <p data-install-manual hidden></p>
   </div>
 </aside>
 
@@ -46,12 +47,17 @@ const { siteName } = Astro.props;
   function setupInstallCard(card: HTMLElement) {
     const action = card.querySelector<HTMLButtonElement>('[data-install-action]')!;
     const later = card.querySelector<HTMLButtonElement>('[data-install-later]')!;
-    const instructions = card.querySelector<HTMLElement>('#pwa-install-ios')!;
+    const instructions = card.querySelector<HTMLElement>('#pwa-install-instructions')!;
     const standalone = window.matchMedia('(display-mode: standalone)');
     const iosNavigator = navigator as Navigator & { standalone?: boolean };
     const ua = navigator.userAgent;
     const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const isIOSSafari = isIOS && /Version\/.+Safari\//.test(ua) && !/CriOS|EdgiOS|FxiOS|OPiOS/.test(ua);
+
+    const isEdge = /Edg(?:A)?\//.test(ua);
+    const isChrome = /Chrome\//.test(ua) && !/OPR|SamsungBrowser|Vivaldi/.test(ua);
+    const manual = card.querySelector<HTMLElement>('[data-install-manual]')!;
+    const safari = card.querySelector<HTMLElement>('[data-install-safari]')!;
 
     const dismissKey = 'pwa-install-dismissed-until-v2';
     const installedKey = 'pwa-install-completed';
@@ -114,17 +120,31 @@ const { siteName } = Astro.props;
         } finally {
           action.disabled = false;
         }
-      } else if (isIOSSafari && !action.disabled) {
+      } else if ((isIOSSafari || isEdge || isChrome) && !action.disabled) {
         instructions.hidden = !instructions.hidden;
         action.setAttribute('aria-expanded', String(!instructions.hidden));
       }
     });
 
-    if (isIOSSafari) {
+    function showManualInstall() {
+      if (!eligible || prompt || standalone.matches) return;
+
+      safari.hidden = !isIOSSafari;
+      manual.hidden = isIOSSafari;
+      if (!isIOSSafari) {
+        manual.textContent = /Android/.test(ua)
+          ? 'Mở menu ⋮ của trình duyệt và chọn Cài ứng dụng hoặc Thêm vào màn hình chính.'
+          : isEdge
+            ? 'Trong Edge, mở menu ⋯, chọn Ứng dụng rồi chọn Cài đặt trang này dưới dạng ứng dụng.'
+            : 'Trong Chrome, mở menu ⋮, chọn Truyền, lưu và chia sẻ rồi chọn Cài đặt trang dưới dạng ứng dụng.';
+      }
       action.textContent = 'Hướng dẫn cài';
       action.setAttribute('aria-controls', instructions.id);
       action.setAttribute('aria-expanded', 'false');
       card.hidden = false;
     }
+
+    if (isIOSSafari) showManualInstall();
+    else if (!isIOS && (isEdge || isChrome)) window.setTimeout(showManualInstall, 2500);
   }
 </script>
