@@ -2,6 +2,7 @@
 title: "Nhìn lại 2024 với Balatro — xây bộ bài theo Joker thay vì chờ tay đẹp"
 description: "Nhìn lại Balatro năm 2024 qua lối chơi và những mẹo dễ áp dụng cho người mới."
 date: "2024-12-31T10:30:00+07:00"
+image: "https://i.ibb.co/B5tPsDzq/nhin-lai-2024-balatro.webp"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Balatro","Deckbuilder"]
 ---
 

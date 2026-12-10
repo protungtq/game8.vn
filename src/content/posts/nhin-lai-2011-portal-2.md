@@ -2,6 +2,7 @@
 title: "Nhìn lại 2011 với Portal 2 — giải đố bằng cách nói rõ mình đang thấy gì"
 description: "Nhìn lại Portal 2 năm 2011 qua lối chơi và những mẹo dễ áp dụng cho người mới."
 date: "2011-12-31T10:30:00+07:00"
+image: "https://i.ibb.co/LKnd1qb/nhin-lai-2011-portal-2.webp"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Portal 2","Giải đố"]
 ---
 

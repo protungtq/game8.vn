@@ -2,6 +2,7 @@
 title: "Nhìn lại 2017 với Zelda: Breath of the Wild — học đọc địa hình từ Cao nguyên Vĩ đại"
 description: "Nhìn lại Zelda: Breath of the Wild năm 2017 qua lối chơi và những mẹo dễ áp dụng cho người mới."
 date: "2017-12-31T10:30:00+07:00"
+image: "https://i.ibb.co/FkZYCcZt/nhin-lai-2017-zelda-breath-of-the-wild.webp"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Zelda: Breath of the Wild","Thế giới mở"]
 ---
 

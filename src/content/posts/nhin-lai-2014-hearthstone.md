@@ -2,6 +2,7 @@
 title: "Nhìn lại 2014 với Hearthstone — chiếc bàn bài và cái giá của việc đánh hết tay"
 description: "Nhìn lại Hearthstone năm 2014 qua lối chơi và những mẹo dễ áp dụng cho người mới."
 date: "2014-12-31T10:30:00+07:00"
+image: "https://i.ibb.co/M5jZCqsM/nhin-lai-2014-hearthstone.webp"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Hearthstone","Thẻ bài"]
 ---
 

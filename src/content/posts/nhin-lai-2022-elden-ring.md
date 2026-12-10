@@ -2,6 +2,7 @@
 title: "Nhìn lại 2022 với Elden Ring — gặp boss quá khó thì đi đâu ở Limgrave?"
 description: "Nhìn lại Elden Ring năm 2022 qua lối chơi và những mẹo dễ áp dụng cho người mới."
 date: "2022-12-31T10:30:00+07:00"
+image: "https://i.ibb.co/YT7T8MXv/nhin-lai-2022-elden-ring.webp"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Elden Ring","Action RPG"]
 ---
 

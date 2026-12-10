@@ -2,6 +2,7 @@
 title: "Nhìn lại 2021 với It Takes Two — chơi đôi vui hơn khi mỗi người có việc riêng"
 description: "Nhìn lại It Takes Two năm 2021 qua lối chơi và những mẹo dễ áp dụng cho người mới."
 date: "2021-12-31T10:30:00+07:00"
+image: "https://i.ibb.co/zHCCFcPL/nhin-lai-2021-it-takes-two.webp"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","It Takes Two","Co-op"]
 ---
 

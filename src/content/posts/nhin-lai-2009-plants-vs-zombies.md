@@ -2,6 +2,7 @@
 title: "Nhìn lại 2009 với Plants vs. Zombies — một khu vườn dạy cách giữ tài nguyên"
 description: "Nhìn lại Plants vs. Zombies năm 2009 qua lối chơi và những mẹo dễ áp dụng cho người mới."
 date: "2009-12-31T10:30:00+07:00"
+image: "https://i.ibb.co/5hWCwfvk/nhin-lai-2009-plants-vs-zombies.webp"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Plants vs. Zombies","Chiến thuật"]
 ---
 

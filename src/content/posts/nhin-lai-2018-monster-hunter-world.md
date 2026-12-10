@@ -2,6 +2,7 @@
 title: "Nhìn lại 2018 với Monster Hunter: World — đọc quái trước khi học combo dài"
 description: "Nhìn lại Monster Hunter: World năm 2018 qua lối chơi và những mẹo dễ áp dụng cho người mới."
 date: "2018-12-31T10:30:00+07:00"
+image: "https://i.ibb.co/1JMhp0P5/nhin-lai-2018-monster-hunter-world.webp"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Monster Hunter: World","Co-op"]
 ---
 

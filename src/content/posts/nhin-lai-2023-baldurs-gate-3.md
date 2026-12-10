@@ -2,6 +2,7 @@
 title: "Nhìn lại 2023 với Baldur’s Gate 3 — một lần gieo xúc xắc trượt chưa làm hỏng cuộc chơi"
 description: "Nhìn lại Baldur’s Gate 3 năm 2023 qua lối chơi và những mẹo dễ áp dụng cho người mới."
 date: "2023-12-31T10:30:00+07:00"
+image: "https://i.ibb.co/N2nmrz6Z/nhin-lai-2023-baldurs-gate-3.webp"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Baldur’s Gate 3","Nhập vai"]
 ---
 

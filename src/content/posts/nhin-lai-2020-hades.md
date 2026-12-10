@@ -2,6 +2,7 @@
 title: "Nhìn lại 2020 với Hades — thua một lượt vẫn có chuyện để nghe ở nhà"
 description: "Nhìn lại Hades năm 2020 qua lối chơi và những mẹo dễ áp dụng cho người mới."
 date: "2020-12-31T10:30:00+07:00"
+image: "https://i.ibb.co/0VmXZ7b8/nhin-lai-2020-hades.webp"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Hades","Roguelike"]
 ---
 

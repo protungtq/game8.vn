@@ -2,6 +2,7 @@
 title: "Nhìn lại 2013 với Dota 2 — vì sao sống sót qua giai đoạn đi đường quan trọng"
 description: "Nhìn lại Dota 2 năm 2013 qua lối chơi và những mẹo dễ áp dụng cho người mới."
 date: "2013-12-31T10:30:00+07:00"
+image: "https://i.ibb.co/Z1Y1VmXn/nhin-lai-2013-dota-2.webp"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Dota 2","MOBA"]
 ---
 
