@@ -1,7 +1,7 @@
 ---
 title: "Nhìn lại 2019 với Sekiro: Shadows Die Twice — bớt lăn né, tập nghe nhịp kiếm"
 description: "Nhìn lại Sekiro: Shadows Die Twice năm 2019 qua lối chơi và những mẹo dễ áp dụng cho người mới."
-date: "2026-12-10T10:30:00+07:00"
+date: "2019-12-31T10:30:00+07:00"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Sekiro: Shadows Die Twice","Hành động"]
 ---
 

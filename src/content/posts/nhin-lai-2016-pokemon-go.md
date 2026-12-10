@@ -1,7 +1,7 @@
 ---
 title: "Nhìn lại 2016 với Pokémon GO — khi một vòng đi bộ trở thành buổi gặp bạn chơi"
 description: "Nhìn lại Pokémon GO năm 2016 qua lối chơi và những mẹo dễ áp dụng cho người mới."
-date: "2026-12-10T10:30:00+07:00"
+date: "2016-12-31T10:30:00+07:00"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Pokémon GO","Game mobile"]
 ---
 

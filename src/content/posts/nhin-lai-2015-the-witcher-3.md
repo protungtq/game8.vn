@@ -1,7 +1,7 @@
 ---
 title: "Nhìn lại 2015 với The Witcher 3: Wild Hunt — vì sao đáng rẽ khỏi đường chính ở Velen"
 description: "Nhìn lại The Witcher 3: Wild Hunt năm 2015 qua lối chơi và những mẹo dễ áp dụng cho người mới."
-date: "2026-12-10T10:30:00+07:00"
+date: "2015-12-31T10:30:00+07:00"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","The Witcher 3: Wild Hunt","Action RPG"]
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Nhìn lại 2008 với Left 4 Dead — bốn người sống sót và bài học đi cùng nhau"
 description: "Nhìn lại Left 4 Dead năm 2008 qua lối chơi và những mẹo dễ áp dụng cho người mới."
-date: "2026-12-10T10:30:00+07:00"
+date: "2008-12-31T10:30:00+07:00"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Left 4 Dead","Co-op"]
 ---
 

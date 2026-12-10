@@ -1,7 +1,7 @@
 ---
 title: "Nhìn lại 2010 với StarCraft II: Wings of Liberty — từ chiến dịch Terran đến bài học nhìn bản đồ"
 description: "Nhìn lại StarCraft II: Wings of Liberty năm 2010 qua lối chơi và những mẹo dễ áp dụng cho người mới."
-date: "2026-12-10T10:30:00+07:00"
+date: "2010-12-31T10:30:00+07:00"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","StarCraft II: Wings of Liberty","RTS"]
 ---
 

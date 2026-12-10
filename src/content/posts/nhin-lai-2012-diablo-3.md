@@ -1,7 +1,7 @@
 ---
 title: "Nhìn lại 2012 với Diablo III — từ đồ rơi đến một bộ kỹ năng dễ chơi"
 description: "Nhìn lại Diablo III năm 2012 qua lối chơi và những mẹo dễ áp dụng cho người mới."
-date: "2026-12-10T10:30:00+07:00"
+date: "2012-12-31T10:30:00+07:00"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Diablo III","Action RPG"]
 ---
 

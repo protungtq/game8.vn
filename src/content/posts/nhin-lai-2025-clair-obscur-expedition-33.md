@@ -1,7 +1,7 @@
 ---
 title: "Nhìn lại 2025 với Clair Obscur: Expedition 33 — đánh theo lượt nhưng vẫn phải tập né"
 description: "Nhìn lại Clair Obscur: Expedition 33 năm 2025 qua lối chơi và những mẹo dễ áp dụng cho người mới."
-date: "2026-12-10T10:30:00+07:00"
+date: "2025-12-31T10:30:00+07:00"
 game: "clair-obscur-expedition-33"
 tags: ["Trải nghiệm game","Nhìn lại game 2008–2026","Clair Obscur: Expedition 33","Nhập vai"]
 ---
