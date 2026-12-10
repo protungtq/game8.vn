@@ -3,6 +3,7 @@ title: "A Wasteland Full of Cats đã ra mắt: tìm mèo lạc giữa Wasteland
 description: "A Wasteland Full of Cats của Devcats hợp tác cùng Bethesda đã lên Steam ngày 9/12/2026 giá 8,99 USD, game tìm đồ vật ẩn cozy lấy cảm hứng từ Fallout."
 date: "2026-12-10"
 image: "https://i.ibb.co/yFtGmMjr/a-wasteland-full-of-cats-key-art.webp"
+game: "a-wasteland-full-of-cats"
 tags: ["A Wasteland Full of Cats", "Cập nhật", "Tìm đồ vật ẩn", "Cozy", "PC"]
 ---
 

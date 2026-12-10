@@ -3,6 +3,7 @@ title: "Machinarium 2 trở lại năm 2027: Josef và Berta cùng nhau giải �
 description: "Machinarium 2 của Amanita Design dự kiến ra mắt năm 2027 trên PC, cho điều khiển cả Josef lẫn Berta trong chuyến phiêu lưu vẽ tay không lời thoại."
 date: "2026-12-10"
 image: "https://i.ibb.co/5ht86nGs/machinarium-2-key-art.webp"
+game: "machinarium-2"
 tags: ["Machinarium 2", "Cập nhật", "Phiêu lưu", "Giải đố", "PC"]
 ---
 

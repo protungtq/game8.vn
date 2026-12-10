@@ -3,6 +3,7 @@ title: "Demi and the Fractured Dream ấn định ngày 11/2/2027, đã có demo
 description: "Demi and the Fractured Dream của Yarn Owl và Annapurna Interactive ra mắt 11/2/2027, hành động phiêu lưu diệt ba Quái thú bị nguyền, đã có demo Steam."
 date: "2026-12-10"
 image: "https://i.ibb.co/9HSxCNxs/demi-and-the-fractured-dream-key-art.webp"
+game: "demi-and-the-fractured-dream"
 tags: ["Demi and the Fractured Dream", "Cập nhật", "Hành động phiêu lưu", "Annapurna Interactive"]
 ---
 
