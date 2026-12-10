@@ -11,8 +11,6 @@ tags: ["Game Thủ Việt", "ra mắt"]
 
 Chào mừng bạn đến với **Game Thủ Việt** — nhà của game thủ Việt.
 
-**Mốc tên miền · 24/01/2008.** Đây là ngày bản lưu sớm nhất tìm được của GameThuViet.com. Bản lưu khi đó hiển thị trang của một lớp CNTT tại Đồng Nai. [Xem bản lưu trên Wayback Machine](https://web.archive.org/web/20080124044533/http://gamethuviet.com:80/).
-
 ## Ở đây có gì?
 
 - **Hướng dẫn chơi game**: cách chơi, mẹo, build đội hình, viết bằng tiếng Việt, cho người mới lẫn người chơi lâu năm.
