@@ -1,5 +1,5 @@
 ---
-title: "Anh em nhận giftcode Ngạo Kiếm Vô Song Mobile trước giờ mở Linh Giang"
+title: "Giftcode Ngạo Kiếm Vô Song Mobile tặng anh em trước giờ mở Linh Giang"
 description: "200 giftcode Ngạo Kiếm Vô Song Mobile dành cho anh em Game Thủ Việt mừng máy chủ Linh Giang mở 11h00 ngày 11/12/2026. Bấm nhận là có mã riêng, mỗi người một mã."
 date: 2026-12-10T16:31:00+07:00
 image: "https://i.ibb.co/Gv9ZhcKz/c155803be04a.webp"
