@@ -32,7 +32,8 @@ const category = getPostCategory(tags);
 const tagText = category?.title ?? 'Bài viết';
 const section = category ?? updateTopic;
 const sectionPath = postCategoryPath(section.id);
-const published = articleDateMetadata(post.data.date);
+const displayDate = articleDateMetadata(post.data.date);
+const published = post.data.archiveDate ? undefined : displayDate;
 const updated = articleDateMetadata(post.data.updated);
 const modified = published && updated && Date.parse(updated) > Date.parse(published) ? updated : undefined;
 const originalAuthor = (post.data.legacyAuthor || '').trim();
@@ -161,7 +162,7 @@ const jsonLd = [
           <ArticleActions placement="top" />
           <div class="flex flex-wrap items-center gap-2">
             <span class={`text-[11px] font-bold text-white rounded px-1.5 py-0.5 ${badge}`}>{tagText}</span>
-            {published && <time class="text-sm muted" datetime={published}>{articleBylineDate(published)}</time>}
+            {displayDate && <span class="text-sm muted">{post.data.archiveDate && 'Mốc tên miền '}<time datetime={displayDate}>{articleBylineDate(displayDate)}</time></span>}
             {modified && <span class="text-sm muted">· Cập nhật <time datetime={modified}>{articleBylineDate(modified)}</time></span>}
             <span class="text-sm muted">· {editorialTeam ? <a class="hover:text-tap" href="/gioi-thieu/">{authorName}</a> : authorName}</span>
           </div>
