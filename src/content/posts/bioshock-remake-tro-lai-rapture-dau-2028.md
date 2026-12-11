@@ -2,7 +2,7 @@
 title: "BioShock Remake trở lại Rapture đầu 2028, anh em sẵn sàng chưa?"
 description: "Anh em ơi, BioShock Remake dựng lại từ đầu ra mắt đầu 2028 trên PS5, Xbox Series X|S và PC, còn BioShock Memento Mori là phần mới ra sau. Rapture gọi tên rồi!"
 date: "2026-12-11"
-image: "https://i.ibb.co/XxmxtL20/bioshock-remake-cover.webp"
+image: "https://files.catbox.moe/nldrmv.webp"
 game: "bioshock-remake"
 tags: [BioShock Remake, "tải game BioShock Remake", 2K, "ra mắt BioShock Remake", FPS, "hành động nhập vai"]
 ---
@@ -23,13 +23,13 @@ Anh em ơi, tin nóng từ The Game Awards 2026 đêm 10/12 đây: **BioShock Re
 
 Anh em yên tâm, đây không phải kiểu nâng độ phân giải rồi bán lại. 2K nói rõ game được sản xuất mới hoàn toàn: Rapture giàu chi tiết hơn, khu vực mở rộng, thêm cảnh và tình tiết truyện mới, bí mật mới giấu trong những địa điểm quen thuộc. Vẫn là Jack đặt chân xuống thành phố dưới đáy biển, vẫn đám cư dân hoặc trốn chui trốn lủi hoặc nghiện ADAM đến phát điên, nhưng lần này còn nhiều thứ để đào sâu hơn hẳn.
 
-<img src="https://i.ibb.co/GQ3YpgRW/bioshock-remake-1.webp" alt="Thành phố Rapture trong BioShock Remake" width="750" height="422" loading="lazy">
+<img src="https://files.catbox.moe/bx443o.webp" alt="Thành phố Rapture trong BioShock Remake" width="750" height="422" loading="lazy">
 
 ## **3. Bắn súng kết hợp Plasmid, cảm giác xưa mà điều khiển nay**
 
 Combat được làm lại cho hợp thời: ngắm bắn chặt tay hơn, điều khiển hiện đại, kẻ địch mới. Nhưng cái hồn BioShock vẫn nguyên: một tay súng nhặt được, một tay Plasmid gọi bầy ong, phóng điện xuống vũng nước, đóng băng Splicer rồi vung cờ lê đập vỡ. Anh em nào từng mê combo điện + cờ lê năm 2007 chắc đang rạo rực rồi đúng không?
 
-<img src="https://i.ibb.co/zk0nQLF/bioshock-remake-2.webp" alt="Chiến đấu góc nhìn thứ nhất trong BioShock Remake" width="750" height="422" loading="lazy">
+<img src="https://files.catbox.moe/sfc4t3.webp" alt="Chiến đấu góc nhìn thứ nhất trong BioShock Remake" width="750" height="422" loading="lazy">
 
 2K cũng hứa giữ nguyên những khoảnh khắc kinh điển làm nên tên tuổi game, chỉ thêm bí mật và câu chuyện ẩn mới cho anh em khám phá.
 

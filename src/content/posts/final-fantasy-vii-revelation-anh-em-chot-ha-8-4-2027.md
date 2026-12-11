@@ -2,7 +2,7 @@
 title: "Final Fantasy VII Revelation chốt hạ 8/4/2027, anh em sẵn sàng chưa"
 description: "Final Fantasy VII Revelation của Square Enix vừa tung trailer Battle for the Planet tại The Game Awards 2026, lộ diện Kadaj từ Advent Children và chốt ngày ra mắt 8/4/2027 trên PS5, Switch 2, Xbox Series X|S và PC."
 date: "2026-12-11"
-image: "https://i.ibb.co/Kj42KZjS/final-fantasy-vii-revelation-cover.webp"
+image: "https://i.postimg.cc/g2RgJfgq/final-fantasy-vii-revelation-cover.webp"
 game: "final-fantasy-vii-revelation"
 tags: [Final Fantasy VII Revelation, "tải game Final Fantasy VII Revelation", Square Enix, "trailer Final Fantasy VII Revelation", "Nhập vai hành động", JRPG]
 ---
@@ -25,7 +25,7 @@ Trailer "Battle for the Planet" trình chiếu tại The Game Awards 2026 cho an
 
 Nói rõ để anh em khỏi hiểu nhầm: ngày 8/4/2027 đã được Square Enix công bố từ State of Play ngày 3/9/2026, tên Revelation thì lộ diện từ Summer Game Fest tháng 6/2026. TGA lần này là dịp hãng khoe trailer mới và khẳng định lại lịch ra mắt đồng loạt mọi nền tảng, không còn cảnh chờ bản PC ra sau như trước.
 
-<img src="https://i.ibb.co/8H5QjCt/final-fantasy-vii-revelation-1.webp" alt="Final Fantasy VII Revelation - Cloud đối đầu quái vật" width="750" height="422" loading="lazy" decoding="async" />
+<img src="https://i.postimg.cc/zGWxB9xj/final-fantasy-vii-revelation-1.webp" alt="Final Fantasy VII Revelation - Cloud đối đầu quái vật" width="750" height="422" loading="lazy" decoding="async" />
 
 ## **2. Hồi kết ngăn Meteor, đội hình đầy đủ nhất từ trước đến nay**
 
@@ -33,7 +33,7 @@ Phần này Cloud và đồng đội sẽ lên phi thuyền Highwind, chạy đu
 
 Về gameplay, anh em được bay Highwind khám phá cả hành tinh mở, nhảy dù xuống điểm mình thích, cưỡi chocobo Piko lớn dần cùng đội. Cid Highwind và Vincent Valentine lần này điều khiển được hẳn hoi, đội hình vì thế đầy đủ nhất trilogy. Combat lai hành động và ra lệnh theo lượt được mài giũa thêm, đổi nhân vật và đội hình thoải mái khi khám phá, lại có hệ thống FITS cho anh em build theo lớp Warrior, Knight, Black Mage, Summoner. Thêm súng móc leo trèo, chọn thành viên làm nhiệm vụ để đổi cách sự kiện diễn ra, hứa hẹn tự do hơn hẳn hai phần trước.
 
-<img src="https://i.ibb.co/VckZZ2hk/final-fantasy-vii-revelation-2.webp" alt="Final Fantasy VII Revelation - Vincent Valentine chiến đấu" width="750" height="422" loading="lazy" decoding="async" />
+<img src="https://i.postimg.cc/rwWfmvfg/final-fantasy-vii-revelation-2.webp" alt="Final Fantasy VII Revelation - Vincent Valentine chiến đấu" width="750" height="422" loading="lazy" decoding="async" />
 
 ## **3. Giá và đặt trước: anh em cân nhắc bản Premium**
 

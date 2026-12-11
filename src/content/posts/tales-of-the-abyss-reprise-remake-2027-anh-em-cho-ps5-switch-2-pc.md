@@ -2,7 +2,7 @@
 title: "Tales of the Abyss Reprise remake 2027: anh em fan JRPG chờ PS5, Xbox, Switch 2, PC"
 description: "Anh em ơi, Tales of the Abyss Reprise là bản remake action RPG của Bandai Namco, hẹn ra mắt 2027 trên PS5, Xbox Series X|S, Switch 2 và PC Steam."
 date: "2026-12-11"
-image: "https://i.ibb.co/35M9tc2M/tales-of-the-abyss-reprise-cover.webp"
+image: "https://files.catbox.moe/2o6xc2.webp"
 game: "tales-of-the-abyss-reprise"
 tags: ["Tales of the Abyss Reprise", "tải game Tales of the Abyss Reprise", "Bandai Namco", "remake Tales of the Abyss Reprise", "Action RPG", "JRPG"]
 ---
@@ -22,7 +22,7 @@ Anh em fan JRPG chú ý: **Tales of the Abyss Reprise** là bản remake của T
 
 Anh em yên tâm, đây không phải bản remaster nâng độ phân giải đơn thuần. Bandai Namco làm lại đồ họa cel-shaded, thiết kế nhân vật mới, mở rộng khám phá thế giới Auldrant và tách hẳn khỏi dự án Tales Remastered Project. Nhìn trailer là thấy hơi hướng Tales of Arise rõ luôn.
 
-<img src="https://i.ibb.co/6cYs24g3/tales-of-the-abyss-reprise-1.webp" alt="Tales of the Abyss Reprise khám phá Auldrant" width="750" height="422" loading="lazy" />
+<img src="https://files.catbox.moe/x4ur6d.webp" alt="Tales of the Abyss Reprise khám phá Auldrant" width="750" height="422" loading="lazy" />
 
 ## **3. Luke, Tear và lời tiên tri Score**
 
@@ -32,7 +32,7 @@ Anh em sẽ theo Luke fon Fabre, cậu quý tộc mất trí nhớ, gặp Tear r
 
 Điểm anh em cần lưu ý: lần này chỉ điều khiển Luke, nhưng bù lại đổi được phong cách chiến đấu bằng Fonons, tung Artes, gọi đồng đội hỗ trợ, chạy tường và nối combo cực mượt. Trận đấu vào thẳng từ lúc khám phá, không còn màn chuyển cảnh chờ đợi như xưa.
 
-<img src="https://i.ibb.co/cSK2kNCJ/tales-of-the-abyss-reprise-2.webp" alt="Tales of the Abyss Reprise chiến đấu" width="750" height="422" loading="lazy" />
+<img src="https://files.catbox.moe/0cyesq.webp" alt="Tales of the Abyss Reprise chiến đấu" width="750" height="422" loading="lazy" />
 
 ## **5. Bao giờ chơi được?**
 

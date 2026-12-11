@@ -2,7 +2,7 @@
 title: "Kingdom Hearts IV cuối 2027: anh em vào Haunted Mansion, Zootopia"
 description: "Kingdom Hearts IV của Square Enix chốt ra mắt cuối 2027 trên PS5, Xbox Series X|S, Switch 2 và PC. Trailer TGA 2026 có Haunted Mansion, Zootopia và Vincent Valentine."
 date: "2026-12-11"
-image: "https://i.ibb.co/chYpmLXt/kingdom-hearts-iv-cover.webp"
+image: "https://i.postimg.cc/Hk56xf6t/kingdom-hearts-iv-cover.webp"
 game: "kingdom-hearts-iv"
 tags: ["Kingdom Hearts IV", "tải game Kingdom Hearts IV", "Square Enix", "ra mắt Kingdom Hearts IV", "game nhập vai hành động", "action RPG"]
 ---
@@ -24,7 +24,7 @@ Trailer mở đầu trong Haunted Mansion, thế giới dựa trên điểm tham
 
 Chưa hết, đoạn cuối trailer nhảy sang Zootopia sáng rực, Nick Wilde và Judy Hopps mặc đồng phục cảnh sát xuất hiện, còn Sora thì biến thành dạng sói để trà trộn vào thành phố động vật. Hai thế giới mới này nối tiếp thế giới Coco đã công bố ở D23 2026, dàn thế giới Disney của phần 4 đang dần lộ diện hết rồi.
 
-<img src="https://i.ibb.co/m5tRh7jZ/kingdom-hearts-iv-1.webp" alt="Thế giới Coco trong Kingdom Hearts IV" width="750" height="422" loading="lazy">
+<img src="https://i.postimg.cc/DwsxZtxY/kingdom-hearts-iv-1.webp" alt="Thế giới Coco trong Kingdom Hearts IV" width="750" height="422" loading="lazy">
 
 ## **2. Sora lạc ở Quadratum, Mickey, Donald, Goofy cùng đi tìm**
 
@@ -32,7 +32,7 @@ Phần 4 mở chương truyện mới sau Kingdom Hearts III. Sora tỉnh dậy 
 
 Điểm ăn tiền là anh em sẽ được cầm cả Mickey Mouse, Donald Duck lẫn Goofy để chơi, chứ không chỉ đứng xem. Chiến đấu vẫn là Keyblade nhịp nhanh quen thuộc, nối đòn đánh với phép thuật thành combo, đổi Keyblade để đổi phong cách đánh tùy chiến thuật của anh em.
 
-<img src="https://i.ibb.co/xtqFZRkB/kingdom-hearts-iv-2.webp" alt="Sora tại Quadratum trong Kingdom Hearts IV" width="750" height="422" loading="lazy">
+<img src="https://i.postimg.cc/JzJpn9pP/kingdom-hearts-iv-2.webp" alt="Sora tại Quadratum trong Kingdom Hearts IV" width="750" height="422" loading="lazy">
 
 ## **3. Cuối 2027 mới ra, anh em chờ có nổi không?**
 

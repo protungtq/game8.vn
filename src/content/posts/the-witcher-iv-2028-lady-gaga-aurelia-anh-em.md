@@ -2,7 +2,7 @@
 title: "The Witcher IV ra mắt 2028, Lady Gaga đóng Aurelia"
 description: "Anh em ơi, The Witcher IV của CD PROJEKT RED chốt mốc 2028 trên PS5, Xbox Series X|S và PC, Lady Gaga vào vai Aurelia Vanderhoff. Chờ nổi không?"
 date: "2026-12-11"
-image: "https://i.ibb.co/LXJ7sFfn/the-witcher-iv-cover.webp"
+image: "https://files.catbox.moe/bkivy3.webp"
 game: "the-witcher-iv"
 tags: ["The Witcher IV", "tải game The Witcher IV", "CD PROJEKT RED", "Lady Gaga The Witcher IV", "RPG thế giới mở", "Action RPG"]
 ---
@@ -23,7 +23,7 @@ Anh em fan Witcher đâu rồi? **The Witcher IV** — RPG thế giới mở ch�
 
 Không phải hát nhạc nền đâu anh em, Lady Gaga lồng tiếng và motion capture hẳn hoi cho Aurelia Vanderhoff — thống đốc Nilfgaard cai quản Cintra, quê hương của Ciri. Nhân vật này bề ngoài vương giả, quyền lực, nhưng bên trong giấu một bí mật quái vật đen tối. Cuối trailer, Aurelia xuất hiện với gương mặt dính máu, nhìn là biết không phải dạng vừa.
 
-<img src="https://i.ibb.co/Z16JZ9Tj/the-witcher-iv-1.webp" alt="Aurelia Vanderhoff do Lady Gaga thủ vai trong The Witcher IV" width="750" height="422" loading="lazy" />
+<img src="https://files.catbox.moe/p108jd.webp" alt="Aurelia Vanderhoff do Lady Gaga thủ vai trong The Witcher IV" width="750" height="422" loading="lazy" />
 
 ## **2. Trailer mới: Geralt trở lại, Cintra và Kovir mở cửa**
 
@@ -31,7 +31,7 @@ Trailer điện ảnh "World on the Brink" cho thấy Ciri nay đã là witcher 
 
 Geralt cũng xuất hiện để dẫn dắt Ciri, còn Iorveth từ The Witcher 2 cũng quay lại góp mặt. Matthew Lewis đóng vua Tankred Thyssen của Kovir, Travis Fimmel đóng Zayin, witcher trường Griffin.
 
-<img src="https://i.ibb.co/FC2HqPw/the-witcher-iv-2.webp" alt="Ciri nhìn ra vùng núi Kovir trong The Witcher IV" width="750" height="422" loading="lazy" />
+<img src="https://files.catbox.moe/0d7ovf.webp" alt="Ciri nhìn ra vùng núi Kovir trong The Witcher IV" width="750" height="422" loading="lazy" />
 
 ## **3. Chờ tới 2028, anh em có chờ nổi không?**
 

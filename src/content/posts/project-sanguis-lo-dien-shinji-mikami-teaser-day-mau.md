@@ -2,7 +2,7 @@
 title: "Project Sanguis lộ diện: Cha đẻ Resident Evil trở lại với teaser đầy máu"
 description: "Anh em ơi, Shinji Mikami vừa mang Project Sanguis lên sân khấu The Game Awards 2026. Teaser chưa tới một phút mà máu me, gargoyle, trích dẫn Kinh Thánh đủ cả, còn ngày ra mắt thì hãng chưa chốt."
 date: "2026-12-11"
-image: "https://i.ibb.co/WNh9KnjY/project-sanguis-cover.webp"
+image: "https://files.catbox.moe/fd70i2.webp"
 game: "project-sanguis"
 tags: [Project Sanguis, "tải game Project Sanguis", SHIFT UP, "tin tức Project Sanguis", "game kinh dị", "game sắp ra mắt"]
 ---
@@ -25,7 +25,7 @@ Anh em ơi, **Project Sanguis** là tên tạm của game mới do chính **Shin
 
 Nhắc lại cho anh em nào chưa rõ: UNBOUND là studio ở Tokyo do Mikami dẫn dắt, từ tháng 4/2026 đã về chung nhà SHIFT UP — hãng đứng sau Stellar Blade và Nikke. Nên dự án này vừa có chất kinh dị Nhật Bản của Mikami, vừa có hậu thuẫn phát hành toàn cầu của SHIFT UP.
 
-<img src="https://i.ibb.co/DHc9SC1T/project-sanguis-1.webp" alt="Project Sanguis teaser bàn tay nhuốm máu" width="750" height="422" loading="lazy">
+<img src="https://files.catbox.moe/jds9yb.webp" alt="Project Sanguis teaser bàn tay nhuốm máu" width="750" height="422" loading="lazy">
 
 ## **2. Teaser chưa tới một phút mà máu chảy thành sông**
 
@@ -33,7 +33,7 @@ Teaser ghi rõ là cinematic dựng sẵn, không phải gameplay, nên anh em �
 
 Cái tên Sanguis trong tiếng Latinh nghĩa là máu, nghe là hiểu hãng muốn nhấn vào điều gì rồi. Cuối teaser, thẻ tên ghi "Working Title | Currently in Development" — tức đây mới là tên tạm, game còn đang phát triển, tên chính thức sẽ đổi sau cũng nên.
 
-<img src="https://i.ibb.co/HfQxN53f/project-sanguis-2.webp" alt="Logo Project Sanguis trong teaser chính thức" width="750" height="422" loading="lazy">
+<img src="https://files.catbox.moe/jui74x.webp" alt="Logo Project Sanguis trong teaser chính thức" width="750" height="422" loading="lazy">
 
 ## **3. Vậy khi nào anh em mới được chơi?**
 
