@@ -2,7 +2,7 @@
 title: "Garden Rushers: anh em chỉ huy đội rau củ thủ vườn, đánh boss"
 description: "Garden Rushers của NOODLE GAMES LIMITED đã miễn phí trên Google Play (Android), anh em ghép đội quân rau củ hợp nhất để thủ thành chống từng đợt kẻ địch và boss."
 date: "2026-12-12T09:20:13+07:00"
-image: "https://i.postimg.cc/mk1TqQgK/garden-rushers-cover-v3.webp"
+image: "https://i.ibb.co/212dNYTq/garden-rushers-cover-v3.webp"
 game: "garden-rushers"
 tags: [Garden Rushers, "tải game Garden Rushers", "NOODLE GAMES LIMITED", "game thủ thành", "game hợp nhất", "game Android"]
 ---
@@ -23,7 +23,7 @@ Garden Rushers của NOODLE GAMES LIMITED đã lên Google Play miễn phí cho 
 
 Anh em thu thập các chiến binh rau củ, hợp nhất những đơn vị giống nhau thành phiên bản mạnh hơn rồi bố trí trên lưới chiến đấu. Tuyến đầu phải đủ trâu để chặn địch, tuyến sau xả sát thương tầm xa, xếp lệch một chút là thủng vườn như chơi. Cà chua cầm kiếm, cà rốt cầm cung, mỗi đứa một kỹ năng và vai trò riêng cho anh em tha hồ phối đội.
 
-<img src="https://i.postimg.cc/gr9GPnx4/garden-rushers-1-v3.webp" alt="Garden Rushers bố trí đội hình rau củ trên lưới chiến đấu" width="750" height="1333" loading="lazy" />
+<img src="https://i.ibb.co/PvCwy1Xv/garden-rushers-1-v3.webp" alt="Garden Rushers bố trí đội hình rau củ trên lưới chiến đấu" width="750" height="1333" loading="lazy" />
 
 ## **2. Phép thuật, Totem và nâng cấp giữa trận**
 
@@ -31,7 +31,7 @@ Lúc nguy cấp anh em còn có phép thuật, Totem và thẻ vật phẩm đ�
 
 Đánh xong thì mở gói thẻ, gom mảnh, tích điểm thông thạo nâng cấp chiến binh, mở diện mạo và kỹ năng mới, đồng thời củng cố lâu đài. Cày cuốc nhẹ nhàng, hợp anh em chơi giải trí mà vẫn có chiều sâu chiến thuật.
 
-<img src="https://i.postimg.cc/xqr9ScXt/garden-rushers-2-v3.webp" alt="Garden Rushers chạm trán boss trong trận thủ thành" width="750" height="1333" loading="lazy" />
+<img src="https://i.ibb.co/wNwyN5Fd/garden-rushers-2-v3.webp" alt="Garden Rushers chạm trán boss trong trận thủ thành" width="750" height="1333" loading="lazy" />
 
 ## Hỏi nhanh
 

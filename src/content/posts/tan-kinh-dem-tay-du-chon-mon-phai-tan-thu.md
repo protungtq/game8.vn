@@ -2,7 +2,7 @@
 title: "Tàn Kinh: Đêm Tây Du: tân thủ chọn môn phái nào?"
 description: "Hướng dẫn chọn 1 trong 5 môn phái Tàn Kinh: Đêm Tây Du cho tân thủ trước S1 Ngũ Hành Sơn mở 10h00 ngày 19/12/2026: vai trò, vũ khí và phái nào dễ chơi nhất."
 date: "2026-12-13"
-image: "https://i.postimg.cc/Z5kxXV0h/tan-kinh-dem-tay-du-cover-v3.webp"
+image: "https://i.ibb.co/0jGpDkM5/tan-kinh-dem-tay-du-cover-v3.webp"
 game: "tan-kinh-dem-tay-du"
 tags: ["Hướng dẫn", "Tàn Kinh: Đêm Tây Du", "hướng dẫn Tàn Kinh", "chọn môn phái Tàn Kinh", "Tàn Kinh Online", "MMORPG Tây Du"]
 ---
@@ -31,7 +31,7 @@ Tân thủ Tàn Kinh: Đêm Tây Du nên chọn Tiểu Lôi Âm Tự nếu muố
 
 Phái nào cũng tự cày được, nhưng 5 phái được thiết kế như 5 mảnh ghép của một tổ: đi phó bản đội hay Luận Võ mà đủ vai thì nhẹ hơn hẳn. Thân nhân vật cũng theo Sứ Mệnh anh em chọn, nên nhìn tạo hình hợp mắt cũng là một lý do đáng cân nhắc.
 
-<img src="https://i.postimg.cc/y8qy2vWY/tan-kinh-dem-tay-du-1-v3.webp" alt="Tàn Kinh: Đêm Tây Du năm môn phái chuẩn bị vào S1 Ngũ Hành Sơn" width="750" height="419" loading="lazy" />
+<img src="https://i.ibb.co/ymxp8HpQ/tan-kinh-dem-tay-du-1-v3.webp" alt="Tàn Kinh: Đêm Tây Du năm môn phái chuẩn bị vào S1 Ngũ Hành Sơn" width="750" height="419" loading="lazy" />
 
 ## **2. Từng phái chơi ra sao, tân thủ có dễ làm quen không?**
 
@@ -45,7 +45,7 @@ Phái nào cũng tự cày được, nhưng 5 phái được thiết kế như 5
 
 **Sư Đà Lĩnh (Đại Đao, sát thủ)** dành cho anh em thích lối đánh mạo hiểm: áp sát, sư hống mê hồn mục tiêu 3 giây, chí mạng và Mẫn cao nhất, dồn bạo kích kết liễu nhanh một mục tiêu. Đổi lại phải đứng gần địch và canh thời điểm ra đòn, sai một nhịp là ăn đòn ngược. Hợp người thích PvP và săn mục tiêu lẻ hơn là tân thủ hoàn toàn.
 
-<img src="https://i.postimg.cc/kgrvLfDg/tan-kinh-dem-tay-du-2-v3.webp" alt="Tàn Kinh: Đêm Tây Du Thiên Mệnh Nhân trước cổng trời đổ nát" width="750" height="419" loading="lazy" />
+<img src="https://i.ibb.co/bj0jKDDK/tan-kinh-dem-tay-du-2-v3.webp" alt="Tàn Kinh: Đêm Tây Du Thiên Mệnh Nhân trước cổng trời đổ nát" width="750" height="419" loading="lazy" />
 
 ## **3. Chuẩn bị gì trước 10h00 ngày 19/12?**
 
