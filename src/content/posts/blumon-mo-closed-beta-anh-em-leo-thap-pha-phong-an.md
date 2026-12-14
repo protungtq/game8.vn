@@ -2,7 +2,7 @@
 title: "BLUMON mở Closed Beta: anh em leo tháp phá phong ấn"
 description: "BLUMON, MMORPG 2.5D tranh mực vẽ tay của Team BLUMON (Thái Lan), đang mở Closed Beta đến 10/01/2027 trên web, mobile và PC, anh em vào phá phong ấn chờ Grand Opening 30/01/2027."
 date: "2026-12-13"
-image: "https://files.catbox.moe/x74xn8.webp"
+image: "https://i.postimg.cc/L5gm7z8N/blumon-cover-v3.webp"
 game: "blumon"
 tags: [BLUMON, "tải game BLUMON", "BLUMON: Closed Beta", "Team BLUMON", "game MMORPG", "game nhập vai", "game mobile"]
 ---
@@ -30,7 +30,7 @@ Anh em bị triệu hồi đến một thế giới lạ, muốn thoát thân ph
 
 Phong ấn vỡ là boss thế giới của tầng tỉnh dậy, mọi kênh xúm vào đánh cùng một con, anh em cấp thấp cũng tham gia được chứ không bị gạt ra. Hạ boss xong, tầng mới mở cho tất cả với chủ đề, nguyên tố và cơ chế riêng. Tầng 1 Ardennes là rừng sương mù cấp 1–50, 10 khu vực, thị trấn đèn lồng ấm cúng, mê cung chằng chịt dưới đất và boss khu vực Gargoyle, Thống Chế Con Rối chờ anh em ở phía trước.
 
-<img src="https://files.catbox.moe/q32qp0.webp" alt="Người chơi BLUMON cùng hợp sức đánh boss thế giới ở tầng 1 Ardennes" width="750" height="419" loading="lazy" />
+<img src="https://i.postimg.cc/ZnvJgr51/blumon-1-v3.webp" alt="Người chơi BLUMON cùng hợp sức đánh boss thế giới ở tầng 1 Ardennes" width="750" height="419" loading="lazy" />
 
 ## **2. 12 nhánh nghề, Hội Nhà Thám Hiểm hạng F đến S**
 
@@ -38,7 +38,7 @@ Game cho anh em 12 nhánh nghề khởi đầu, xuất phát là Nhà Thám Hi�
 
 Việc ngày của anh em là ghé Hội Nhà Thám Hiểm nhận hợp đồng diệt quái, thu thập, giao đồ, vượt phòng mê cung để gom EXP, Zen và điểm GP leo hạng F lên S. Cô hầu gái Lumi gợi ý sẵn ba hợp đồng hợp gu để anh em nhận một phát, hôm nào bận chỉ cần 15 phút là xong. Hạng Hội không khóa tầng tháp, cốt truyện hay boss, nên anh em cứ chơi thong thả. Rảnh tay thì khai khoáng, hái lượm, may vá, rèn và cường hóa đồ, bắt thú cưng, sắm tọa kỵ.
 
-<img src="https://files.catbox.moe/ppbbpf.webp" alt="Hội Nhà Thám Hiểm trong BLUMON, nơi nhận hợp đồng thăng hạng F đến S" width="750" height="419" loading="lazy" />
+<img src="https://i.postimg.cc/dDMJKLh6/blumon-2-v3.webp" alt="Hội Nhà Thám Hiểm trong BLUMON, nơi nhận hợp đồng thăng hạng F đến S" width="750" height="419" loading="lazy" />
 
 ## **3. Auto miễn phí, nói không với pay-to-win, anh em đăng ký trước lấy quà**
 

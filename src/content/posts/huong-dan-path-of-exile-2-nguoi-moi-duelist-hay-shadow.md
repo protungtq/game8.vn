@@ -2,7 +2,7 @@
 title: "Hướng dẫn Path of Exile 2: Duelist hay Shadow?"
 description: "Anh em mới vào Path of Exile 2 bản 1.0 nên chọn Duelist cầm kiếm hay Shadow dao găm, bẫy và ẩn thân? So sánh vai trò, Ascendancy, Act 5-6 và lưu ý game miễn phí từ 12/12/2026."
 date: "2026-12-13"
-image: "https://files.catbox.moe/s85sp4.webp"
+image: "https://i.postimg.cc/Sx0fHDjs/path-of-exile-2-cover-v3.webp"
 game: "path-of-exile-2"
 tags: ["Hướng dẫn", Path of Exile 2, "Path of Exile 2: hướng dẫn", "hướng dẫn Path of Exile 2", Duelist, Shadow, Grinding Gear Games, ARPG, game PC, game PS5]
 ---
@@ -31,7 +31,7 @@ Hai Ascendancy của Duelist ở bản 1.0:
 
 **Chốt:** Duelist hợp với anh em mới chơi ARPG, thích cận chiến trực diện, muốn một nhân vật dễ hiểu, dễ sống sót trong lúc học game.
 
-<img src="https://files.catbox.moe/y4bxwr.webp" width="750" height="422" loading="lazy" alt="Boss The Profane Colossus trong Path of Exile 2">
+<img src="https://i.postimg.cc/3xMFznWN/path-of-exile-2-1-v3.webp" width="750" height="422" loading="lazy" alt="Boss The Profane Colossus trong Path of Exile 2">
 
 ## **2. Shadow: dao găm, bẫy và ẩn thân, dành cho anh em thích lén lút**
 
@@ -60,7 +60,7 @@ Bản 1.0 bổ sung Act 5 và Act 6 với 24 khu vực mới và 18 boss mới, 
 
 Người mới nên tạo nhân vật trong Challenge League **Conquerors of Wraeclast** đang mở cùng bản 1.0: đây là nơi có cơ chế mới chiêu mộ quân lính, công thành và tranh giành lãnh địa, cộng thêm thử thách lấy phần thưởng ngoại trang. Vào league mới cũng dễ tìm đồng đội cùng xuất phát điểm hơn hẳn.
 
-<img src="https://files.catbox.moe/vkc6y8.webp" width="750" height="422" loading="lazy" alt="Boss Siro, the Tortured Beast trong Path of Exile 2">
+<img src="https://i.postimg.cc/y8qy2vWk/path-of-exile-2-2-v3.webp" width="750" height="422" loading="lazy" alt="Boss Siro, the Tortured Beast trong Path of Exile 2">
 
 ## **5. Vài lưu ý cho anh em mới vào game**
 
