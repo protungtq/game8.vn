@@ -4,7 +4,7 @@ description: "Trải nghiệm Hào Khí Đại Nam bản chơi thử trên trìn
 date: "2026-12-13"
 image: "https://i.postimg.cc/t47nNhB7/hao-khi-dai-nam-cover.webp"
 game: "hao-khi-dai-nam"
-tags: [Hào Khí Đại Nam, "trải nghiệm Hào Khí Đại Nam", "Hào Khí Đại Nam: code TANTHU", "game ngũ hành", "game thời Trần", "game trình duyệt"]
+tags: ["Hướng dẫn", Hào Khí Đại Nam, "trải nghiệm Hào Khí Đại Nam", "Hào Khí Đại Nam: code TANTHU", "game ngũ hành", "game thời Trần", "game trình duyệt"]
 ---
 
 Trải nghiệm Hào Khí Đại Nam trên trình duyệt cho cảm giác gọn đúng kiểu anh em cần: mở link là vào trận, không tải, không cài, máy tính hay điện thoại đều chơi được và hoàn toàn miễn phí. Anh em vào vai tráng sĩ dân binh thời Trần, đi qua 12 bản đồ của ba cuộc kháng chiến chống Nguyên Mông, chọn một hệ ngũ hành để cày, rồi canh giờ boss thế giới, bang chiến và thủ thành cùng đồng đội.

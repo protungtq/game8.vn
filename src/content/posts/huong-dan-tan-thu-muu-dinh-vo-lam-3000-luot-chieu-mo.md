@@ -4,7 +4,7 @@ description: "Anh em tân thủ Mưu Định Võ Lâm nên dùng 3.000 lượt c
 date: "2026-12-13"
 image: "https://i.postimg.cc/YCjLz1dt/muu-dinh-vo-lam-cover.webp"
 game: "muu-dinh-vo-lam"
-tags: [Mưu Định Võ Lâm, "hướng dẫn tân thủ Mưu Định Võ Lâm", "Mưu Định Võ Lâm: đội hình", VTC Mobile, "Game thẻ tướng", "Game kiếm hiệp"]
+tags: ["Hướng dẫn", Mưu Định Võ Lâm, "hướng dẫn tân thủ Mưu Định Võ Lâm", "Mưu Định Võ Lâm: đội hình", VTC Mobile, "Game thẻ tướng", "Game kiếm hiệp"]
 ---
 
 Anh em vào Mưu Định Võ Lâm ngày mở server 17/12/2026 đừng vội quay cho sướng tay rồi mới tính đội hình. Đăng nhập là có 3.000 lượt chiêu mộ, nhưng quay khéo theo vai trò và hệ mới giúp anh em có ngay bộ khung 6 hiệp khách đánh được lâu dài, thay vì một dàn tướng mạnh mà đứng sai chỗ.

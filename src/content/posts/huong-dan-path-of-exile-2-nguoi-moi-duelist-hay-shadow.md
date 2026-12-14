@@ -4,7 +4,7 @@ description: "Anh em mới vào Path of Exile 2 bản 1.0 nên chọn Duelist c�
 date: "2026-12-13"
 image: "https://files.catbox.moe/s85sp4.webp"
 game: "path-of-exile-2"
-tags: [Path of Exile 2, "Path of Exile 2: hướng dẫn", "hướng dẫn Path of Exile 2", Duelist, Shadow, Grinding Gear Games, ARPG, game PC, game PS5]
+tags: ["Hướng dẫn", Path of Exile 2, "Path of Exile 2: hướng dẫn", "hướng dẫn Path of Exile 2", Duelist, Shadow, Grinding Gear Games, ARPG, game PC, game PS5]
 ---
 
 Anh em mới vào **Path of Exile 2** bản 1.0 mà phân vân giữa hai class mới thì chốt nhanh thế này: thích cầm kiếm lao thẳng vào giữa đám quái, đánh trực diện và dễ làm quen thì chọn **Duelist**; thích dao găm, đặt bẫy, ẩn thân rồi bất ngờ tung đòn kết liễu thì chọn **Shadow**. Game đã chuyển miễn phí từ 02:00 sáng 12/12/2026 giờ Việt Nam, chơi được trên PC, Mac, PS5 và Xbox Series X|S nên anh em cứ tải về thử, không còn phải mua gói Early Access như trước nữa.

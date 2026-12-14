@@ -4,7 +4,7 @@ description: "Hướng dẫn chọn 1 trong 5 môn phái Tàn Kinh: Đêm Tây D
 date: "2026-12-13"
 image: "https://files.catbox.moe/h23xdm.webp"
 game: "tan-kinh-dem-tay-du"
-tags: ["Tàn Kinh: Đêm Tây Du", "hướng dẫn Tàn Kinh", "chọn môn phái Tàn Kinh", "Tàn Kinh Online", "MMORPG Tây Du"]
+tags: ["Hướng dẫn", "Tàn Kinh: Đêm Tây Du", "hướng dẫn Tàn Kinh", "chọn môn phái Tàn Kinh", "Tàn Kinh Online", "MMORPG Tây Du"]
 ---
 
 Tân thủ Tàn Kinh: Đêm Tây Du nên chọn Tiểu Lôi Âm Tự nếu muốn chơi an toàn, Hoa Quả Sơn nếu muốn quét quái nhanh, còn Ngũ Trang Quán nếu muốn lúc nào cũng có chỗ trong tổ đội. Game có 5 Sứ Mệnh tương ứng 5 môn phái, mỗi phái một vũ khí và một vai trò riêng, anh em chốt phái ngay ở màn tạo nhân vật trước khi vào S1 Ngũ Hành Sơn mở lúc 10h00 ngày 19/12/2026.
