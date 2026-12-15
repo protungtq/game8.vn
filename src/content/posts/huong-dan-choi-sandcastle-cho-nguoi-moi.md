@@ -1,13 +1,13 @@
 ---
 title: "Hướng dẫn chơi Sandcastle cho người mới: đắp tháp, đào hào, chống sóng"
-description: "Hướng dẫn chơi Sandcastle cho người mới trước ngày ra mắt Steam 15/12/2026: cách đắp lâu đài cát, mẹo chống sóng, mở khóa bãi biển và cấu hình PC tối thiểu."
+description: "Hướng dẫn chơi Sandcastle cho người mới nhân ngày ra mắt Steam 15/12/2026: cách đắp lâu đài cát, mẹo chống sóng, mở khóa bãi biển và cấu hình PC tối thiểu."
 date: "2026-12-14"
 image: "https://i.postimg.cc/g0khVm9T/sandcastle-cover.webp"
 game: "sandcastle"
 tags: [Sandcastle, "Hướng dẫn chơi", "tải game Sandcastle", "Sandcastle Steam", "Future Friends Games", "game sandbox"]
 ---
 
-Sandcastle là game sandbox xây lâu đài cát của Bubblebird Studio, do Future Friends Games phát hành, ra mắt trên Steam ngày 15/12/2026 cho Windows, macOS và Linux. Bài này mình hướng dẫn anh em mới chơi cách bắt đầu: đắp tháp sao cho không sụt, đào hào chống sóng thế nào, mở khóa bãi biển mới ra sao và máy cấu hình nào thì chơi được.
+Hướng dẫn chơi Sandcastle cho người mới nhân ngày ra mắt Steam 15/12/2026: Sandcastle là game sandbox xây lâu đài cát của Bubblebird Studio, do Future Friends Games phát hành cho Windows, macOS và Linux. Bài này mình hướng dẫn anh em mới chơi cách bắt đầu: đắp tháp sao cho không sụt, đào hào chống sóng thế nào, mở khóa bãi biển mới ra sao và máy cấu hình nào thì chơi được.
 
 ## **Thông tin nhanh**
 
@@ -16,7 +16,7 @@ Sandcastle là game sandbox xây lâu đài cát của Bubblebird Studio, do Fut
 - **Ngày ra mắt:** 15/12/2026 trên Steam, chưa công bố giờ mở bán cụ thể
 - **Nền tảng:** PC (Windows, macOS, Linux), Steam Deck Verified
 - **Thể loại:** Sandbox, mô phỏng, thư giãn, chơi đơn
-- **Giá bán:** Chưa công bố trên Steam tính đến 14/12/2026
+- **Giá bán:** 9,99 USD, giảm 30% còn 6,99 USD trong 2 tuần đầu (giá Mỹ); giá Việt Nam xem trên Steam khi mở bán
 - **Demo:** Có demo miễn phí trên Steam để tập chơi trước
 - **Ngôn ngữ:** 9 ngôn ngữ, chưa có tiếng Việt
 - **Cấu hình tối thiểu:** Windows 10+ 64-bit, Core i5 / Ryzen, 3 GB RAM, GTX 950 / RX 560, 400 MB trống
@@ -47,7 +47,7 @@ Anh em cũng nên tìm kho báu bí mật dạt vào bờ hoặc chôn dưới c
 
 Cấu hình tối thiểu của Sandcastle khá nhẹ: Windows 10+ 64-bit, CPU Intel Core i5 hoặc AMD Ryzen, 3 GB RAM, card NVIDIA GeForce GTX 950 hoặc AMD Radeon RX 560, DirectX 11 và 400 MB dung lượng trống. Anh em dùng Mac cần macOS 14+ với chip Apple M1, dùng Linux cần Ubuntu 20.04+ với cấu hình tương đương. Game cũng đã đạt Steam Deck Verified nên anh em có máy cầm tay của Valve cứ yên tâm mang bãi biển đi khắp nơi.
 
-Giá bán chưa được công bố trên Steam, giờ mở bán ngày 15/12 cũng chưa có thông tin cụ thể, nên anh em đừng tin giá đoán mò. Cách chắc ăn nhất là tải bản demo miễn phí đang có trên Steam về tập đắp tháp, đào hào trước, thấy hợp gu thì ngày mai rước bản chính thức. Game chưa có tiếng Việt nhưng ít chữ, nhìn công cụ là chơi được.
+Giá gốc 9,99 USD, đang giảm 30% còn 6,99 USD trong 2 tuần đầu, anh em chưa chắc hợp gu cứ tải demo miễn phí tập đắp tháp, đào hào trước rồi quyết định. Giờ mở bán cụ thể trong ngày 15/12 chưa được công bố nên anh em kiểm tra trang Steam trong ngày. Game chưa có tiếng Việt nhưng ít chữ, nhìn công cụ là chơi được.
 
 Anh em đã chơi demo chưa, lâu đài đầu tiên của anh em trụ được mấy đợt sóng? Comment chia sẻ mẹo xây của anh em ở dưới nhé!
 
@@ -66,4 +66,4 @@ Anh em đã chơi demo chưa, lâu đài đầu tiên của anh em trụ đượ
 **Đáp:** Windows 10+ 64-bit, Core i5 / Ryzen, 3 GB RAM, GTX 950 / RX 560, DirectX 11, 400 MB trống.
 
 **Hỏi:** Sandcastle giá bao nhiêu, có demo không?
-**Đáp:** Giá chưa công bố trên Steam. Đã có demo miễn phí để chơi thử trước.
+**Đáp:** Giá gốc 9,99 USD, giảm 30% còn 6,99 USD trong 2 tuần đầu. Đã có demo miễn phí để chơi thử.
