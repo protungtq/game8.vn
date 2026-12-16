@@ -4,7 +4,7 @@ description: "200 giftcode Ngạo Kiếm Vô Song Mobile dành cho anh em Game T
 date: 2026-12-10T16:31:00+07:00
 image: "https://i.ibb.co/Gv9ZhcKz/c155803be04a.webp"
 game: "ngao-kiem-vo-song-mobile"
-tags: ["Cộng đồng", "Ngạo Kiếm Vô Song Mobile", "Giftcode Ngạo Kiếm Vô Song Mobile", "Kiếm hiệp", "MMORPG"]
+tags: ["Cộng đồng", "Giftcode", "Ngạo Kiếm Vô Song Mobile", "Giftcode Ngạo Kiếm Vô Song Mobile", "Kiếm hiệp", "MMORPG"]
 ---
 
 Anh em nào định vào **Ngạo Kiếm Vô Song Mobile** đua top máy chủ mới thì chuẩn bị sẵn nhé: **Linh Giang (S10)** khai mở lúc **11h00 ngày 11/12/2026**, và Game Thủ Việt có **200 giftcode** mừng máy chủ mới để tặng anh em.
