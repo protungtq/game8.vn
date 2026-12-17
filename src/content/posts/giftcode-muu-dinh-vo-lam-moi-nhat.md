@@ -65,6 +65,10 @@ Anh em nhập code xong thì quay luôn 3.000 lượt chiêu mộ để chốt �
 
 <img src="https://i.ibb.co/67JrP6sp/muu-dinh-hiep-khach-2.webp" alt="Mưu Định Võ Lâm thiên phú tuyệt học Hiệp Khách" width="750" height="422" loading="lazy" />
 
+## Đua TOP nhận iPhone ngày mở server
+
+Cùng lúc mở server 10h ngày 17/12/2026, game chạy sự kiện Đua TOP nhận iPhone kéo dài đến 10h ngày 21/01/2027. Anh em đua top những ngày đầu nhớ nhập đủ 12 giftcode ở trên để lấy lợi thế sớm, thể lệ chi tiết anh em theo dõi trong game và fanpage chính thức nhé.
+
 ## Hỏi nhanh
 
 **Mưu Định Võ Lâm ra mắt khi nào?**
