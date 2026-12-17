@@ -11,6 +11,26 @@ import { postCategoryLabel } from './postTopics.js';
 export const POST_PAGE_SIZE = 12;
 export const TAG_DIRECTORY_PAGE_SIZE = 20;
 
+// Quy tắc index cho trang tag (SEO 12/2026): tag chỉ 1–2 bài là trang mỏng
+// gần trùng bài viết nên loại khỏi sitemap (không noindex, giữ robots như hiện tại), trừ các mục
+// chính của trang. Tag đủ 3 bài tự động index lại, không cần sửa tay.
+export const INDEXABLE_TAG_MIN_POSTS = 3;
+const INDEXABLE_TAG_SLUGS = new Set([
+  'giftcode',
+  'huong-dan-choi',
+  'huong-dan',
+  'trai-nghiem-game',
+  'trai-nghiem',
+  'danh-gia-game',
+  'danh-gia',
+  'cong-dong-game',
+  'cong-dong',
+]);
+
+export function isIndexableTag(slug: string, postCount: number): boolean {
+  return postCount >= INDEXABLE_TAG_MIN_POSTS || INDEXABLE_TAG_SLUGS.has(slug);
+}
+
 export function tagDirectoryPagePath(page: number) {
   return page === 1 ? '/tags/' : `/tags/danh-sach/trang-${page}/`;
 }

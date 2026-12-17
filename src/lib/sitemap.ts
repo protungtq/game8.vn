@@ -4,7 +4,8 @@ import { categoryPagePath, gameCategoryPaths } from './gameCategory';
 import { gameImage, latestPostImageMap } from './gameArt';
 import { articleDateMetadata } from './news';
 import { absoluteImage, xmlEscape } from './seo';
-import { groupPostsByTag, mapPost, sortPosts } from './tags';
+import { groupPostsByTag, isIndexableTag, mapPost, sortPosts } from './tags';
+import { isIndexableGame } from './gameIndex';
 
 import { postTopics, postCategoryPath } from './postTopics.js';
 
@@ -14,7 +15,9 @@ const sitemapNamespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 
 type Entry = { path: string; image?: string; lastmod?: string };
 
-async function collectEntries(): Promise<Entry[]> {
+export type SitemapSection = 'pages' | 'games' | 'posts' | 'tags';
+
+async function collectSections(): Promise<Record<SitemapSection, Entry[]>> {
   const posts = await getCollection('posts');
   const postView = sortPosts(posts.map(({ id, data }) => mapPost(id, data)));
   const lastModified = new Map(posts.map(({ id, data }) => {
@@ -33,38 +36,55 @@ async function collectEntries(): Promise<Entry[]> {
 
   const tagGroups = groupPostsByTag(postView);
 
-  return [
-    { path: '/' },
-    { path: '/gioi-thieu/' },
-    { path: '/dieu-khoan/' },
-    { path: '/chinh-sach-bao-mat/' },
-    { path: '/tags/' },
-    { path: '/xu-huong/' },
-    ...postTopics.map(topic => ({ path: postCategoryPath(topic.id) })),
-    ...categories.flat().map((path) => ({ path })),
-    { path: '/cap-nhat/' },
-    ...games.map((game) => ({
-      path: `/game/${game.slug}/`,
-      image: gameImage(game, postImages[game.slug]),
-    })),
-    ...postView.map((post) => ({
+  return {
+    pages: [
+      { path: '/' },
+      { path: '/gioi-thieu/' },
+      { path: '/dieu-khoan/' },
+      { path: '/chinh-sach-bao-mat/' },
+      { path: '/tags/' },
+      { path: '/xu-huong/' },
+      ...postTopics.map(topic => ({ path: postCategoryPath(topic.id) })),
+      ...categories.flat().map((path) => ({ path })),
+      { path: '/cap-nhat/' },
+    ],
+    // Chỉ game có bài liên quan hoặc đủ thông tin mới vào sitemap;
+    // game còn lại giữ nguyên trang/robots, không noindex.
+    games: games
+      .filter((game) => isIndexableGame(game, postView.filter((post) => post.gameSlug === game.slug).length))
+      .map((game) => ({
+        path: `/game/${game.slug}/`,
+        image: gameImage(game, postImages[game.slug]),
+      })),
+    posts: postView.map((post) => ({
       path: `/p/${post.slug}/`,
       lastmod: lastModified.get(post.slug),
       image: post.image || gameImage(gameBySlug.get(post.gameSlug)),
     })),
-    ...tagGroups.map(group => ({ path: `/tags/${group.slug}/` })),
-  ];
+    // Chỉ tag đủ điều kiện mới vào sitemap; tag mỏng giữ nguyên trang/robots, không noindex.
+    tags: tagGroups
+      .filter(group => isIndexableTag(group.slug, group.posts.length))
+      .map(group => ({ path: `/tags/${group.slug}/` })),
+  };
 
+}
+
+let sitemapSections: Promise<Record<SitemapSection, Entry[]>> | undefined;
+
+export function getSitemapSections() {
+  return sitemapSections ??= collectSections();
 }
 
 let sitemapPages: Promise<Entry[][]> | undefined;
 
+// Giữ cho route sitemap-[part].xml cũ tới khi file đó được xóa khỏi repo.
 export function getSitemapPages() {
-  return sitemapPages ??= collectEntries().then(entries =>
-    Array.from({ length: Math.ceil(entries.length / PAGE_SIZE) }, (_, index) =>
+  return sitemapPages ??= getSitemapSections().then(sections => {
+    const entries = [...sections.pages, ...sections.games, ...sections.posts, ...sections.tags];
+    return Array.from({ length: Math.ceil(entries.length / PAGE_SIZE) }, (_, index) =>
       entries.slice(index * PAGE_SIZE, (index + 1) * PAGE_SIZE),
-    ),
-  );
+    );
+  });
 }
 
 function xmlResponse(xml: string) {
@@ -86,9 +106,19 @@ export function renderSitemapPage(entries: Entry[], base: URL) {
   );
 }
 
+export async function renderSitemapSection(section: SitemapSection, base: URL) {
+  const sections = await getSitemapSections();
+  return renderSitemapPage(sections[section], base);
+}
+
 export async function renderSitemapIndex(base: URL) {
-  const pages = await getSitemapPages();
-  const paths = [...pages.map((_, index) => `/sitemap-${index}.xml`), '/news-sitemap.xml'];
+  const paths = [
+    '/sitemap-posts.xml',
+    '/sitemap-games.xml',
+    '/sitemap-tags.xml',
+    '/sitemap-pages.xml',
+    '/news-sitemap.xml',
+  ];
   const rows = paths.map(path => `  <sitemap><loc>${xmlEscape(new URL(path, base).href)}</loc></sitemap>`);
   return xmlResponse(
     `<sitemapindex xmlns="${sitemapNamespace}">\n` + rows.join('\n') + '\n</sitemapindex>\n',
