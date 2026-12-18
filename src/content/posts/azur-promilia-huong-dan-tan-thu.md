@@ -1,6 +1,6 @@
 ---
 title: "Hướng dẫn Azur Promilia cho tân thủ: chơi được chưa, quay ai và cày chay thế nào"
-description: "Hướng dẫn Azur Promilia cho người mới: game ra 26/11 ở Nhật/Hàn/Đài Loan/Trung Quốc, hệ Kibo, banner Tushan Xiaoyu và cách nhận 510+ lượt quay."
+description: "Hướng dẫn Azur Promilia cho người mới: game ra 26/11 ở Nhật/Hàn/Đài Loan/Trung Quốc, hệ Kibo, banner Minamoto Chiyo và cách nhận 510+ lượt quay."
 date: "2026-11-30"
 image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh-tCMJkLChLvl5RTb4kuvkNT_LL1MXvXX2x93UJdlgxy4u2bCNlOudbCDkVEoD8zG9wAmeoCtbYVuOmRQH_ob5hDNPaRLTqTrjZTbqwmDatRD39LiRkQJdZqcNXTuMt6OPz1mXg70qyaE1GVUa-uQKzYYi9wKfonHWh7v_6_xGYV8PHBlQnKkww3a3ywM/s1600/azur-hero-750.webp"
 game: "azur-promilia"
@@ -39,7 +39,7 @@ Azur Promilia là game fantasy open-world RPG miễn phí của Manjuu, ra mắt
 - **5 loại banner lúc ra mắt:** Destiny (nhân vật giới hạn, pity 90), Bond (Spirit giới hạn, pity 80), Order (nhân vật thường, pity 90, chọn 1 trong 10 nhân vật 5 sao thường ở mốc 50 lượt rồi mỗi 200 lượt), Eternal (Spirit thường tự chọn, pity 80), Leap (banner tân thủ, bảo hiểm 5 sao trong 30 lượt).
 - **Banner ra mắt:** **Tushan Xiaoyu** từ 26/11 đến 17/12/2026 — 5 sao, hệ Gió + Ánh sáng, class Onslaught (tấn công), vũ khí quạt, đánh combo tích ấn Wind/Light rồi xả ultimate gây burst; skin ra mắt Bunny Festa. Tiếp theo là **Minamoto Chiyo** từ 17/12/2026 đến 5/1/2027 — 5 sao, hệ Bóng tối, class Burst, kiếm tachi, triệu hồi quỷ Oni Beast đánh cùng.
 
-Cày chay nên tích cho ai? Xiaoyu là banner đầu và là DPS chủ lực kiểu combo ấn, hợp nếu bạn chưa có DPS chính. Chiyo đến ngay sau đó nên nếu bạn thích lối đánh triệu hồi và hệ Bóng tối, hãy giữ đá sau khi đã quay đủ Xiaoyu — đừng xả hết vào banner đầu khi banner sau chỉ cách 3 tuần.
+Cày chay nên tích cho ai? Banner Tushan Xiaoyu đã kết thúc ngày 17/12/2026, hiện banner Minamoto Chiyo đang chạy đến 5/1/2027 — hệ Bóng tối, class Burst, kiếm tachi, triệu hồi quỷ Oni Beast đánh cùng. Nếu bạn chưa có DPS chính và thích lối đánh triệu hồi, đây là banner nên quay hiện tại; ai thích Xiaoyu thì chờ đợt rerun sau.
 
 ![Azur Promilia — thế giới Promilia](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxGoIcDUhTYZGIWaB6WqS9Rbqlua4VxKrjfMSh8hlPUK605z1rIdbL8GYubXhHGnr_9ib-I_3NziDT7_9iPfE2E73JWZWSzB2iejK7DkrISd-09UWc7v3WUgE9O7Mg5-7NuF2Vrf1iHhI4d7tol6bpERS4UzflQmPN8ZudZgQbhPBz0mH4S3cpSczJu54/s1600/azur-worlds-m-750.webp)
 
@@ -73,7 +73,7 @@ Bản SEA do PlayPark phát hành, chưa có ngày ra mắt. Hiện chỉ đăng
 **PS5 khi nào ra?**
 Đang phát triển, chưa có ngày cụ thể.
 
-**Quay Tushan Xiaoyu hay chờ Minamoto Chiyo?**
-Xiaoyu là DPS combo ấn, hợp nếu bạn chưa có DPS chính. Chiyo đến ngay 17/12 nên nếu thích hệ Bóng tối và lối đánh triệu hồi, hãy giữ lại một phần đá.
+**Quay Minamoto Chiyo hay chờ Tushan Xiaoyu rerun?**
+Banner Minamoto Chiyo đang chạy từ 17/12/2026 đến 5/1/2027, là lựa chọn quay hiện tại cho anh em cày chay chưa có DPS chính. Tushan Xiaoyu đã hết banner ngày 17/12, muốn có cô nàng DPS combo ấn này thì chờ rerun.
 
 Nguồn tham khảo: trang chủ Azur Promilia Nhật, Gematsu, Fextralife.

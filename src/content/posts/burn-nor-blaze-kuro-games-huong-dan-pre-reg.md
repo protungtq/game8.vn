@@ -1,6 +1,6 @@
 ---
-title: Burn Nor Blaze mở pre-reg, hướng dẫn chơi co-op 3 vai trò
-description: Burn Nor Blaze, game hành động multiplayer đầu tiên của Kuro Games, đã mở đăng ký trước. Hướng dẫn pre-reg, 3 vai trò Assault, Aegis, Support và cách chơi co-op.
+title: "Burn Nor Blaze: ngày ra mắt, nền tảng, đăng ký trước và cách chơi co-op"
+description: "Burn Nor Blaze của Kuro Games đã mở đăng ký trước. Ngày ra mắt và nền tảng chưa công bố; hướng dẫn pre-reg, 3 vai trò Assault/Aegis/Support và cách chơi co-op."
 date: "2026-12-03"
 image: https://i.postimg.cc/DzLYLXL7/bnb-cover.webp
 game: "burn-nor-blaze"
@@ -8,6 +8,16 @@ tags: ["Burn Nor Blaze", "Hướng dẫn", "Hành động", "Nhập vai"]
 ---
 
 **Burn Nor Blaze**, game hành động multiplayer đầu tiên do chính **Kuro Games** (hãng làm Wuthering Waves, Punishing: Gray Raven) phát triển nội bộ, vừa công bố ngày 3/12/2026 và đã mở đăng ký trước. Nền tảng và ngày ra mắt vẫn chưa công bố, nhưng những gì hãng cho xem qua 2 trailer đầu tiên đã đủ để game thủ hình dung đây sẽ là một game co-op đánh đấm đã tay.
+
+## Thông tin nhanh
+
+- **Nhà phát triển:** Kuro Games
+- **Công bố:** 3/12/2026
+- **Ngày ra mắt:** Chưa công bố
+- **Nền tảng:** Chưa công bố
+- **Giá:** Chưa công bố
+- **Đăng ký trước:** burnnorblaze.kurogames.com
+
 
 ## **1. Đăng ký trước ở đâu**
 
