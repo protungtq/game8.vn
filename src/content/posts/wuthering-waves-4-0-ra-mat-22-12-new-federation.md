@@ -4,8 +4,10 @@ description: "Anh em Rover chuẩn bị hành lý: Wuthering Waves 4.0 Embers of
 date: "2026-12-12"
 image: "https://files.catbox.moe/39393b.webp"
 game: "wuthering-waves"
-tags: [Wuthering Waves, "tải game Wuthering Waves", Kuro Games, "cập nhật Wuthering Waves 4.0", "Wuthering Waves: Embers of the Everbright", Nhập vai hành động, game mobile]
+tags: ["Cộng đồng game", Wuthering Waves, "tải game Wuthering Waves", Kuro Games, "cập nhật Wuthering Waves 4.0", "Wuthering Waves: Embers of the Everbright", Nhập vai hành động, game mobile]
 ---
+
+Anh em Rover canh **10:00 sáng 22/12 giờ Việt Nam** là server Wuthering Waves 4.0 dự kiến mở lại. Vào game nhớ mở Mail nhận **300 Astrite + 2 Crystal Solvent** nếu tài khoản đã tạo nhân vật và mở Mail trước 03:00 sáng nay, rồi qua Sierra Buffalo thử Strider Mechsuit.
 
 Anh em ơi, **Wuthering Waves** bản 4.0 "Embers of the Everbright" chốt ngày ra mắt 22/12/2026 (UTC+8) rồi nhé. Đây không phải bản cập nhật thường đâu: Kuro Games mở luôn "Chapter of the Year" đầu tiên, chương truyện kéo dài suốt năm 2027 tại vùng đất mới New Federation.
 
