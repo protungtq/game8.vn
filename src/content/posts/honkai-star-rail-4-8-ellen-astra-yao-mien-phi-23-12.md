@@ -7,6 +7,8 @@ game: "honkai-star-rail"
 tags: ["Honkai: Star Rail", "tải game Honkai: Star Rail", "cập nhật Honkai: Star Rail 4.8", HoYoverse, Zenless Zone Zero, game nhập vai]
 ---
 
+Anh em canh khoảng **10:00 sáng 23/12 giờ Việt Nam** là server Honkai: Star Rail 4.8 dự kiến mở lại sau bảo trì từ 05:00. Vào game nhớ mở thư nhận **300 Stellar Jade** nếu tài khoản đã đạt Trailblaze Level 4 trước bảo trì, và đăng nhập nhận luôn **Astra Yao 5 sao miễn phí** kèm nguyên liệu nâng tới cấp 60, hạn nhận tới hết bản 5.0.
+
 Anh em ơi, **Honkai: Star Rail** bản 4.8 "Traveler from the Film Reel" chốt ngày ra mắt 23/12/2026 trên PC, PS5, iOS và Android rồi nhé. Lần này HoYoverse chơi lớn với màn collab Zenless Zone Zero: Ellen và Astra Yao từ New Eridu bay thẳng tới Planarcadia, mà ngon nhất là đăng nhập trong bản 4.8 là nhận luôn Astra Yao 5 sao giới hạn kèm nguyên liệu nâng cấp, khỏi tốn vé quay.
 
 ## **Thông tin nhanh**

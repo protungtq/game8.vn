@@ -7,6 +7,8 @@ game: "task-bar-and-dragons"
 tags: ["TASK BAR & DRAGONS", "tải game TASK BAR & DRAGONS", "GungHo", "Early Access Steam", "game idle", "game PC"]
 ---
 
+Anh em ơi, TASK BAR & DRAGONS đã mở Early Access miễn phí trên Steam từ sáng **23/12/2026** rồi, tải về chơi ngay trên Windows được luôn. Cho quái tự chiến đấu ở góc màn hình trong lúc làm việc; Early Access dự kiến 3–6 tháng và game vẫn miễn phí sau khi kết thúc.
+
 Anh em nào thích treo game lúc làm việc thì để ý con này: TASK BAR & DRAGONS, bản spin-off của Puzzle & Dragons do GungHo Online Entertainment làm, mở Early Access trên Steam ngày 23/12/2026 theo lịch Nhật Bản (trang Steam có thể hiện 22/12 tùy múi giờ). Game chơi miễn phí, có vật phẩm mua trong game, hiện đã cho thêm vào wishlist.
 
 ## **1. Thông tin nhanh cho anh em**
