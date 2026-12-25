@@ -1,7 +1,7 @@
 ---
 title: "Anh em nghĩ sao khi Famitsu xếp Zelda trên GTA VI năm 2026?"
 description: "186 creator Nhật bầu Zelda: Ocarina of Time số 1, GTA VI số 2 trong giải game mê nhất 2026 của Famitsu. Kèm giới thiệu game, cách tải và cách chơi cho anh em mới."
-date: ""2026-12-24""
+date: "2026-12-24"
 image: "https://i.postimg.cc/pVjfCXH4/zelda-cover.webp"
 game: "the-legend-of-zelda-ocarina-of-time"
 tags: ["Cộng đồng game", "The Legend of Zelda: Ocarina of Time", "Famitsu", "GTA VI", "Nintendo Switch 2"]
