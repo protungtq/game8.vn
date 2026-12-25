@@ -1,13 +1,13 @@
 ---
 title: "Hướng dẫn chơi Chủ Công Cứu Thành: cách chọn thẻ kỹ năng để giữ thành"
-description: "Hướng dẫn anh em làm quen Chủ Công Cứu Thành sắp ra mắt: thủ thành Tam Quốc, chọn thẻ kỹ năng ngẫu nhiên Random Build Roguelike, trận khoảng 5 phút."
+description: "Hướng dẫn anh em làm quen Chủ Công Cứu Thành ra mắt 29/12: thủ thành Tam Quốc, chọn thẻ kỹ năng ngẫu nhiên Random Build Roguelike, trận khoảng 5 phút."
 date: "2026-12-25"
 image: "https://i.postimg.cc/hG36frrz/chu-cong-a-cover.webp"
 game: "chu-cong-cuu-thanh"
 tags: ["Hướng dẫn", "Chủ Công Cứu Thành", "Thủ thành", "Roguelike"]
 ---
 
-Chủ Công Cứu Thành do VTC Game phát hành tại Việt Nam sắp ra mắt trên Android và iOS, chưa có ngày cụ thể. Đây là game thủ thành Tam Quốc chibi 2D, mỗi trận khoảng 5 phút. Anh em mới nghe tên game thì nắm trước mấy ý dưới đây để vào ván đầu không bị ngợp.
+Chủ Công Cứu Thành do VTC Game phát hành tại Việt Nam ra mắt lúc 9h ngày 29/12/2026 trên Android và iOS. Đây là game thủ thành Tam Quốc chibi 2D, mỗi trận khoảng 5 phút. Anh em mới nghe tên game thì nắm trước mấy ý dưới đây để vào ván đầu không bị ngợp.
 
 <img src="https://i.postimg.cc/KYswRNNn/chu-cong-a-img1.webp" alt="Màn hình thủ thành trong Chủ Công Cứu Thành" loading="lazy" width="750" height="422">
 
@@ -32,5 +32,7 @@ Chủ Công Cứu Thành do VTC Game phát hành tại Việt Nam sắp ra mắt
 ## Chế độ chơi cần biết
 
 Ngoài thủ thành, Chủ Công Cứu Thành có PvP cá nhân và PvP đội nhóm. Anh em mới chơi nên làm quen nhịp chọn thẻ ở các trận thường trước, rồi mới vào PvP để tránh bị đối thủ ép nhịp.
+
+**Link tải chính thức:** [Android trên Google Play](https://play.google.com/store/apps/details?id=gamethuthanh.tamquoc.chucong.cuuthanh.roguelike.vtc) · [iOS trên App Store](https://apps.apple.com/vn/app/ch%E1%BB%A7-c%C3%B4ng-c%E1%BB%A9u-th%C3%A0nh-vtc/id6813030068) · [Trang chủ](https://chucong.vtcgame.vn/)
 
 **Nguồn tham khảo:** trang chính thức Chủ Công Cứu Thành của VTC Game.
