@@ -1,0 +1,36 @@
+---
+title: "Hướng dẫn chơi Chủ Công Cứu Thành: cách chọn thẻ kỹ năng để giữ thành"
+description: "Hướng dẫn anh em làm quen Chủ Công Cứu Thành sắp ra mắt: thủ thành Tam Quốc, chọn thẻ kỹ năng ngẫu nhiên Random Build Roguelike, trận khoảng 5 phút."
+date: "2026-12-25"
+image: "https://i.postimg.cc/hG36frrz/chu-cong-a-cover.webp"
+game: "chu-cong-cuu-thanh"
+tags: ["Hướng dẫn", "Chủ Công Cứu Thành", "Thủ thành", "Roguelike"]
+---
+
+Chủ Công Cứu Thành do VTC Game phát hành tại Việt Nam sắp ra mắt trên Android và iOS, chưa có ngày cụ thể. Đây là game thủ thành Tam Quốc chibi 2D, mỗi trận khoảng 5 phút. Anh em mới nghe tên game thì nắm trước mấy ý dưới đây để vào ván đầu không bị ngợp.
+
+<img src="https://i.postimg.cc/KYswRNNn/chu-cong-a-img1.webp" alt="Màn hình thủ thành trong Chủ Công Cứu Thành" loading="lazy" width="750" height="422">
+
+## Hiểu đúng vòng lặp một trận
+
+1. **Xếp tướng giữ thành:** đặt danh tướng ở vị trí chặn đợt quái tiến vào cổng.
+2. **Chọn thẻ kỹ năng:** trong trận, thẻ kỹ năng xuất hiện ngẫu nhiên theo cơ chế Random Build Roguelike, anh em chọn hướng tăng sức mạnh cho đội.
+3. **Thích ứng theo ván:** thẻ ra mỗi trận mỗi khác, nên đừng cố ép một công thức cố định.
+4. **Kết thúc nhanh:** trận chỉ khoảng 5 phút, thua thì rút kinh nghiệm rồi vào ván mới ngay.
+
+<img src="https://i.postimg.cc/Ls0wnTTP/chu-cong-a-img2.webp" alt="Thẻ kỹ năng ngẫu nhiên trong Chủ Công Cứu Thành" loading="lazy" width="750" height="422">
+
+## Mẹo chọn thẻ cho người mới
+
+- Ưu tiên thẻ giúp giữ cổng thành ổn định ở đầu trận trước khi nghĩ tới dồn sát thương.
+- Nhìn đội tướng đang có rồi mới chọn thẻ, tránh lấy kỹ năng không ai trong đội tận dụng được.
+- Khi quái đông, thẻ diện rộng thường đáng giá hơn thẻ chỉ mạnh trên một mục tiêu.
+- Đừng tiếc một ván xấu: tính ngẫu nhiên là một phần của game, ván sau thẻ sẽ khác.
+
+<img src="https://i.postimg.cc/rpY3KJJW/chu-cong-a-img3.webp" alt="Đội hình tướng Tam Quốc giữ thành trong Chủ Công Cứu Thành" loading="lazy" width="750" height="422">
+
+## Chế độ chơi cần biết
+
+Ngoài thủ thành, Chủ Công Cứu Thành có PvP cá nhân và PvP đội nhóm. Anh em mới chơi nên làm quen nhịp chọn thẻ ở các trận thường trước, rồi mới vào PvP để tránh bị đối thủ ép nhịp.
+
+**Nguồn tham khảo:** trang chính thức Chủ Công Cứu Thành của VTC Game.
