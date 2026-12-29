@@ -1,13 +1,13 @@
 ---
-title: "Hướng dẫn chơi Chủ Công Cứu Thành: cách chọn thẻ kỹ năng để giữ thành"
-description: "Hướng dẫn anh em làm quen Chủ Công Cứu Thành ra mắt 29/12: thủ thành Tam Quốc, chọn thẻ kỹ năng ngẫu nhiên Random Build Roguelike, trận khoảng 5 phút."
-date: "2026-12-25"
+title: "Hướng dẫn chơi Chủ Công Cứu Thành đã ra mắt: cách chọn thẻ kỹ năng để giữ thành"
+description: "Hướng dẫn anh em làm quen Chủ Công Cứu Thành đã chính thức ra mắt lúc 9h ngày 29/12/2026: thủ thành Tam Quốc, chọn thẻ kỹ năng ngẫu nhiên Random Build Roguelike, trận khoảng 5 phút."
+date: "2026-12-29"
 image: "https://i.postimg.cc/hG36frrz/chu-cong-a-cover.webp"
 game: "chu-cong-cuu-thanh"
 tags: ["Hướng dẫn", "Chủ Công Cứu Thành", "Thủ thành", "Roguelike"]
 ---
 
-Chủ Công Cứu Thành do VTC Game phát hành tại Việt Nam ra mắt lúc 9h ngày 29/12/2026 trên Android và iOS. Đây là game thủ thành Tam Quốc chibi 2D, mỗi trận khoảng 5 phút. Anh em mới nghe tên game thì nắm trước mấy ý dưới đây để vào ván đầu không bị ngợp.
+Chủ Công Cứu Thành do VTC Game phát hành tại Việt Nam đã chính thức ra mắt lúc 9h ngày 29/12/2026 trên Android và iOS. Đây là game thủ thành Tam Quốc chibi 2D, mỗi trận khoảng 5 phút. Anh em mới nghe tên game thì nắm trước mấy ý dưới đây để vào ván đầu không bị ngợp.
 
 <img src="https://i.postimg.cc/KYswRNNn/chu-cong-a-img1.webp" alt="Màn hình thủ thành trong Chủ Công Cứu Thành" loading="lazy" width="750" height="422">
 
