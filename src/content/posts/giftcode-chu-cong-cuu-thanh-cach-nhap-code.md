@@ -1,13 +1,13 @@
 ---
 title: "Giftcode Chủ Công Cứu Thành mới nhất và cách nhập code nhận quà"
-description: "Tổng hợp 7 giftcode Chủ Công Cứu Thành còn dùng được dịp ra mắt 29/12/2026 cùng hướng dẫn nhập code, lưu ý hết hạn cho anh em tân thủ."
+description: "Tổng hợp 8 giftcode Chủ Công Cứu Thành còn dùng được dịp ra mắt 29/12/2026 cùng hướng dẫn nhập code, lưu ý hết hạn cho anh em tân thủ."
 date: "2026-12-28"
 image: "https://i.postimg.cc/hG36frrz/chu-cong-a-cover.webp"
 game: "chu-cong-cuu-thanh"
 tags: ["Hướng dẫn", "Chủ Công Cứu Thành", "Giftcode Chủ Công Cứu Thành", "Thủ thành"]
 ---
 
-Chủ Công Cứu Thành đã chính thức ra mắt lúc 9h ngày 29/12/2026, anh em vào game thì đừng bỏ qua loạt giftcode ra mắt này. Bài này tổng hợp đủ 7 code đang dùng được, kèm cách nhập và mấy lưu ý để không mất quà oan.
+Chủ Công Cứu Thành đã chính thức ra mắt lúc 9h ngày 29/12/2026, anh em vào game thì đừng bỏ qua loạt giftcode ra mắt này. Bài này tổng hợp đủ 8 code đang dùng được, kèm cách nhập và mấy lưu ý để không mất quà oan.
 
 <img src="https://i.postimg.cc/rpY3KJJW/chu-cong-a-img3.webp" alt="Đội hình tướng Tam Quốc giữ thành trong Chủ Công Cứu Thành" loading="lazy" width="750" height="422">
 
@@ -22,6 +22,7 @@ Chủ Công Cứu Thành đã chính thức ra mắt lúc 9h ngày 29/12/2026, a
 | `CHUCONGXINCHAO` | Code chào tân thủ |
 | `XINCHAOCHUCONG` | Code cộng đồng |
 | `CHUCONG2026` | Code cộng đồng |
+| `DANBINHVODICH` | Code cộng đồng |
 
 ## Cách nhập giftcode trong game
 
@@ -29,7 +30,7 @@ Chủ Công Cứu Thành đã chính thức ra mắt lúc 9h ngày 29/12/2026, a
 2. Vào mục sự kiện hoặc phần nhập giftcode trong game.
 3. Nhập từng code ở bảng trên, chú ý viết hoa toàn bộ và không thêm khoảng trắng.
 4. Bấm xác nhận, quà sẽ về túi đồ hoặc hộp thư trong game tùy từng code.
-5. Lặp lại với cả 7 code, mỗi code nhập một lần cho mỗi tài khoản.
+5. Lặp lại với cả 8 code, mỗi code nhập một lần cho mỗi tài khoản.
 
 <img src="https://i.postimg.cc/KYswRNNn/chu-cong-a-img1.webp" alt="Màn hình thủ thành trong Chủ Công Cứu Thành" loading="lazy" width="750" height="422">
 
